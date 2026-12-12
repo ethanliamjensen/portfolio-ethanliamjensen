@@ -2,25 +2,16 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  base:
-    mode === "development"
-      ? "/"
-      : process.env.VITE_BASE ??
-        (process.env.GITHUB_REPOSITORY
-          ? `/${process.env.GITHUB_REPOSITORY.split("/")[1]}/`
-          : "/portfolio-reinaldo/"),
+export default defineConfig({
+  base: "/portfolio-reinaldo/",
   server: {
     host: "::",
     port: 8080,
   },
-  plugins: [
-    react(),
-  ],
+  plugins: [react()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },
   },
-}));
+});
