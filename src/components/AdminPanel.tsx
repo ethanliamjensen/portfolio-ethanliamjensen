@@ -46,6 +46,8 @@ interface AdminPanelProps {
 
 type ListKey = "highlights" | "skills" | "experiences" | "projects" | "education" | "languages";
 
+const AUTOSAVE_KEY = "portfolio-autosave-v1";
+
 const TABS = [
   { id: "perfil", label: "Perfil" },
   { id: "destaques", label: "Destaques" },
@@ -223,7 +225,17 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("perfil");
   const [gh, setGh] = useState<GhPublish>(() => loadGhPublish());
   const [status, setStatus] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [autoSave, setAutoSave] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(AUTOSAVE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
   const dragFrom = useRef<number | null>(null);
+  const lastSavedRef = useRef<string>(JSON.stringify(content));
+  const autoSaveTimer = useRef<number | null>(null);
 
   // Trava o scroll do body enquanto o painel está aberto
   useEffect(() => {
@@ -293,12 +305,13 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
     setStatus("Arquivo portfolio.json gerado. Coloque-o em public/content/ e faça o commit.");
   };
 
-  const publishToGithub = async () => {
+  const saveToGithub = async (silent = false): Promise<boolean> => {
     if (!gh.token) {
-      setStatus("Informe um token do GitHub (Personal Access Token com permissão de conteúdo).");
-      return;
+      setStatus("Informe um token do GitHub (Personal Access Token com permissão de conteúdo) na aba Publicar.");
+      return false;
     }
-    setStatus("Publicando...");
+    setSaving(true);
+    if (!silent) setStatus("Salvando no GitHub...");
     try {
       const api = `https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/${gh.path}`;
       const headers = {
@@ -325,15 +338,60 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
         }),
       });
       if (res.ok) {
-        setStatus("Publicado com sucesso! O GitHub Pages atualiza em cerca de 1 minuto.");
-      } else {
-        const err = (await res.json().catch(() => ({}))) as { message?: string };
-        setStatus(`Falha ao publicar: ${err.message ?? res.status}`);
+        setStatus(silent ? "Alterações salvas no GitHub automaticamente." : "Salvo! O GitHub Pages atualiza em cerca de 1 minuto.");
+        return true;
       }
+      const err = (await res.json().catch(() => ({}))) as { message?: string };
+      setStatus(`Falha ao salvar: ${err.message ?? res.status}`);
+      return false;
     } catch (e) {
       setStatus(`Erro de rede: ${String(e)}`);
+      return false;
+    } finally {
+      setSaving(false);
     }
   };
+
+  const handleSaveClick = () => {
+    if (!gh.token) {
+      setTab("publicar");
+      setStatus("Cole seu token (PAT) em Publicar e clique em Salvar novamente para gravar no GitHub.");
+      return;
+    }
+    void saveToGithub(false);
+  };
+
+  const toggleAutoSave = () => {
+    const next = !autoSave;
+    setAutoSave(next);
+    try {
+      localStorage.setItem(AUTOSAVE_KEY, next ? "1" : "0");
+    } catch {
+      /* ignore */
+    }
+    setStatus(
+      next
+        ? "Auto-salvar ligado: cada alteração é enviada ao GitHub automaticamente após alguns segundos."
+        : "Auto-salvar desligado."
+    );
+  };
+
+  // Auto-salvar: envia ao GitHub com debounce sempre que o conteúdo muda.
+  useEffect(() => {
+    if (!autoSave || !gh.token) return;
+    const snapshot = JSON.stringify(content);
+    if (snapshot === lastSavedRef.current) return;
+    if (autoSaveTimer.current) window.clearTimeout(autoSaveTimer.current);
+    autoSaveTimer.current = window.setTimeout(() => {
+      void saveToGithub(true).then((ok) => {
+        if (ok) lastSavedRef.current = snapshot;
+      });
+    }, 2500);
+    return () => {
+      if (autoSaveTimer.current) window.clearTimeout(autoSaveTimer.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [content, autoSave, gh.token]);
 
   const resetDraft = () => {
     clearDraft();
@@ -393,7 +451,24 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
           </span>
           <span className="font-bold text-foreground truncate">Painel · {content.profile.name}</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap justify-end">
+          <button
+            onClick={toggleAutoSave}
+            className={`px-3 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 ${
+              autoSave ? "neuo-inset-sm text-portfolio-primary" : "neuo-pressable text-muted-foreground"
+            }`}
+            title="Enviar as alterações ao GitHub automaticamente"
+          >
+            <Cloud size={14} /> Auto-salvar: {autoSave ? "ON" : "OFF"}
+          </button>
+          <button
+            onClick={handleSaveClick}
+            disabled={saving}
+            className="px-3 py-2 rounded-xl neuo-pressable text-xs font-bold text-portfolio-primary inline-flex items-center gap-1.5 disabled:opacity-60"
+            title="Salvar as alterações no GitHub Pages"
+          >
+            <Save size={14} /> {saving ? "Salvando..." : "Salvar"}
+          </button>
           <button
             onClick={() => { setAuthed(false); setUserInput(""); setPassInput(""); }}
             className="px-3 py-2 rounded-xl neuo-pressable text-xs font-semibold text-muted-foreground inline-flex items-center gap-1.5"
@@ -405,6 +480,12 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
           </button>
         </div>
       </header>
+
+      {status && (
+        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-[110] max-w-[90%] md:max-w-md px-4 py-3 rounded-2xl neuo-flat text-xs text-portfolio-primary text-center shadow-lg">
+          {status}
+        </div>
+      )}
 
       <div className="flex-1 flex flex-col md:flex-row min-h-0">
         {/* Tabs */}
@@ -646,8 +727,8 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
           {tab === "publicar" && (
             <div className="max-w-2xl space-y-5">
               <p className="text-xs text-muted-foreground leading-relaxed">
-                As alterações ficam salvas como <b>rascunho no navegador</b> (você vê tudo na hora). Para publicar
-                <b> para todos</b> (GitHub Pages), use uma das opções abaixo.
+                O botão <b>Salvar</b> (no topo) grava direto no GitHub — quem tiver o link vê na hora, em ~1 minuto.
+                Com o <b>Auto-salvar ligado</b>, cada alteração é enviada sozinha. O token abaixo é a chave que autoriza isso.
               </p>
 
               <SectionBox title="1. Publicar direto pelo GitHub (global)">
@@ -661,8 +742,8 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
                   <TextField label="Arquivo" value={gh.path} onChange={(v) => { const n = { ...gh, path: v }; setGh(n); saveGhPublish(n); }} />
                   <TextField label="Branch" value={gh.branch} onChange={(v) => { const n = { ...gh, branch: v }; setGh(n); saveGhPublish(n); }} />
                 </div>
-                <button onClick={publishToGithub} className="w-full py-3 rounded-2xl neuo-pressable text-portfolio-primary font-bold inline-flex items-center justify-center gap-2">
-                  <Cloud size={16} /> Publicar no GitHub Pages
+                <button onClick={() => void saveToGithub(false)} disabled={saving} className="w-full py-3 rounded-2xl neuo-pressable text-portfolio-primary font-bold inline-flex items-center justify-center gap-2 disabled:opacity-60">
+                  <Cloud size={16} /> {saving ? "Salvando..." : "Salvar no GitHub Pages"}
                 </button>
                 <a
                   href={`https://github.com/${gh.owner}/${gh.repo}/blob/${gh.branch}/${gh.path}`}
@@ -701,8 +782,6 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
                   <RotateCcw size={16} /> Descartar rascunho local
                 </button>
               </SectionBox>
-
-              {status && <p className="text-xs text-portfolio-primary neuo-inset-sm rounded-xl p-3">{status}</p>}
             </div>
           )}
         </div>
