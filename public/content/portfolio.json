@@ -3,8 +3,8 @@
     "name": "Ethan Liam Jensen",
     "nameNote": "Registro civil atual: Reinaldo Barreto — alteração de nome em andamento.",
     "showNameNote": true,
-    "role": "Programador poliglota · PHP/Laravel · Node.js · Java · C/C++ · Python",
-    "summary": "Programador de várias linguagens, da base legada ao que está em uso agora. O caminho de maior resultado passou por PHP com Laravel e Livewire, Node.js, Java, C/C++ e Python — incluindo HTML, CSS e JavaScript na raiz, sistemas antigos que continuam em produção, e o que há de atual: interfaces com SSR, Livewire no PHP e apoio de inteligência artificial no dia a dia, sem abandonar o código que se lê e se sustenta.",
+    "role": "Analista de Sistemas • Desenvolvedor de Software",
+    "summary": "Desenvolvo aplicações web e sistemas com PHP e Laravel — incluindo SSR com Livewire — além de Node.js, Java, C/C++ e Python. Somo a isso a experiência em suporte técnico e infraestrutura, o que dá visão de ponta a ponta: do código ao servidor, da rede ao usuário. Uso o que há de atual (SSR, Livewire e apoio de inteligência artificial) sem abandonar os sistemas legados que continuam em produção.",
     "location": "Navegantes, SC",
     "phone": "+55 (47) 98830-2308",
     "phoneHref": "tel:+5547988302308",
@@ -27,7 +27,7 @@
   "skillsIntro": {
     "title": "Linguagens e ofício",
     "subtitle": "As primeiras linguagens de resultado ficam na frente. O restante — web, dados, legado, inteligência artificial e mobile — segue a mesma linha de cards: dá para incluir, tirar e reordenar.",
-    "badges": ["Várias linguagens", "Laravel e Livewire", "SSR e IA no fluxo atual"]
+    "badges": ["PHP, Laravel e Livewire", "Analista de Sistemas", "SSR e IA no fluxo atual"]
   },
   "skills": [
     {
