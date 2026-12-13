@@ -94,6 +94,13 @@
       "description": "Consulta, ajuste e diagnóstico em PostgreSQL, MySQL e Oracle, no ERP e nos sistemas internos."
     },
     {
+      "id": "skill-suporte",
+      "category": "Suporte técnico e infraestrutura",
+      "icon": "cloud",
+      "technologies": ["Suporte técnico", "Manutenção de hardware", "Redes (TCP/IP)", "Windows Server", "Active Directory", "RMA", "ERP"],
+      "description": "Atendimento e sustentação de ponta a ponta: diagnóstico e manutenção de hardware, RMA, redes, Windows e Active Directory, além de suporte a ERP e sistemas internos."
+    },
+    {
       "id": "skill-mobile",
       "category": "Mobile, quando o projeto pede",
       "icon": "mobile",
