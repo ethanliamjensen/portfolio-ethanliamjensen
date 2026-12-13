@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { ExternalLink, Github, Lock } from 'lucide-react';
+import { resolveImage } from '../lib/assets';
 
 interface Project {
   title: string;
@@ -18,18 +19,26 @@ interface ProjectCardProps {
 const ProjectCard = ({ project }: ProjectCardProps) => {
   const isPrivate = project.isPrivate === true;
   const hasLink = !isPrivate && project.link && project.link !== '#';
-  const githubHref = isPrivate ? undefined : (project.githubLink ?? 'https://github.com/reinaldobarreto');
+  const githubHref = isPrivate ? undefined : project.githubLink || undefined;
+  const imgSrc = resolveImage(project.image);
   return (
     <motion.div
       whileHover={{ y: -6 }}
       className="neuo-flat rounded-3xl p-4 h-full flex flex-col"
     >
       <div className="relative rounded-2xl overflow-hidden neuo-inset-sm p-2">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-44 object-cover rounded-xl transition-transform duration-500 hover:scale-105"
-        />
+        {imgSrc ? (
+          <img
+            src={imgSrc}
+            alt={project.title}
+            loading="lazy"
+            className="w-full h-44 object-cover rounded-xl transition-transform duration-500 hover:scale-105"
+          />
+        ) : (
+          <div className="w-full h-44 rounded-xl flex items-center justify-center text-muted-foreground text-sm">
+            {project.title}
+          </div>
+        )}
       </div>
 
       <div className="p-3 pt-5 flex-1 flex flex-col">

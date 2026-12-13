@@ -1,0 +1,288 @@
+{
+  "profile": {
+    "name": "Ethan Liam Jensen",
+    "nameNote": "Registro civil atual: Reinaldo Barreto — alteração de nome em andamento.",
+    "showNameNote": true,
+    "role": "Programador poliglota · PHP/Laravel · Node.js · Java · C/C++ · Python",
+    "summary": "Programador de várias linguagens, da base legada ao que está em uso agora. O caminho de maior resultado passou por PHP com Laravel e Livewire, Node.js, Java, C/C++ e Python — incluindo HTML, CSS e JavaScript na raiz, sistemas antigos que continuam em produção, e o que há de atual: interfaces com SSR, Livewire no PHP e apoio de inteligência artificial no dia a dia, sem abandonar o código que se lê e se sustenta.",
+    "location": "Navegantes, SC",
+    "phone": "+55 (47) 98830-2308",
+    "phoneHref": "tel:+5547988302308",
+    "email": "ethan.liam.jensen.bs@gmail.com",
+    "github": "https://github.com/reinaldobarreto",
+    "linkedin": "https://www.linkedin.com/in/reinaldo-barreto/",
+    "photo": "asset:profile",
+    "brand": "CoreLabs · Dev Nexus",
+    "showCv": true,
+    "cvLabel": "Currículo completo",
+    "cvUrl": "curriculo/"
+  },
+  "highlights": [
+    { "id": "hl-php", "label": "PHP", "detail": "Laravel · Livewire" },
+    { "id": "hl-node", "label": "Node.js", "detail": "APIs e serviços" },
+    { "id": "hl-java", "label": "Java", "detail": "Spring · legado" },
+    { "id": "hl-cpp", "label": "C / C++", "detail": "Base e sistemas" },
+    { "id": "hl-py", "label": "Python", "detail": "Automação e dados" }
+  ],
+  "skillsIntro": {
+    "title": "Linguagens e ofício",
+    "subtitle": "As primeiras linguagens de resultado ficam na frente. O restante — web, dados, legado, inteligência artificial e mobile — segue a mesma linha de cards: dá para incluir, tirar e reordenar.",
+    "badges": ["Várias linguagens", "Laravel e Livewire", "SSR e IA no fluxo atual"]
+  },
+  "skills": [
+    {
+      "id": "skill-php",
+      "category": "PHP, Laravel e Livewire",
+      "icon": "php",
+      "technologies": ["PHP", "Laravel", "Livewire", "Blade", "Eloquent", "MySQL", "HTML", "SSR"],
+      "description": "Framework de maior uso prático: aplicações Laravel com Livewire, páginas que respondem no servidor e a base simples de PHP, HTML, CSS e JavaScript."
+    },
+    {
+      "id": "skill-node",
+      "category": "Node.js",
+      "icon": "node",
+      "technologies": ["Node.js", "NestJS", "Express", "TypeScript", "JWT", "REST", "Swagger"],
+      "description": "Serviços e APIs em Node.js, inclusive ferramentas locais para operação, com NestJS quando o contrato da API precisa ficar explícito."
+    },
+    {
+      "id": "skill-java",
+      "category": "Java",
+      "icon": "java",
+      "technologies": ["Java", "Spring Boot", "Java EE", "JSP", "JPA", "Maven", "REST"],
+      "description": "Linguagem de sistemas corporativos e sustentação: Spring Boot, Java EE, JSP e investigação de falha direto no código."
+    },
+    {
+      "id": "skill-cpp",
+      "category": "C e C++",
+      "icon": "cpp",
+      "technologies": ["C", "C++", "Ponteiros", "Memória", "STL", "Compilação", "Depuração"],
+      "description": "Base de linguagem de sistemas: memória, compilação e leitura de código próximo da máquina, útil quando a stack de cima não explica o problema."
+    },
+    {
+      "id": "skill-python",
+      "category": "Python",
+      "icon": "python",
+      "technologies": ["Python", "FastAPI", "Django", "Pandas", "Automação", "VBA", "SQL"],
+      "description": "Automação de rotina, análise, APIs e scripts que tiram trabalho manual de planilha e de processo interno."
+    },
+    {
+      "id": "skill-ai",
+      "category": "Inteligência artificial no ofício",
+      "icon": "ai",
+      "technologies": ["IA assistiva", "Revisão de código", "Documentação", "Automação", "Prompts técnicos"],
+      "description": "Uso de inteligência artificial como ferramenta de trabalho — revisão, rascunho e aceleração — com o código final ainda escrito e conferido na linguagem do projeto."
+    },
+    {
+      "id": "skill-legacy",
+      "category": "Raiz e legado",
+      "icon": "legacy",
+      "technologies": ["HTML", "CSS", "JavaScript", "jQuery", "PHP", "JSP", "SQL", "ERP"],
+      "description": "O que sustenta sistema antigo: página simples, consulta SQL, ERP, permissão de acesso e correção sem reescrever tudo."
+    },
+    {
+      "id": "skill-web",
+      "category": "Web e SSR",
+      "icon": "web",
+      "technologies": ["HTML", "CSS", "JavaScript", "React", "Vite", "Vue", "Angular", "SSR"],
+      "description": "Interface web do HTML puro ao React, com renderização no servidor — SSR e Livewire — quando a página precisa nascer pronta."
+    },
+    {
+      "id": "skill-sql",
+      "category": "SQL e bancos",
+      "icon": "sql",
+      "technologies": ["PostgreSQL", "MySQL", "Oracle", "SQL", "Modelagem", "Índices"],
+      "description": "Consulta, ajuste e diagnóstico em PostgreSQL, MySQL e Oracle, no ERP e nos sistemas internos."
+    },
+    {
+      "id": "skill-mobile",
+      "category": "Mobile, quando o projeto pede",
+      "icon": "mobile",
+      "technologies": ["Flutter", "Dart", "Android", "iOS", "SQLite", "APIs REST"],
+      "description": "Entrega mobile pontual, inclusive Flutter, como uma frente do trabalho — não como o centro do perfil."
+    }
+  ],
+  "experienceIntro": {
+    "title": "Experiência profissional",
+    "subtitle": "Sustentação, desenvolvimento interno e sistemas que misturam linguagem nova com base antiga. A ordem é a ordem de leitura: o primeiro card é o que aparece primeiro."
+  },
+  "experiences": [
+    {
+      "id": "exp-prexx",
+      "company": "Grupo Prexx · alocado na Vendemmia (Navegantes/SC)",
+      "period": "Atual",
+      "role": "Analista em suporte, RMA e desenvolvimento interno",
+      "description": "Diagnóstico de hardware e RMA, sustentação de sistemas e ferramentas internas. Aplicação web e servidores locais em Node.js para padronizar o diagnóstico, scripts em Python e macros em Excel/VBA para relatório e rotina operacional.",
+      "technologies": ["Node.js", "Python", "Excel/VBA", "SQL", "Hardware", "RMA"]
+    },
+    {
+      "id": "exp-prodeb",
+      "company": "PRODEB — Companhia de Processamento de Dados da Bahia",
+      "period": "Mar/2024 – Set/2024",
+      "role": "Desenvolvedor full stack",
+      "description": "Sistemas web para órgãos estaduais com Vue.js e Spring Boot. APIs REST com OAuth2/JWT, Git e rotinas de CI/CD.",
+      "technologies": ["Java", "Spring Boot", "Vue.js", "APIs REST", "OAuth2/JWT", "PostgreSQL"]
+    },
+    {
+      "id": "exp-lampp",
+      "company": "LAMPP-IT Solutions",
+      "period": "Mar/2022 – Mai/2022",
+      "role": "Analista de sistemas (suporte e sustentação)",
+      "description": "Atendimento, triagem e incidentes em sistemas internos. Apoio em Java e SQL para achar causa de falha, além de projetos com Node.js, Java/Spring Boot e Angular. Houve módulo mobile em Flutter consumindo as APIs já existentes.",
+      "technologies": ["Java", "SQL", "Node.js", "Spring Boot", "Angular", "Flutter"]
+    },
+    {
+      "id": "exp-edza",
+      "company": "EDZA Planejamento Consultoria e Informática",
+      "period": "Nov/2019 – Mar/2022",
+      "role": "Programador — suporte técnico e sistemas",
+      "description": "Sistemas administrativos de prefeituras (RH, tributário e contábil) em Java EE/Spring Boot, JSP, JavaScript e jQuery, com Angular e Vue nos módulos mais novos. Suporte a ERP, SQL (PostgreSQL, MySQL e Oracle), permissões e rotinas de legado. Também houve protótipo mobile em Flutter ligado a essas APIs.",
+      "technologies": ["Java", "JSP", "JavaScript", "jQuery", "SQL", "Oracle", "PostgreSQL", "Angular", "Vue.js"]
+    },
+    {
+      "id": "exp-freelance",
+      "company": "Projetos próprios e freelance",
+      "period": "Entregas pontuais",
+      "role": "Desenvolvimento sob demanda",
+      "description": "Peças avulsas em mais de uma linguagem: APIs, automações, páginas web e alguns aplicativos, entre eles FinTrack360, contagem de assistência e o marketplace PopFaxina. O mobile entra como entrega do projeto, não como rótulo do perfil.",
+      "technologies": ["PHP", "Node.js", "Python", "Java", "JavaScript", "Flutter"]
+    }
+  ],
+  "projectsIntro": {
+    "title": "Projetos",
+    "subtitle": "Os mesmos projetos de antes. A leitura começa pelas APIs, pela automação e pela web. Aplicativos Flutter continuam na lista, mais abaixo."
+  },
+  "projects": [
+    {
+      "id": "proj-nest",
+      "title": "APIs Node.js / NestJS",
+      "description": "CRUD REST com JWT, Swagger e Redoc. Demo pública no GitHub Pages.",
+      "technologies": ["Node.js", "NestJS", "JWT", "Swagger", "REST"],
+      "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=480&fit=crop",
+      "link": "demos/apis-nestjs/",
+      "githubLink": "https://github.com/reinaldobarreto/apis-node-nestjs-demo",
+      "featured": true,
+      "isPrivate": false
+    },
+    {
+      "id": "proj-fastapi",
+      "title": "FastAPI — CRUD REST + OpenAPI",
+      "description": "Endpoints CRUD em Python, com Swagger, Redoc e modelagem simples de API.",
+      "technologies": ["Python", "FastAPI", "Pydantic", "OpenAPI", "REST"],
+      "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&h=480&fit=crop",
+      "link": "demos/apis-fastapi/",
+      "githubLink": "",
+      "featured": true,
+      "isPrivate": false
+    },
+    {
+      "id": "proj-django",
+      "title": "Django + DRF — CRUD REST",
+      "description": "Serializer, viewset e rotas no Django REST Framework, com documentação OpenAPI.",
+      "technologies": ["Python", "Django", "DRF", "OpenAPI", "REST"],
+      "image": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&h=480&fit=crop",
+      "link": "demos/apis-django/",
+      "githubLink": "",
+      "featured": true,
+      "isPrivate": false
+    },
+    {
+      "id": "proj-data",
+      "title": "Python — análise e KPIs",
+      "description": "Leitura de CSV, limpeza e indicadores com estatística descritiva.",
+      "technologies": ["Python", "Pandas", "NumPy", "KPIs"],
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=480&fit=crop",
+      "link": "demos/data-analysis-python/",
+      "githubLink": "",
+      "featured": false,
+      "isPrivate": false
+    },
+    {
+      "id": "proj-pdf",
+      "title": "PDFTurbo",
+      "description": "Ferramenta de otimização de PDF: interface em React e processamento em Python.",
+      "technologies": ["Python", "React", "Vite", "PDF"],
+      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=480&fit=crop",
+      "link": "demos/pdfturbo/",
+      "githubLink": "https://github.com/reinaldobarreto/pdfturbo",
+      "featured": false,
+      "isPrivate": false
+    },
+    {
+      "id": "proj-site",
+      "title": "Este portfólio",
+      "description": "Site em React, TypeScript e Tailwind, com conteúdo editável e publicação pelo próprio GitHub Pages.",
+      "technologies": ["React", "TypeScript", "Vite", "Tailwind CSS"],
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=480&fit=crop",
+      "link": "https://github.com/reinaldobarreto/portfolio-reinaldo",
+      "githubLink": "https://github.com/reinaldobarreto/portfolio-reinaldo",
+      "featured": false,
+      "isPrivate": false
+    },
+    {
+      "id": "proj-saber",
+      "title": "Show do Saber",
+      "description": "Aplicação interativa em JavaScript, pensada primeiro para o celular.",
+      "technologies": ["JavaScript", "HTML", "CSS"],
+      "image": "asset:quiz",
+      "link": "https://ais-pre-4h6kbb4exa66hc6vpngoaf-502257953705.us-east1.run.app/",
+      "githubLink": "https://github.com/reinaldobarreto/quiz-biblico",
+      "featured": false,
+      "isPrivate": false
+    },
+    {
+      "id": "proj-fin",
+      "title": "FinTrack360",
+      "description": "Aplicativo de controle financeiro. Uma entrega mobile entre outras, com painel, categorias e dados locais.",
+      "technologies": ["Flutter", "Dart", "SQLite", "Android", "iOS"],
+      "image": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=800&h=480&fit=crop",
+      "link": "https://reinaldobarreto.github.io/fintrack360/",
+      "githubLink": "https://github.com/reinaldobarreto/fintrack360",
+      "featured": false,
+      "isPrivate": false
+    },
+    {
+      "id": "proj-contagem",
+      "title": "Contagem de assistência",
+      "description": "Registro e contagem com uso offline e relatório rápido no celular.",
+      "technologies": ["Flutter", "Dart", "SQLite", "Android"],
+      "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=480&fit=crop",
+      "link": "https://github.com/reinaldobarreto/contagem_assistencia_teocratica",
+      "githubLink": "https://github.com/reinaldobarreto/contagem_assistencia_teocratica",
+      "featured": false,
+      "isPrivate": false
+    },
+    {
+      "id": "proj-pop",
+      "title": "PopFaxina",
+      "description": "Marketplace de serviços em andamento: aplicativo e API para agenda, prestadores e notificações.",
+      "technologies": ["Flutter", "Python", "FastAPI", "PostgreSQL"],
+      "image": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&h=480&fit=crop",
+      "link": "https://github.com/reinaldobarreto/popfaxina",
+      "githubLink": "https://github.com/reinaldobarreto/popfaxina",
+      "featured": false,
+      "isPrivate": false
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-ads",
+      "title": "Análise e Desenvolvimento de Sistemas",
+      "place": "Centro Universitário Jorge Amado (UNIJORGE) · 2021–2023"
+    },
+    {
+      "id": "edu-adm",
+      "title": "Técnico em Administração",
+      "place": "CEEP Newton Sucupira · 1994–1996"
+    }
+  ],
+  "languages": [
+    { "id": "lang-pt", "label": "Português", "level": "Nativo" },
+    { "id": "lang-en", "label": "Inglês técnico", "level": "Leitura e escrita" },
+    { "id": "lang-es", "label": "Espanhol", "level": "Básico" }
+  ],
+  "contact": {
+    "eyebrow": "Contato",
+    "title": "Vamos trabalhar juntos",
+    "subtitle": "PHP/Laravel, Node.js, Java, C/C++, Python, sustentação de legado ou uma página nova com SSR."
+  }
+}

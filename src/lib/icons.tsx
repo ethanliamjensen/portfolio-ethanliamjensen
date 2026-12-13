@@ -1,0 +1,35 @@
+import type { LucideIcon } from "lucide-react";
+import {
+  Code2,
+  Server,
+  Coffee,
+  Cpu,
+  Terminal,
+  Brain,
+  Layers,
+  Globe,
+  Database,
+  Smartphone,
+  ShieldCheck,
+  Cloud,
+} from "lucide-react";
+
+/** Mapa de id de ícone (usado no portfolio.json) para ícone do lucide. */
+export const SKILL_ICONS: Record<string, LucideIcon> = {
+  php: Code2,
+  node: Server,
+  java: Coffee,
+  cpp: Cpu,
+  python: Terminal,
+  ai: Brain,
+  legacy: Layers,
+  web: Globe,
+  sql: Database,
+  mobile: Smartphone,
+  security: ShieldCheck,
+  cloud: Cloud,
+};
+
+export function getSkillIcon(id?: string): LucideIcon {
+  return (id && SKILL_ICONS[id]) || Code2;
+}

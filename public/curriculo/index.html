@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Currículo | Reinaldo Barreto — Flutter/Dart & Full Stack Sênior</title>
+  <title>Currículo | Ethan Liam Jensen — Programador poliglota (PHP/Laravel · Node.js · Java · C/C++ · Python)</title>
   <meta
     name="description"
-    content="Currículo imprimível de Reinaldo Barreto da Silva: especialista Flutter/Dart (Android, iOS e Web) e desenvolvedor full stack sênior com Python, Node.js, Java/Spring e SQL."
+    content="Currículo imprimível de Ethan Liam Jensen: programador de várias linguagens — PHP/Laravel e Livewire, Node.js, Java, C/C++ e Python — com SSR, legado e IA no fluxo de trabalho."
   />
   <link rel="icon" href="../favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,10 +19,11 @@
       --ink: #0b1b2b;
       --muted: #4b5c6b;
       --line: #d9e6f2;
-      --flutter: #0175C2;
+      --php: #4F5B93;
+      --php-light: #777BB4;
       --sky: #13B9FD;
       --navy: #042B59;
-      --dart: #00B4AB;
+      --teal: #00B4AB;
       --paper: #ffffff;
       --soft: #f4f9ff;
     }
@@ -35,14 +36,14 @@
     }
     .toolbar {
       position: sticky; top: 0; z-index: 20;
-      display: flex; gap: 10px; justify-content: center; align-items: center;
+      display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap;
       padding: 12px; background: rgba(4,43,89,.94); color: #fff;
     }
     .toolbar span { font-size: 13px; opacity: .85; }
     .btn {
       border: 0; cursor: pointer; font-weight: 700; font-size: 13px;
       padding: 9px 16px; border-radius: 999px; text-decoration: none;
-      background: linear-gradient(135deg, var(--sky), var(--flutter)); color: #fff;
+      background: linear-gradient(135deg, var(--php-light), var(--php)); color: #fff;
     }
     .btn.ghost { background: rgba(255,255,255,.14); }
     .sheet {
@@ -52,23 +53,24 @@
     }
     .sheet::before {
       content: ""; position: absolute; inset: 0 0 auto 0; height: 6px;
-      background: linear-gradient(90deg, var(--sky), var(--flutter), var(--navy));
+      background: linear-gradient(90deg, var(--php-light), var(--php), var(--navy));
     }
     .page-break { page-break-before: always; }
     header.head { display: flex; gap: 18px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
-    .avatar { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid var(--sky); flex: none; }
+    .avatar { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid var(--php-light); flex: none; }
     h1 { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -.02em; }
-    .role { margin: 4px 0 8px; font-size: 13.5px; font-weight: 700; color: var(--flutter); }
+    .name-note { margin: 4px 0 0; font-size: 10.5px; color: var(--muted); font-style: italic; }
+    .role { margin: 6px 0 8px; font-size: 13px; font-weight: 700; color: var(--php); }
     .contact { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--muted); }
     .contact a { color: var(--muted); text-decoration: none; }
     section { margin-top: 16px; }
     .section-title {
-      color: var(--flutter); font-size: 11.5px; font-weight: 800;
+      color: var(--php); font-size: 11.5px; font-weight: 800;
       letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px;
     }
     .section-title::after {
       content: ""; display: block; width: 46px; height: 2px; margin-top: 6px;
-      border-radius: 999px; background: linear-gradient(90deg, var(--sky), transparent);
+      border-radius: 999px; background: linear-gradient(90deg, var(--php-light), transparent);
     }
     p, li { font-size: 11.8px; line-height: 1.55; color: var(--ink); }
     .muted { color: var(--muted); }
@@ -77,7 +79,7 @@
       font-size: 10.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px;
       background: var(--soft); border: 1px solid var(--line); color: var(--navy);
     }
-    .chip.hi { background: linear-gradient(135deg, var(--sky), var(--flutter)); color: #fff; border-color: transparent; }
+    .chip.hi { background: linear-gradient(135deg, var(--php-light), var(--php)); color: #fff; border-color: transparent; }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
     .skill-row { margin-bottom: 9px; }
     .skill-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--navy); margin-bottom: 5px; }
@@ -85,12 +87,12 @@
     .job:last-child { border-bottom: 0; }
     .job-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
     .job-role { font-size: 13px; font-weight: 800; margin: 0; }
-    .job-period { font-size: 10.5px; font-weight: 700; color: var(--dart); white-space: nowrap; }
-    .job-company { font-size: 11px; font-weight: 700; color: var(--flutter); margin: 2px 0 6px; text-transform: uppercase; letter-spacing: .05em; }
+    .job-period { font-size: 10.5px; font-weight: 700; color: var(--teal); white-space: nowrap; }
+    .job-company { font-size: 11px; font-weight: 700; color: var(--php); margin: 2px 0 6px; text-transform: uppercase; letter-spacing: .05em; }
     ul { margin: 0 0 8px; padding-left: 16px; }
     .card { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--soft); }
     .card h4 { margin: 0 0 4px; font-size: 12px; color: var(--navy); }
-    .card a { color: var(--flutter); font-size: 10.5px; text-decoration: none; word-break: break-all; }
+    .card a { color: var(--php); font-size: 10.5px; text-decoration: none; word-break: break-all; }
     footer.foot { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 8px; font-size: 10px; color: var(--muted); text-align: center; }
     @media print {
       body { background: #fff; }
@@ -106,7 +108,7 @@
 </head>
 <body>
   <div class="toolbar">
-    <span>Currículo — Reinaldo Barreto</span>
+    <span>Currículo — Ethan Liam Jensen</span>
     <button class="btn" onclick="window.print()">Baixar em PDF / Imprimir</button>
     <a class="btn ghost" href="../">Voltar ao portfólio</a>
   </div>
@@ -114,15 +116,16 @@
   <!-- PÁGINA 1 -->
   <article class="sheet">
     <header class="head">
-      <img class="avatar" src="./foto-perfil.png" alt="Reinaldo Barreto da Silva" />
+      <img class="avatar" src="./foto-perfil.png" alt="Ethan Liam Jensen" />
       <div>
-        <h1>Reinaldo Barreto da Silva</h1>
-        <p class="role">Desenvolvedor Mobile Flutter/Dart · Full Stack Sênior (Python · Node.js · Java/Spring)</p>
+        <h1>Ethan Liam Jensen</h1>
+        <p class="name-note">Registro civil atual: Reinaldo Barreto — alteração de nome em andamento.</p>
+        <p class="role">Programador poliglota · PHP/Laravel &amp; Livewire · Node.js · Java · C/C++ · Python</p>
         <div class="contact">
           <span>Navegantes – SC, Brasil</span>
           <span>+55 (47) 98830-2308 (WhatsApp)</span>
-          <a href="mailto:reinaldo3178@gmail.com">reinaldo3178@gmail.com</a>
-          <a href="https://www.linkedin.com/in/reinaldo-barreto-840896253" target="_blank" rel="noopener">linkedin.com/in/reinaldo-barreto</a>
+          <a href="mailto:ethan.liam.jensen.bs@gmail.com">ethan.liam.jensen.bs@gmail.com</a>
+          <a href="https://www.linkedin.com/in/reinaldo-barreto/" target="_blank" rel="noopener">linkedin.com/in/reinaldo-barreto</a>
           <a href="https://github.com/reinaldobarreto" target="_blank" rel="noopener">github.com/reinaldobarreto</a>
         </div>
       </div>
@@ -131,28 +134,28 @@
     <section>
       <h2 class="section-title">Resumo Profissional</h2>
       <p>
-        Desenvolvedor com mais de 6 anos de experiência em sistemas corporativos e do setor público, hoje
-        <strong>especializado em Flutter/Dart</strong> para aplicativos multiplataforma (Android, iOS e Web) a partir de um
-        único código-base. Atuo de ponta a ponta: UI Material 3 fluida (60/120fps), Clean Architecture com Riverpod/BLoC,
-        persistência offline-first (SQLite, Hive, Isar), integração com Firebase e consumo de APIs REST — além de construir
-        o próprio backend em Python/FastAPI, Node/NestJS ou Java/Spring Boot. Base sólida em segurança (OAuth2, JWT),
-        bancos relacionais, Docker e CI/CD para publicação nas lojas.
+        Programador de várias linguagens, da base legada ao que está em uso agora. O caminho de maior resultado passou por
+        <strong>PHP com Laravel e Livewire</strong> (framework de maior uso prático), <strong>Node.js</strong>,
+        <strong>Java</strong>, <strong>C/C++</strong> e <strong>Python</strong> — incluindo HTML, CSS e JavaScript na raiz.
+        Atua em sistemas antigos que continuam em produção e no que há de atual: interfaces com <strong>SSR</strong>,
+        <strong>Livewire</strong> no PHP e apoio de <strong>inteligência artificial</strong> no dia a dia, sem abandonar o
+        código que se lê e se sustenta.
       </p>
       <div class="chips" style="margin-top:8px">
-        <span class="chip hi">Flutter</span><span class="chip hi">Dart</span><span class="chip hi">Android</span>
-        <span class="chip hi">iOS</span><span class="chip hi">Flutter Web</span>
-        <span class="chip">Firebase</span><span class="chip">Riverpod / BLoC</span><span class="chip">Clean Architecture</span>
-        <span class="chip">Python / FastAPI</span><span class="chip">Node.js / NestJS</span><span class="chip">Java / Spring Boot</span>
-        <span class="chip">PostgreSQL</span><span class="chip">Docker &amp; CI/CD</span>
+        <span class="chip hi">PHP</span><span class="chip hi">Laravel</span><span class="chip hi">Livewire</span>
+        <span class="chip hi">Node.js</span><span class="chip hi">Java</span>
+        <span class="chip">C / C++</span><span class="chip">Python</span>
+        <span class="chip">HTML / CSS / JavaScript</span><span class="chip">SSR</span>
+        <span class="chip">PostgreSQL / MySQL / Oracle</span><span class="chip">IA assistiva</span>
       </div>
     </section>
 
     <section>
       <h2 class="section-title">Objetivo</h2>
       <p>
-        Atuar como <strong>Desenvolvedor Mobile Flutter/Dart Sênior</strong> ou <strong>Full Stack</strong>, entregando apps
-        de alta qualidade para Android e iOS integrados a APIs modernas, com foco em performance, arquitetura escalável e
-        experiência do usuário.
+        Atuar como <strong>desenvolvedor full stack poliglota</strong> — com PHP/Laravel e Livewire como frente principal e
+        apoio em Node.js, Java, C/C++ e Python — entregando aplicações web confiáveis, APIs e sustentação de sistemas
+        legados, com renderização no servidor (SSR) quando a página precisa nascer pronta.
       </p>
     </section>
 
@@ -161,77 +164,73 @@
       <div class="grid2">
         <div>
           <div class="skill-row">
-            <div class="skill-label">Mobile — Especialidade</div>
+            <div class="skill-label">PHP, Laravel &amp; Livewire — principal</div>
             <div class="chips">
-              <span class="chip hi">Flutter</span><span class="chip hi">Dart</span><span class="chip">Material 3</span>
-              <span class="chip">Cupertino</span><span class="chip">Slivers</span><span class="chip">Animations</span>
-              <span class="chip">Responsive / Adaptive</span>
+              <span class="chip hi">PHP</span><span class="chip hi">Laravel</span><span class="chip hi">Livewire</span>
+              <span class="chip">Blade</span><span class="chip">Eloquent</span><span class="chip">MySQL</span>
+              <span class="chip">SSR</span><span class="chip">HTML / CSS / JavaScript</span>
             </div>
           </div>
           <div class="skill-row">
-            <div class="skill-label">Arquitetura &amp; Estado</div>
+            <div class="skill-label">Node.js</div>
             <div class="chips">
-              <span class="chip">Riverpod</span><span class="chip">BLoC / Cubit</span><span class="chip">Provider</span>
-              <span class="chip">GetX</span><span class="chip">Clean Architecture</span><span class="chip">MVVM</span>
-              <span class="chip">go_router</span><span class="chip">Freezed</span><span class="chip">get_it</span>
+              <span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">Express</span>
+              <span class="chip">TypeScript</span><span class="chip">JWT</span><span class="chip">REST</span>
+              <span class="chip">Swagger</span>
             </div>
           </div>
           <div class="skill-row">
-            <div class="skill-label">Dados &amp; Offline-first</div>
+            <div class="skill-label">Java</div>
             <div class="chips">
-              <span class="chip">sqflite</span><span class="chip">Hive</span><span class="chip">Isar</span>
-              <span class="chip">Drift</span><span class="chip">Dio</span><span class="chip">Retrofit</span>
-              <span class="chip">JSON Serializable</span>
+              <span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Java EE</span>
+              <span class="chip">JSP</span><span class="chip">JPA</span><span class="chip">Maven</span>
+              <span class="chip">REST</span>
             </div>
           </div>
           <div class="skill-row">
-            <div class="skill-label">Firebase &amp; Serviços</div>
+            <div class="skill-label">C e C++ — base de sistemas</div>
             <div class="chips">
-              <span class="chip">Auth</span><span class="chip">Firestore</span><span class="chip">Cloud Functions</span>
-              <span class="chip">FCM Push</span><span class="chip">Crashlytics</span><span class="chip">Remote Config</span>
-              <span class="chip">Supabase</span>
+              <span class="chip">C</span><span class="chip">C++</span><span class="chip">Ponteiros</span>
+              <span class="chip">Memória</span><span class="chip">STL</span><span class="chip">Compilação &amp; depuração</span>
             </div>
           </div>
         </div>
         <div>
           <div class="skill-row">
-            <div class="skill-label">Nativo &amp; Publicação</div>
+            <div class="skill-label">Python</div>
             <div class="chips">
-              <span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">Swift</span>
-              <span class="chip">Platform Channels</span><span class="chip">Gradle</span><span class="chip">Xcode</span>
-              <span class="chip">Play Store</span><span class="chip">App Store</span>
+              <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Django</span>
+              <span class="chip">Pandas</span><span class="chip">Automação</span><span class="chip">SQL</span>
             </div>
           </div>
           <div class="skill-row">
-            <div class="skill-label">Backend &amp; APIs</div>
+            <div class="skill-label">Web &amp; SSR</div>
             <div class="chips">
-              <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Django / DRF</span>
-              <span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">Java EE</span>
-              <span class="chip">Spring Boot</span><span class="chip">REST</span><span class="chip">Swagger/OpenAPI</span>
+              <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+              <span class="chip">React</span><span class="chip">Vue.js</span><span class="chip">Angular</span>
+              <span class="chip">Vite</span><span class="chip">SSR</span>
             </div>
           </div>
           <div class="skill-row">
-            <div class="skill-label">Front-end Web</div>
+            <div class="skill-label">Raiz e legado</div>
             <div class="chips">
-              <span class="chip">TypeScript</span><span class="chip">Angular</span><span class="chip">React</span>
-              <span class="chip">Vue.js</span><span class="chip">Next.js</span><span class="chip">Vite</span>
-              <span class="chip">Tailwind CSS</span><span class="chip">jQuery / Vanilla JS</span>
+              <span class="chip">jQuery</span><span class="chip">JSP</span><span class="chip">ERP</span>
+              <span class="chip">Permissões</span><span class="chip">Sustentação</span>
             </div>
           </div>
           <div class="skill-row">
-            <div class="skill-label">Dados, DevOps &amp; Segurança</div>
+            <div class="skill-label">Dados, DevOps &amp; IA</div>
             <div class="chips">
               <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Oracle</span>
-              <span class="chip">Git</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span>
-              <span class="chip">Codemagic</span><span class="chip">OAuth2</span><span class="chip">JWT</span>
-              <span class="chip">Spring Security</span><span class="chip">Scrum / Kanban</span>
+              <span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">OAuth2 / JWT</span>
+              <span class="chip">IA assistiva</span><span class="chip">Revisão de código</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <footer class="foot">Reinaldo Barreto da Silva · RBtech Programação e Comércio · Página 1 de 2</footer>
+    <footer class="foot">Ethan Liam Jensen · CoreLabs · Página 1 de 2</footer>
   </article>
 
   <!-- PÁGINA 2 -->
@@ -241,15 +240,14 @@
 
       <div class="job">
         <div class="job-top">
-          <h3 class="job-role">Desenvolvedor Mobile Flutter/Dart — Freelance (RBtech)</h3>
-          <span class="job-period">2024 – Atual · 1+ ano</span>
+          <h3 class="job-role">Analista em suporte, RMA e desenvolvimento interno</h3>
+          <span class="job-period">Atual</span>
         </div>
-        <div class="job-company">RBtech Programação e Comércio · Navegantes/SC</div>
+        <div class="job-company">Grupo Prexx · alocado na Vendemmia (Navegantes/SC)</div>
         <ul>
-          <li>Mais de 1 ano dedicado a projetos freelance em <strong>Flutter/Dart</strong>, com apps para Android, iOS e Web a partir de um único código-base.</li>
-          <li>Clean Architecture + Riverpod/BLoC, rotas declarativas com go_router e testes de widget/unitários.</li>
-          <li>Offline-first com SQLite/Hive, sincronização com APIs REST (Dio) e autenticação com Firebase Auth/JWT.</li>
-          <li>Entregas: <strong>FinTrack360</strong> (finanças pessoais) e <strong>Contagem de Assistência</strong>; em andamento: <strong>PopFaxina</strong> (marketplace de serviços com app Flutter + backend Python/FastAPI).</li>
+          <li>Diagnóstico de hardware e RMA, sustentação de sistemas e ferramentas internas.</li>
+          <li>Aplicação web e servidores locais em <strong>Node.js</strong> para padronizar o diagnóstico.</li>
+          <li>Scripts em <strong>Python</strong> e macros em Excel/VBA para relatório e rotina operacional.</li>
         </ul>
       </div>
 
@@ -260,36 +258,46 @@
         </div>
         <div class="job-company">PRODEB — Companhia de Processamento de Dados da Bahia</div>
         <ul>
-          <li>Desenvolvimento e manutenção de sistemas web com <strong>Vue.js</strong> e <strong>Spring Boot</strong> para órgãos estaduais.</li>
-          <li>APIs RESTful seguras (OAuth2/JWT), versionamento com Git e práticas DevOps/CI-CD.</li>
-          <li>APIs projetadas para consumo multi-cliente, incluindo front-ends web e aplicativos móveis.</li>
+          <li>Sistemas web para órgãos estaduais com <strong>Vue.js</strong> e <strong>Spring Boot (Java)</strong>.</li>
+          <li>APIs REST com OAuth2/JWT, versionamento com Git e rotinas de CI/CD.</li>
         </ul>
       </div>
 
       <div class="job">
         <div class="job-top">
-          <h3 class="job-role">Desenvolvedor Full Stack &amp; Mobile</h3>
+          <h3 class="job-role">Analista de sistemas (suporte e sustentação)</h3>
           <span class="job-period">Mar/2022 – Mai/2022</span>
         </div>
-        <div class="job-company">LAMPP IT Solutions</div>
+        <div class="job-company">LAMPP-IT Solutions</div>
         <ul>
-          <li>Projetos de segurança pública com <strong>Node.js</strong> e serviços <strong>Java/Spring Boot</strong> no back-end e <strong>Angular 2+</strong> no front.</li>
-          <li>Atuação no <strong>módulo de aplicativo interno em Flutter/Dart</strong> para consulta em campo: telas responsivas, login seguro e cache offline.</li>
-          <li>Integração do app com as APIs REST existentes e bancos relacionais, reduzindo a dependência do desktop em operações externas.</li>
+          <li>Atendimento, triagem e incidentes em sistemas internos.</li>
+          <li>Apoio em <strong>Java</strong> e <strong>SQL</strong> para achar causa de falha.</li>
+          <li>Projetos com <strong>Node.js</strong>, Java/Spring Boot e Angular.</li>
         </ul>
       </div>
 
       <div class="job">
         <div class="job-top">
-          <h3 class="job-role">Desenvolvedor Full Stack &amp; Mobile</h3>
+          <h3 class="job-role">Programador — suporte técnico e sistemas</h3>
           <span class="job-period">Nov/2019 – Mar/2022</span>
         </div>
-        <div class="job-company">EDZA Planejamento Consultoria e Informática LTDA</div>
+        <div class="job-company">EDZA Planejamento Consultoria e Informática</div>
         <ul>
-          <li>Sistemas administrativos para prefeituras (RH, Tributário e Contábil) com <strong>Java EE/Spring Boot, JSP, Vanilla JS e jQuery</strong>.</li>
-          <li>Módulos modernos em <strong>Angular</strong> e <strong>Vue.js</strong> integrados aos sistemas legados.</li>
-          <li>Prototipação e desenvolvimento do <strong>módulo de app interno em Flutter/Dart</strong> para servidores públicos: holerite, protocolo e consultas tributárias no celular, consumindo as APIs REST dos sistemas existentes.</li>
-          <li>Manutenção e suporte de legados com foco em qualidade, performance e continuidade operacional.</li>
+          <li>Sistemas administrativos de prefeituras (RH, Tributário e Contábil) em <strong>Java EE/Spring Boot, JSP, JavaScript e jQuery</strong>.</li>
+          <li>Módulos mais novos em <strong>Angular</strong> e <strong>Vue.js</strong>.</li>
+          <li>Suporte a ERP, SQL (PostgreSQL, MySQL e Oracle), permissões e rotinas de legado.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-top">
+          <h3 class="job-role">Desenvolvimento sob demanda</h3>
+          <span class="job-period">Entregas pontuais</span>
+        </div>
+        <div class="job-company">Projetos próprios e freelance</div>
+        <ul>
+          <li>Peças avulsas em mais de uma linguagem: APIs, automações, páginas web e alguns aplicativos.</li>
+          <li>Entre eles <strong>FinTrack360</strong>, contagem de assistência e o marketplace <strong>PopFaxina</strong>.</li>
         </ul>
       </div>
     </section>
@@ -298,46 +306,46 @@
       <h2 class="section-title">Projetos em Destaque</h2>
       <div class="grid2">
         <div class="card">
-          <h4>FinTrack360 — App Flutter Financeiro</h4>
-          <p class="muted" style="margin:0 0 4px">Controle financeiro pessoal/familiar, mobile-first com build web para teste rápido.</p>
-          <a href="https://reinaldobarreto.github.io/fintrack360/" target="_blank" rel="noopener">reinaldobarreto.github.io/fintrack360</a>
+          <h4>APIs Node.js / NestJS</h4>
+          <p class="muted" style="margin:0 0 4px">CRUD REST com JWT, Swagger e Redoc. Demo pública.</p>
+          <a href="https://github.com/reinaldobarreto/apis-node-nestjs-demo" target="_blank" rel="noopener">github.com/reinaldobarreto/apis-node-nestjs-demo</a>
         </div>
         <div class="card">
-          <h4>Contagem de Assistência — Flutter</h4>
-          <p class="muted" style="margin:0 0 4px">Registro e relatórios offline-first, interface simples e rápida.</p>
-          <a href="https://github.com/reinaldobarreto/contagem_assistencia_teocratica" target="_blank" rel="noopener">github.com/reinaldobarreto/contagem_assistencia_teocratica</a>
-        </div>
-        <div class="card">
-          <h4>PopFaxina — Marketplace de Serviços (em andamento)</h4>
-          <p class="muted" style="margin:0 0 4px">App Flutter (Android/iOS) + backend Python/FastAPI, agendamentos e push.</p>
-          <a href="https://github.com/reinaldobarreto/popfaxina" target="_blank" rel="noopener">github.com/reinaldobarreto/popfaxina</a>
-        </div>
-        <div class="card">
-          <h4>Portfólio &amp; Demos de API</h4>
-          <p class="muted" style="margin:0 0 4px">Vite + React + TypeScript, com demos FastAPI, Django/DRF e NestJS.</p>
+          <h4>FastAPI — CRUD REST + OpenAPI</h4>
+          <p class="muted" style="margin:0 0 4px">Endpoints CRUD em Python com Swagger e Redoc.</p>
           <a href="https://github.com/reinaldobarreto" target="_blank" rel="noopener">github.com/reinaldobarreto</a>
+        </div>
+        <div class="card">
+          <h4>Django + DRF — CRUD REST</h4>
+          <p class="muted" style="margin:0 0 4px">Serializer, viewset e rotas no Django REST Framework.</p>
+          <a href="https://github.com/reinaldobarreto" target="_blank" rel="noopener">github.com/reinaldobarreto</a>
+        </div>
+        <div class="card">
+          <h4>Portfólio &amp; demos</h4>
+          <p class="muted" style="margin:0 0 4px">Vite + React + TypeScript, com demos de API e conteúdo editável.</p>
+          <a href="https://github.com/reinaldobarreto/portfolio-reinaldo" target="_blank" rel="noopener">github.com/reinaldobarreto/portfolio-reinaldo</a>
         </div>
       </div>
     </section>
 
     <section>
       <h2 class="section-title">Formação Acadêmica</h2>
-      <p><strong>Análise e Desenvolvimento de Sistemas</strong> — Centro Universitário Jorge Amado (UNIJORGE)</p>
-      <p><strong>Técnico em Administração</strong> — CEEP Newton Sucupira</p>
+      <p><strong>Análise e Desenvolvimento de Sistemas</strong> — Centro Universitário Jorge Amado (UNIJORGE) · 2021–2023</p>
+      <p><strong>Técnico em Administração</strong> — CEEP Newton Sucupira · 1994–1996</p>
     </section>
 
     <section>
       <h2 class="section-title">Cursos e Certificações</h2>
       <ul>
-        <li>Flutter &amp; Dart — desenvolvimento de apps Android e iOS (estudo contínuo e prática em projetos reais)</li>
-        <li>React.js Completo — Udemy (2023) · Full Stack com Node.js e Vue.js — Udemy (2023)</li>
-        <li>JavaScript Completo — Hcode Treinamentos (2023) · PHP com Orientação a Objetos — Udemy (2023)</li>
+        <li>PHP com Orientação a Objetos — Udemy (2023)</li>
+        <li>JavaScript Completo — Hcode Treinamentos (2023) · React.js Completo — Udemy (2023)</li>
+        <li>Full Stack com Node.js e Vue.js — Udemy (2023)</li>
         <li>APIs RESTful com Spring Boot e Java — Udemy (2022) · Angular com TypeScript — Udemy (2022)</li>
         <li>Inglês — Matheus Werner Jerke</li>
       </ul>
     </section>
 
-    <footer class="foot">Reinaldo Barreto da Silva · +55 (47) 98830-2308 · reinaldo3178@gmail.com · Página 2 de 2</footer>
+    <footer class="foot">Ethan Liam Jensen · +55 (47) 98830-2308 · ethan.liam.jensen.bs@gmail.com · Página 2 de 2</footer>
   </article>
 </body>
 </html>

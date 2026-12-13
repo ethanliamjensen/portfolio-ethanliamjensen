@@ -1,14 +1,44 @@
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Github, Linkedin } from 'lucide-react';
+import type { PortfolioContent } from '../lib/portfolio';
 
-const contacts = [
-  { icon: Mail, label: 'Email', value: 'corelabs.dev.nexus@gmail.com', href: 'mailto:corelabs.dev.nexus@gmail.com', color: 'text-portfolio-primary' },
-  { icon: Phone, label: 'WhatsApp', value: '+55 (47) 98830-2308', href: 'tel:+5547988302308', color: 'text-portfolio-green' },
-  { icon: Linkedin, label: 'LinkedIn', value: 'Conecte-se comigo', href: 'https://www.linkedin.com/in/reinaldo-barreto/', color: 'text-portfolio-secondary' },
-  { icon: Github, label: 'GitHub', value: 'Veja meus projetos', href: 'https://github.com/reinaldobarreto', color: 'text-foreground' },
-];
+interface ContactSectionProps {
+  profile: PortfolioContent['profile'];
+  contact: PortfolioContent['contact'];
+}
 
-const ContactSection = () => {
+const ContactSection = ({ profile, contact }: ContactSectionProps) => {
+  const contacts = [
+    {
+      icon: Mail,
+      label: 'Email',
+      value: profile.email,
+      href: `mailto:${profile.email}`,
+      color: 'text-portfolio-primary',
+    },
+    {
+      icon: Phone,
+      label: 'WhatsApp',
+      value: profile.phone,
+      href: profile.phoneHref,
+      color: 'text-portfolio-green',
+    },
+    {
+      icon: Linkedin,
+      label: 'LinkedIn',
+      value: 'Conecte-se comigo',
+      href: profile.linkedin,
+      color: 'text-portfolio-secondary',
+    },
+    {
+      icon: Github,
+      label: 'GitHub',
+      value: 'Veja meus projetos',
+      href: profile.github,
+      color: 'text-foreground',
+    },
+  ];
+
   return (
     <section className="py-24">
       <div className="container mx-auto px-6">
@@ -19,21 +49,23 @@ const ContactSection = () => {
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          <p className="text-xs uppercase tracking-[0.4em] text-portfolio-secondary mb-4">Get in touch</p>
+          <p className="text-xs uppercase tracking-[0.4em] text-portfolio-secondary mb-4">
+            {contact.eyebrow}
+          </p>
           <h2 className="text-4xl md:text-5xl font-black mb-4 portfolio-text-gradient">
-            Vamos Trabalhar Juntos
+            {contact.title}
           </h2>
           <p className="text-base text-muted-foreground max-w-xl mx-auto">
-            Entre em contato para discutir apps React Native, backends Node/NestJS ou frontends Next.js/Vite
+            {contact.subtitle}
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
           {contacts.map((c, i) => (
             <motion.a
               key={c.label}
               href={c.href}
-              target={c.href.startsWith('http') ? '_blank' : undefined}
+              target={c.href?.startsWith('http') ? '_blank' : undefined}
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -58,12 +90,12 @@ const ContactSection = () => {
           viewport={{ once: true }}
           className="text-center mt-14"
         >
-          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full neuo-inset-sm text-sm text-muted-foreground mb-4">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-5 py-2.5 rounded-full neuo-inset-sm text-sm text-muted-foreground mb-4">
             <MapPin className="w-4 h-4 text-portfolio-primary" />
-            Navegantes, SC — Brasil
+            {profile.location}
           </div>
           <p className="text-xs text-muted-foreground">
-            © 2026 Reinaldo Barreto · CoreLabs Dev Nexus · Todos os direitos reservados.
+            © {new Date().getFullYear()} {profile.name} · {profile.brand} · Todos os direitos reservados.
           </p>
         </motion.div>
       </div>

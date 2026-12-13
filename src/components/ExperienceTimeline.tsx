@@ -1,13 +1,6 @@
 import { motion } from 'framer-motion';
 import { Briefcase, Calendar } from 'lucide-react';
-
-interface Experience {
-  company: string;
-  period: string;
-  role: string;
-  description: string;
-  technologies: string[];
-}
+import type { Experience } from '../lib/portfolio';
 
 interface ExperienceTimelineProps {
   experiences: Experience[];
@@ -22,7 +15,7 @@ const ExperienceTimeline = ({ experiences, inView }: ExperienceTimelineProps) =>
       <div className="space-y-10">
         {experiences.map((experience, index) => (
           <motion.div
-            key={experience.company}
+            key={experience.id ?? index}
             initial={{ opacity: 0, x: -40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: index * 0.15 }}
