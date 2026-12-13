@@ -149,9 +149,31 @@
   ],
   "projectsIntro": {
     "title": "Projetos",
-    "subtitle": "Os mesmos projetos de antes. A leitura começa pelas APIs, pela automação e pela web. Aplicativos Flutter continuam na lista, mais abaixo."
+    "subtitle": "A leitura começa pelo PHP e Laravel — incluindo os que estão em desenvolvimento — depois Node.js, automação com Python e a web. Aplicativos Flutter continuam na lista, mais abaixo."
   },
   "projects": [
+    {
+      "id": "proj-php-laravel",
+      "title": "Aplicação PHP + Laravel (em desenvolvimento)",
+      "description": "Sistema web em Laravel com Livewire e renderização no servidor (SSR). Em desenvolvimento — título, imagens e link do repositório entram em breve.",
+      "technologies": ["PHP", "Laravel", "Livewire", "Blade", "Eloquent", "MySQL", "SSR"],
+      "image": "https://images.unsplash.com/photo-1599507593499-a3f7d7d97667?w=800&h=480&fit=crop",
+      "link": "",
+      "githubLink": "",
+      "featured": true,
+      "isPrivate": false
+    },
+    {
+      "id": "proj-php-sistema",
+      "title": "Sistema web em PHP (em desenvolvimento)",
+      "description": "Aplicação PHP com banco de dados, autenticação e painel administrativo. Em desenvolvimento — dados, imagens e link serão publicados aqui depois.",
+      "technologies": ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "CRUD"],
+      "image": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=480&fit=crop",
+      "link": "",
+      "githubLink": "",
+      "featured": true,
+      "isPrivate": false
+    },
     {
       "id": "proj-nest",
       "title": "APIs Node.js / NestJS",
