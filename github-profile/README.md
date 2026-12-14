@@ -11,16 +11,16 @@
 
 <img src="https://raw.githubusercontent.com/github/explore/main/topics/flutter/flutter.png" width="90" alt="Flutter" />
 
-# Reinaldo Barreto da Silva
+# Ethan Liam Jensen
 
 ### 📱 Flutter/Dart Mobile Developer · 🧩 Full Stack Sênior
 
 **Android · iOS · Web — um único código-base, performance de app nativo.**
 
 [![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-13B9FD?style=for-the-badge&logo=googlechrome&logoColor=white)](https://portifolio-reinaldo-react.lovable.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/reinaldo-barreto-840896253)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ethanliamjensen)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/5547988302308)
-[![Gmail](https://img.shields.io/badge/E--mail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:reinaldo3178@gmail.com)
+[![Gmail](https://img.shields.io/badge/E--mail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ethan.liam.jensen.bs@gmail.com)
 
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
@@ -114,6 +114,6 @@ e quando preciso, escrevo também o backend em **Python/FastAPI**, **Node/NestJS
 ![Streak](https://streak-stats.demolab.com?user=ethanliamjensen&theme=tokyonight&hide_border=true&background=0D1117&ring=13B9FD&fire=0175C2)
 ![Linguagens](https://github-readme-stats.vercel.app/api/top-langs/?username=ethanliamjensen&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=13B9FD)
 
-**Vamos construir seu app?** 📱 [WhatsApp](https://wa.me/5547988302308) · ✉️ [reinaldo3178@gmail.com](mailto:reinaldo3178@gmail.com)
+**Vamos construir seu app?** 📱 [WhatsApp](https://wa.me/5547988302308) · ✉️ [ethan.liam.jensen.bs@gmail.com](mailto:ethan.liam.jensen.bs@gmail.com)
 
 </div>
