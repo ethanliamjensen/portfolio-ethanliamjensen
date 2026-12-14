@@ -13,6 +13,7 @@ import {
   User,
   KeyRound,
   ExternalLink,
+  AlertTriangle,
 } from "lucide-react";
 import {
   DEFAULT_ADMIN,
@@ -385,6 +386,24 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
     );
   };
 
+  // Credenciais: salvas automaticamente neste navegador, como o restante do painel.
+  const usingDefaultAuth = auth.user === DEFAULT_ADMIN.user && auth.pass === DEFAULT_ADMIN.pass;
+
+  const updateAuth = (patch: Partial<AdminAuth>) => {
+    const next = { ...auth, ...patch };
+    setAuth(next);
+    saveAdminAuth(next);
+  };
+
+  const updateHint = (value: string) => {
+    setHint(value);
+    try {
+      localStorage.setItem(HINT_KEY, value);
+    } catch {
+      /* ignore */
+    }
+  };
+
   // Auto-salvar: envia ao GitHub com debounce sempre que o conteúdo muda.
   useEffect(() => {
     if (!autoSave || !gh.token) return;
@@ -496,8 +515,23 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
         </div>
       </header>
 
+      {usingDefaultAuth && (
+        <div className="flex items-center justify-between gap-3 px-4 md:px-6 py-2 border-b border-border bg-portfolio-primary/10">
+          <span className="text-xs text-portfolio-primary inline-flex items-center gap-1.5">
+            <AlertTriangle size={14} className="flex-none" />
+            Você ainda está usando o login/senha padrão. Troque para proteger o painel.
+          </span>
+          <button
+            onClick={() => setTab("publicar")}
+            className="flex-none px-3 py-1.5 rounded-xl neuo-pressable text-xs font-bold text-portfolio-primary"
+          >
+            Trocar agora
+          </button>
+        </div>
+      )}
+
       {status && (
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-[110] max-w-[90%] md:max-w-md px-4 py-3 rounded-2xl neuo-flat text-xs text-portfolio-primary text-center shadow-lg">
+        <div className="absolute top-24 left-1/2 -translate-x-1/2 z-[110] max-w-[90%] md:max-w-md px-4 py-3 rounded-2xl neuo-flat text-xs text-portfolio-primary text-center shadow-lg">
           {status}
         </div>
       )}
@@ -780,32 +814,30 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
               </SectionBox>
 
               <SectionBox title="Segurança — trocar login/senha">
+                <p className="text-[11px] text-muted-foreground">
+                  Alterações salvas automaticamente neste navegador, como o resto do painel.
+                </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <TextField label="Usuário" value={auth.user} onChange={(v) => setAuth({ ...auth, user: v })} />
-                  <TextField label="Senha" value={auth.pass} onChange={(v) => setAuth({ ...auth, pass: v })} />
+                  <TextField label="Usuário" value={auth.user} onChange={(v) => updateAuth({ user: v })} />
+                  <TextField label="Senha" value={auth.pass} onChange={(v) => updateAuth({ pass: v })} />
                 </div>
                 <TextField
                   label="Dica de senha (aparece na tela de login)"
                   value={hint}
-                  onChange={(v) => setHint(v)}
+                  onChange={updateHint}
                 />
                 <p className="text-[11px] text-muted-foreground">
                   Deixe vazio para não mostrar dica. Não escreva a senha aqui — use algo que só você entenda.
                 </p>
-                <button
-                  onClick={() => {
-                    saveAdminAuth(auth);
-                    try {
-                      localStorage.setItem(HINT_KEY, hint);
-                    } catch {
-                      /* ignore */
-                    }
-                    setStatus("Login, senha e dica atualizados neste navegador.");
-                  }}
-                  className="w-full py-3 rounded-2xl neuo-pressable text-foreground font-bold inline-flex items-center justify-center gap-2"
-                >
-                  <Save size={16} /> Salvar credenciais
-                </button>
+                {usingDefaultAuth ? (
+                  <p className="text-[11px] text-portfolio-primary inline-flex items-center gap-1.5">
+                    <AlertTriangle size={12} /> Você ainda está no login/senha padrão.
+                  </p>
+                ) : (
+                  <p className="text-[11px] text-portfolio-secondary inline-flex items-center gap-1.5">
+                    <Save size={12} /> Credenciais personalizadas salvas neste navegador.
+                  </p>
+                )}
               </SectionBox>
 
               <SectionBox title="Rascunho local">
