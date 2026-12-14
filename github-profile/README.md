@@ -1,8 +1,8 @@
 <!--
   README do PERFIL do GitHub
   Como usar:
-  1) Crie (ou abra) o repositório especial: https://github.com/reinaldobarreto/reinaldobarreto
-     -> o nome do repo DEVE ser igual ao seu usuário: "reinaldobarreto"
+  1) Crie (ou abra) o repositório especial: https://github.com/ethanliamjensen/ethanliamjensen
+     -> o nome do repo DEVE ser igual ao seu usuário: "ethanliamjensen"
   2) Marque "Add a README file" (ou crie o arquivo README.md na raiz)
   3) Cole TODO o conteúdo abaixo (a partir da linha <div align="center">) e faça commit
 -->
@@ -90,9 +90,9 @@ e quando preciso, escrevo também o backend em **Python/FastAPI**, **Node/NestJS
 
 | Projeto | Descrição | Stack | Links |
 | --- | --- | --- | --- |
-| **FinTrack360** | App de controle financeiro pessoal/familiar, mobile-first com build web | Flutter · Dart · SQLite · Material 3 | [Demo](https://reinaldobarreto.github.io/fintrack360/) · [Código](https://github.com/reinaldobarreto/fintrack360) |
-| **Contagem de Assistência** | Registro e relatórios offline-first, interface simples e rápida | Flutter · Dart · SQLite | [Código](https://github.com/reinaldobarreto/contagem_assistencia_teocratica) |
-| **PopFaxina** 🚧 | Marketplace de serviços de limpeza — app Flutter + backend FastAPI (em andamento) | Flutter · Firebase · Python/FastAPI | [Código](https://github.com/reinaldobarreto/popfaxina) |
+| **FinTrack360** | App de controle financeiro pessoal/familiar, mobile-first com build web | Flutter · Dart · SQLite · Material 3 | [Demo](https://ethanliamjensen.github.io/fintrack360/) · [Código](https://github.com/ethanliamjensen/fintrack360) |
+| **Contagem de Assistência** | Registro e relatórios offline-first, interface simples e rápida | Flutter · Dart · SQLite | [Código](https://github.com/ethanliamjensen/contagem_assistencia_teocratica) |
+| **PopFaxina** 🚧 | Marketplace de serviços de limpeza — app Flutter + backend FastAPI (em andamento) | Flutter · Firebase · Python/FastAPI | [Código](https://github.com/ethanliamjensen/popfaxina) |
 | **Portfólio** | Portfólio pessoal em Vite + React + TypeScript com demos de API | React · TS · Tailwind | [Ver online](https://portifolio-reinaldo-react.lovable.app) |
 
 ---
@@ -110,9 +110,9 @@ e quando preciso, escrevo também o backend em **Python/FastAPI**, **Node/NestJS
 
 ### 📊 GitHub
 
-![Stats](https://github-readme-stats.vercel.app/api?username=reinaldobarreto&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=13B9FD&icon_color=13B9FD)
-![Streak](https://streak-stats.demolab.com?user=reinaldobarreto&theme=tokyonight&hide_border=true&background=0D1117&ring=13B9FD&fire=0175C2)
-![Linguagens](https://github-readme-stats.vercel.app/api/top-langs/?username=reinaldobarreto&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=13B9FD)
+![Stats](https://github-readme-stats.vercel.app/api?username=ethanliamjensen&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=13B9FD&icon_color=13B9FD)
+![Streak](https://streak-stats.demolab.com?user=ethanliamjensen&theme=tokyonight&hide_border=true&background=0D1117&ring=13B9FD&fire=0175C2)
+![Linguagens](https://github-readme-stats.vercel.app/api/top-langs/?username=ethanliamjensen&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=13B9FD)
 
 **Vamos construir seu app?** 📱 [WhatsApp](https://wa.me/5547988302308) · ✉️ [reinaldo3178@gmail.com](mailto:reinaldo3178@gmail.com)
 

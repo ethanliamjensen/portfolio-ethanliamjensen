@@ -9,7 +9,7 @@
     "phone": "+55 (47) 98830-2308",
     "phoneHref": "tel:+5547988302308",
     "email": "ethan.liam.jensen.bs@gmail.com",
-    "github": "https://github.com/reinaldobarreto",
+    "github": "https://github.com/ethanliamjensen",
     "linkedin": "https://www.linkedin.com/in/reinaldo-barreto/",
     "photo": "asset:profile",
     "brand": "CoreLabs · Dev Nexus",
@@ -188,7 +188,7 @@
       "technologies": ["Node.js", "NestJS", "JWT", "Swagger", "REST"],
       "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=480&fit=crop",
       "link": "demos/apis-nestjs/",
-      "githubLink": "https://github.com/reinaldobarreto/apis-node-nestjs-demo",
+      "githubLink": "https://github.com/ethanliamjensen/apis-node-nestjs-demo",
       "featured": true,
       "isPrivate": false
     },
@@ -232,7 +232,7 @@
       "technologies": ["Python", "React", "Vite", "PDF"],
       "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=480&fit=crop",
       "link": "demos/pdfturbo/",
-      "githubLink": "https://github.com/reinaldobarreto/pdfturbo",
+      "githubLink": "https://github.com/ethanliamjensen/pdfturbo",
       "featured": false,
       "isPrivate": false
     },
@@ -242,8 +242,8 @@
       "description": "Site em React, TypeScript e Tailwind, com conteúdo editável e publicação pelo próprio GitHub Pages.",
       "technologies": ["React", "TypeScript", "Vite", "Tailwind CSS"],
       "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=480&fit=crop",
-      "link": "https://github.com/reinaldobarreto/portfolio-reinaldo",
-      "githubLink": "https://github.com/reinaldobarreto/portfolio-reinaldo",
+      "link": "https://github.com/ethanliamjensen/portfolio-reinaldo",
+      "githubLink": "https://github.com/ethanliamjensen/portfolio-reinaldo",
       "featured": false,
       "isPrivate": false
     },
@@ -254,7 +254,7 @@
       "technologies": ["JavaScript", "HTML", "CSS"],
       "image": "asset:quiz",
       "link": "https://ais-pre-4h6kbb4exa66hc6vpngoaf-502257953705.us-east1.run.app/",
-      "githubLink": "https://github.com/reinaldobarreto/quiz-biblico",
+      "githubLink": "https://github.com/ethanliamjensen/quiz-biblico",
       "featured": false,
       "isPrivate": false
     },
@@ -264,8 +264,8 @@
       "description": "Aplicativo de controle financeiro. Uma entrega mobile entre outras, com painel, categorias e dados locais.",
       "technologies": ["Flutter", "Dart", "SQLite", "Android", "iOS"],
       "image": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=800&h=480&fit=crop",
-      "link": "https://reinaldobarreto.github.io/fintrack360/",
-      "githubLink": "https://github.com/reinaldobarreto/fintrack360",
+      "link": "https://ethanliamjensen.github.io/fintrack360/",
+      "githubLink": "https://github.com/ethanliamjensen/fintrack360",
       "featured": false,
       "isPrivate": false
     },
@@ -275,8 +275,8 @@
       "description": "Registro e contagem com uso offline e relatório rápido no celular.",
       "technologies": ["Flutter", "Dart", "SQLite", "Android"],
       "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=480&fit=crop",
-      "link": "https://github.com/reinaldobarreto/contagem_assistencia_teocratica",
-      "githubLink": "https://github.com/reinaldobarreto/contagem_assistencia_teocratica",
+      "link": "https://github.com/ethanliamjensen/contagem_assistencia_teocratica",
+      "githubLink": "https://github.com/ethanliamjensen/contagem_assistencia_teocratica",
       "featured": false,
       "isPrivate": false
     },
@@ -286,8 +286,8 @@
       "description": "Marketplace de serviços em andamento: aplicativo e API para agenda, prestadores e notificações.",
       "technologies": ["Flutter", "Python", "FastAPI", "PostgreSQL"],
       "image": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&h=480&fit=crop",
-      "link": "https://github.com/reinaldobarreto/popfaxina",
-      "githubLink": "https://github.com/reinaldobarreto/popfaxina",
+      "link": "https://github.com/ethanliamjensen/popfaxina",
+      "githubLink": "https://github.com/ethanliamjensen/popfaxina",
       "featured": false,
       "isPrivate": false
     }

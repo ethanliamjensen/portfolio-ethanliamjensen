@@ -112,7 +112,7 @@ export function saveAdminAuth(auth: AdminAuth) {
 export function loadGhPublish(): GhPublish {
   const base: GhPublish = {
     token: "",
-    owner: "reinaldobarreto",
+    owner: "ethanliamjensen",
     repo: "portfolio-reinaldo",
     path: "public/content/portfolio.json",
     branch: "main",

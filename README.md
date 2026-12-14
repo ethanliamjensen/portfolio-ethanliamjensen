@@ -1,9 +1,9 @@
 
-# Portfólio Reinaldo Barreto - Python Backend Engineer
+# Portfólio Ethan Liam Jensen — Analista de Sistemas • Desenvolvedor de Software
 
-🌐 **Acesse o portfólio**: [https://reinaldobarreto.github.io/portfolio-reinaldo/](https://reinaldobarreto.github.io/portfolio-reinaldo/)
+🌐 **Acesse o portfólio**: [https://ethanliamjensen.github.io/portfolio-reinaldo/](https://ethanliamjensen.github.io/portfolio-reinaldo/)
 
-Portfólio moderno com React, TypeScript, Vite e Framer Motion. Identidade **Python-first** com foco em **APIs**, **Automação** e **Data Analytics**, mantendo o ecossistema JavaScript/TypeScript como stack complementar.
+Portfólio moderno com React, TypeScript, Vite e Framer Motion. Foco em **PHP/Laravel (com SSR/Livewire)**, **Node.js**, **Java**, **C/C++** e **Python**, somado a experiência em **suporte técnico e infraestrutura**.
 
 ## 🚀 Passo a Passo para Criar o Projeto
 
@@ -140,7 +140,7 @@ Modifique `src/components/Scene3D.tsx` para:
 
 1. **Commit e push** as alterações para o repositório
 2. **Vá para** Actions → Deploy to GitHub Pages → Run workflow
-3. **Acesse** o site em https://reinaldobarreto.github.io/portfolio-reinaldo/
+3. **Acesse** o site em https://ethanliamjensen.github.io/portfolio-reinaldo/
 
 ## 📞 Contato
 
@@ -148,7 +148,7 @@ Modifique `src/components/Scene3D.tsx` para:
 - 📧 Email: corelabs.dev.nexus@gmail.com
 - 📱 WhatsApp: +55 (47) 98830-2308
 - 💼 LinkedIn: [linkedin.com/in/reinaldo-barreto](https://www.linkedin.com/in/reinaldo-barreto/)
-- 🐙 GitHub: [github.com/reinaldobarreto](https://github.com/reinaldobarreto)
+- 🐙 GitHub: [github.com/ethanliamjensen](https://github.com/ethanliamjensen)
 - 📍 Localização: Navegantes, SC - Brasil
 - 🏢 Empresa: CoreLabs Dev Nexus
 
