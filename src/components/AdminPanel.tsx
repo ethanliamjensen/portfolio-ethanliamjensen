@@ -17,18 +17,22 @@ import {
 } from "lucide-react";
 import {
   DEFAULT_ADMIN,
+  ADMIN_HINT_KEY,
+  ADMIN_PATH,
   ICON_OPTIONS,
+  fetchAdminConfig,
+  hashPassword,
   newId,
+  randomSalt,
   reorder,
   saveDraft,
   clearDraft,
-  loadAdminAuth,
-  saveAdminAuth,
+  saveAdminHint,
   loadGhPublish,
   saveGhPublish,
 } from "../lib/portfolio";
 import type {
-  AdminAuth,
+  AdminConfig,
   Education,
   Experience,
   GhPublish,
@@ -49,7 +53,6 @@ interface AdminPanelProps {
 type ListKey = "highlights" | "skills" | "experiences" | "projects" | "education" | "languages";
 
 const AUTOSAVE_KEY = "portfolio-autosave-v1";
-const HINT_KEY = "portfolio-hint-v1";
 
 const TABS = [
   { id: "perfil", label: "Perfil" },
@@ -221,7 +224,10 @@ const ImageField = ({
 
 const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
   const [authed, setAuthed] = useState(false);
-  const [auth, setAuth] = useState<AdminAuth>(() => loadAdminAuth());
+  const [remoteAuth, setRemoteAuth] = useState<AdminConfig | null>(null);
+  const [isDefaultPw, setIsDefaultPw] = useState(true);
+  const [credsUser, setCredsUser] = useState(DEFAULT_ADMIN.user);
+  const [newPass, setNewPass] = useState("");
   const [userInput, setUserInput] = useState("");
   const [passInput, setPassInput] = useState("");
   const [loginError, setLoginError] = useState("");
@@ -241,7 +247,7 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
   const autoSaveTimer = useRef<number | null>(null);
   const [hint, setHint] = useState<string>(() => {
     try {
-      return localStorage.getItem(HINT_KEY) ?? "";
+      return localStorage.getItem(ADMIN_HINT_KEY) ?? "";
     } catch {
       return "";
     }
@@ -253,6 +259,22 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prev;
+    };
+  }, []);
+
+  // Credenciais versionadas no repositório: valem em qualquer navegador/internet.
+  useEffect(() => {
+    let alive = true;
+    void fetchAdminConfig().then(async (cfg) => {
+      if (!alive || !cfg) return;
+      setRemoteAuth(cfg);
+      setCredsUser(cfg.user);
+      setHint(cfg.hint ?? "");
+      const defaultHash = await hashPassword(DEFAULT_ADMIN.pass, cfg.salt);
+      if (alive) setIsDefaultPw(cfg.passHash === defaultHash && cfg.user === DEFAULT_ADMIN.user);
+    });
+    return () => {
+      alive = false;
     };
   }, []);
 
@@ -295,13 +317,21 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
     dragFrom.current = null;
   };
 
-  const doLogin = () => {
-    if (userInput.trim() === auth.user && passInput === auth.pass) {
+  const doLogin = async () => {
+    const cfg = remoteAuth;
+    if (cfg) {
+      const h = await hashPassword(passInput, cfg.salt);
+      if (userInput.trim() === cfg.user && h === cfg.passHash) {
+        setAuthed(true);
+        setLoginError("");
+        return;
+      }
+    } else if (userInput.trim() === DEFAULT_ADMIN.user && passInput === DEFAULT_ADMIN.pass) {
       setAuthed(true);
       setLoginError("");
-    } else {
-      setLoginError("Usuário ou senha inválidos.");
+      return;
     }
+    setLoginError("Usuário ou senha inválidos.");
   };
 
   const exportJson = () => {
@@ -386,21 +416,64 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
     );
   };
 
-  // Credenciais: salvas automaticamente neste navegador, como o restante do painel.
-  const usingDefaultAuth = auth.user === DEFAULT_ADMIN.user && auth.pass === DEFAULT_ADMIN.pass;
-
-  const updateAuth = (patch: Partial<AdminAuth>) => {
-    const next = { ...auth, ...patch };
-    setAuth(next);
-    saveAdminAuth(next);
-  };
-
   const updateHint = (value: string) => {
     setHint(value);
+    saveAdminHint(value);
+  };
+
+  // Grava um arquivo qualquer no repositório (usado para trocar as credenciais).
+  const saveRepoFile = async (path: string, json: string, message: string): Promise<boolean> => {
+    if (!gh.token) {
+      setStatus("Informe um token do GitHub (PAT) na aba Publicar para salvar globalmente.");
+      return false;
+    }
     try {
-      localStorage.setItem(HINT_KEY, value);
+      const api = `https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/${path}`;
+      const headers = {
+        Authorization: `Bearer ${gh.token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      };
+      let sha: string | undefined;
+      const getRes = await fetch(`${api}?ref=${encodeURIComponent(gh.branch)}`, { headers });
+      if (getRes.ok) {
+        const data = (await getRes.json()) as { sha?: string };
+        sha = data.sha;
+      }
+      const contentB64 = btoa(unescape(encodeURIComponent(json)));
+      const res = await fetch(api, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify({ message, content: contentB64, branch: gh.branch, ...(sha ? { sha } : {}) }),
+      });
+      return res.ok;
     } catch {
-      /* ignore */
+      return false;
+    }
+  };
+
+  // Troca login/senha no arquivo versionado — passa a valer em qualquer navegador.
+  const saveCredentials = async () => {
+    setSaving(true);
+    try {
+      const user = credsUser.trim() || DEFAULT_ADMIN.user;
+      const salt = newPass ? randomSalt() : remoteAuth?.salt ?? randomSalt();
+      const passHash = newPass
+        ? await hashPassword(newPass, salt)
+        : remoteAuth?.passHash ?? (await hashPassword(DEFAULT_ADMIN.pass, salt));
+      const cfg: AdminConfig = { user, salt, passHash, hint };
+      const ok = await saveRepoFile(ADMIN_PATH, `${JSON.stringify(cfg, null, 2)}\n`, "chore: atualiza credenciais do painel");
+      if (!ok) {
+        setStatus("Não foi possível salvar as credenciais. Confira o token na aba Publicar.");
+        return;
+      }
+      setRemoteAuth(cfg);
+      setNewPass("");
+      const defaultHash = await hashPassword(DEFAULT_ADMIN.pass, salt);
+      setIsDefaultPw(cfg.passHash === defaultHash && cfg.user === DEFAULT_ADMIN.user);
+      setStatus("Credenciais salvas no repositório. Já valem em qualquer navegador (~1 min).");
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -451,20 +524,20 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
                 className={inputCls}
                 value={passInput}
                 onChange={(e) => setPassInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && doLogin()}
+                onKeyDown={(e) => e.key === "Enter" && void doLogin()}
                 placeholder="senha"
               />
             </label>
           </div>
           {loginError && <p className="text-xs text-portfolio-red mt-3">{loginError}</p>}
-          <button onClick={doLogin} className="mt-6 w-full py-3 rounded-2xl neuo-pressable text-portfolio-primary font-bold">
+          <button onClick={() => void doLogin()} className="mt-6 w-full py-3 rounded-2xl neuo-pressable text-portfolio-primary font-bold">
             Entrar
           </button>
           {hint.trim() ? (
             <p className="text-[10px] text-muted-foreground mt-4 text-center leading-relaxed">
               Dica de senha: <b>{hint.trim()}</b>
             </p>
-          ) : auth.user === DEFAULT_ADMIN.user && auth.pass === DEFAULT_ADMIN.pass ? (
+          ) : isDefaultPw ? (
             <p className="text-[10px] text-muted-foreground mt-4 text-center leading-relaxed">
               Acesso padrão: <b>ethan</b> / <b>jensen2026</b> — troque em Publicar → Segurança.
             </p>
@@ -515,7 +588,7 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
         </div>
       </header>
 
-      {usingDefaultAuth && (
+      {isDefaultPw && (
         <div className="flex items-center justify-between gap-3 px-4 md:px-6 py-2 border-b border-border bg-portfolio-primary/10">
           <span className="text-xs text-portfolio-primary inline-flex items-center gap-1.5">
             <AlertTriangle size={14} className="flex-none" />
@@ -813,13 +886,19 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
                 </p>
               </SectionBox>
 
-              <SectionBox title="Segurança — trocar login/senha">
+              <SectionBox title="Segurança — trocar login/senha (vale em qualquer navegador)">
                 <p className="text-[11px] text-muted-foreground">
-                  Alterações salvas automaticamente neste navegador, como o resto do painel.
+                  As credenciais ficam guardadas no repositório (só o hash da senha). Assim o login funciona em qualquer
+                  navegador e dispositivo. Ao salvar, nada muda no seu acesso atual até a próxima vez que entrar.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <TextField label="Usuário" value={auth.user} onChange={(v) => updateAuth({ user: v })} />
-                  <TextField label="Senha" value={auth.pass} onChange={(v) => updateAuth({ pass: v })} />
+                  <TextField label="Usuário" value={credsUser} onChange={setCredsUser} />
+                  <TextField
+                    label="Nova senha"
+                    value={newPass}
+                    onChange={setNewPass}
+                    placeholder="deixe em branco para manter"
+                  />
                 </div>
                 <TextField
                   label="Dica de senha (aparece na tela de login)"
@@ -829,13 +908,20 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
                 <p className="text-[11px] text-muted-foreground">
                   Deixe vazio para não mostrar dica. Não escreva a senha aqui — use algo que só você entenda.
                 </p>
-                {usingDefaultAuth ? (
+                <button
+                  onClick={() => void saveCredentials()}
+                  disabled={saving}
+                  className="w-full py-3 rounded-2xl neuo-pressable text-portfolio-primary font-bold inline-flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  <KeyRound size={16} /> {saving ? "Salvando..." : "Salvar credenciais no repositório"}
+                </button>
+                {isDefaultPw ? (
                   <p className="text-[11px] text-portfolio-primary inline-flex items-center gap-1.5">
                     <AlertTriangle size={12} /> Você ainda está no login/senha padrão.
                   </p>
                 ) : (
                   <p className="text-[11px] text-portfolio-secondary inline-flex items-center gap-1.5">
-                    <Save size={12} /> Credenciais personalizadas salvas neste navegador.
+                    <Save size={12} /> Credenciais personalizadas salvas no repositório.
                   </p>
                 )}
               </SectionBox>

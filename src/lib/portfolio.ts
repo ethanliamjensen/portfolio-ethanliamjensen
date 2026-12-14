@@ -85,6 +85,67 @@ export const DEFAULT_ADMIN = { user: "ethan", pass: "jensen2026" };
 export const ADMIN_AUTH_KEY = "portfolio-admin-auth-v1";
 export const GH_PUBLISH_KEY = "portfolio-gh-publish-v1";
 
+/**
+ * Credenciais do painel versionadas no repositório (public/content/admin.json).
+ * Guardamos apenas o hash da senha (PBKDF2), então o arquivo pode ser público:
+ * o login passa a valer em qualquer navegador, sem depender do localStorage.
+ */
+export const ADMIN_PATH = "public/content/admin.json";
+export const ADMIN_HINT_KEY = "portfolio-hint-v1";
+export const PBKDF2_ITERATIONS = 150000;
+
+export type AdminConfig = { user: string; salt: string; passHash: string; hint: string };
+
+export function randomSalt(): string {
+  const a = new Uint8Array(16);
+  crypto.getRandomValues(a);
+  return Array.from(a)
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+export async function hashPassword(pass: string, salt: string): Promise<string> {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", salt: enc.encode(salt), iterations: PBKDF2_ITERATIONS, hash: "SHA-256" },
+    key,
+    256
+  );
+  return Array.from(new Uint8Array(bits))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+export async function fetchAdminConfig(): Promise<AdminConfig | null> {
+  try {
+    const url = `${import.meta.env.BASE_URL}content/admin.json?t=${Date.now()}`;
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) return null;
+    const data = (await res.json()) as AdminConfig;
+    if (!data?.user || !data?.salt || !data?.passHash) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+export function loadAdminHint(): string {
+  try {
+    return localStorage.getItem(ADMIN_HINT_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function saveAdminHint(hint: string) {
+  try {
+    localStorage.setItem(ADMIN_HINT_KEY, hint);
+  } catch {
+    /* ignore */
+  }
+}
+
 export type AdminAuth = { user: string; pass: string };
 export type GhPublish = {
   token: string;
