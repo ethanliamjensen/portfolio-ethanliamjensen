@@ -17,7 +17,7 @@
 
 **Android · iOS · Web — um único código-base, performance de app nativo.**
 
-[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-13B9FD?style=for-the-badge&logo=googlechrome&logoColor=white)](https://portifolio-reinaldo-react.lovable.app)
+[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-13B9FD?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ethanliamjensen.github.io/portfolio-ethanliamjensen/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ethanliamjensen)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/5547988302308)
 [![Gmail](https://img.shields.io/badge/E--mail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ethan.liam.jensen.bs@gmail.com)
@@ -93,7 +93,7 @@ e quando preciso, escrevo também o backend em **Python/FastAPI**, **Node/NestJS
 | **FinTrack360** | App de controle financeiro pessoal/familiar, mobile-first com build web | Flutter · Dart · SQLite · Material 3 | [Demo](https://ethanliamjensen.github.io/fintrack360/) · [Código](https://github.com/ethanliamjensen/fintrack360) |
 | **Contagem de Assistência** | Registro e relatórios offline-first, interface simples e rápida | Flutter · Dart · SQLite | [Código](https://github.com/ethanliamjensen/contagem_assistencia_teocratica) |
 | **PopFaxina** 🚧 | Marketplace de serviços de limpeza — app Flutter + backend FastAPI (em andamento) | Flutter · Firebase · Python/FastAPI | [Código](https://github.com/ethanliamjensen/popfaxina) |
-| **Portfólio** | Portfólio pessoal em Vite + React + TypeScript com demos de API | React · TS · Tailwind | [Ver online](https://portifolio-reinaldo-react.lovable.app) |
+| **Portfólio** | Portfólio pessoal em Vite + React + TypeScript com demos de API | React · TS · Tailwind | [Ver online](https://ethanliamjensen.github.io/portfolio-ethanliamjensen/) |
 
 ---
 

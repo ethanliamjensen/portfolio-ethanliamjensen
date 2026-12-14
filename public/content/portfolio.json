@@ -1,8 +1,8 @@
 {
   "profile": {
     "name": "Ethan Liam Jensen Barreto",
-    "nameNote": "Registro civil atual: Reinaldo Barreto — alteração de nome em andamento.",
-    "showNameNote": true,
+    "nameNote": "",
+    "showNameNote": false,
     "role": "Analista de Sistemas • Desenvolvedor de Software",
     "summary": "Desenvolvo aplicações web e sistemas com PHP e Laravel — incluindo SSR com Livewire — além de Node.js, Java, C/C++ e Python. Somo a isso a experiência em suporte técnico e infraestrutura, o que dá visão de ponta a ponta: do código ao servidor, da rede ao usuário. Uso o que há de atual (SSR, Livewire e apoio de inteligência artificial) sem abandonar os sistemas legados que continuam em produção.",
     "location": "Navegantes, SC",
@@ -242,8 +242,8 @@
       "description": "Site em React, TypeScript e Tailwind, com conteúdo editável e publicação pelo próprio GitHub Pages.",
       "technologies": ["React", "TypeScript", "Vite", "Tailwind CSS"],
       "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=480&fit=crop",
-      "link": "https://github.com/ethanliamjensen/portfolio-reinaldo",
-      "githubLink": "https://github.com/ethanliamjensen/portfolio-reinaldo",
+      "link": "https://github.com/ethanliamjensen/portfolio-ethanliamjensen",
+      "githubLink": "https://github.com/ethanliamjensen/portfolio-ethanliamjensen",
       "featured": false,
       "isPrivate": false
     },

@@ -1,6 +1,6 @@
 param(
   [string]$SourcePath = "public/Desenvolvedor Mobile FlutterDart-compactado.pdf",
-  [string]$TargetPath = "public/curriculo-reinaldo-barreto.pdf"
+  [string]$TargetPath = "public/curriculo-ethan-liam-jensen-barreto.pdf"
 )
 
 if (-Not (Test-Path $SourcePath)) {

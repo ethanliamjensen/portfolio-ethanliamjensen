@@ -1,7 +1,7 @@
 
 # Portfólio Ethan Liam Jensen Barreto — Analista de Sistemas • Desenvolvedor de Software
 
-🌐 **Acesse o portfólio**: [https://ethanliamjensen.github.io/portfolio-reinaldo/](https://ethanliamjensen.github.io/portfolio-reinaldo/)
+🌐 **Acesse o portfólio**: [https://ethanliamjensen.github.io/portfolio-ethanliamjensen/](https://ethanliamjensen.github.io/portfolio-ethanliamjensen/)
 
 Portfólio moderno com React, TypeScript, Vite e Framer Motion. Foco em **PHP/Laravel (com SSR/Livewire)**, **Node.js**, **Java**, **C/C++** e **Python**, somado a experiência em **suporte técnico e infraestrutura**.
 
@@ -11,8 +11,8 @@ Portfólio moderno com React, TypeScript, Vite e Framer Motion. Foco em **PHP/La
 
 ```bash
 # Criar novo projeto React com TypeScript
-npm create vite@latest portfolio-reinaldo --template react-ts
-cd portfolio-reinaldo
+npm create vite@latest portfolio-ethanliamjensen --template react-ts
+cd portfolio-ethanliamjensen
 ```
 
 ### 2. Instalar dependências base
@@ -140,7 +140,7 @@ Modifique `src/components/Scene3D.tsx` para:
 
 1. **Commit e push** as alterações para o repositório
 2. **Vá para** Actions → Deploy to GitHub Pages → Run workflow
-3. **Acesse** o site em https://ethanliamjensen.github.io/portfolio-reinaldo/
+3. **Acesse** o site em https://ethanliamjensen.github.io/portfolio-ethanliamjensen/
 
 ## 📞 Contato
 

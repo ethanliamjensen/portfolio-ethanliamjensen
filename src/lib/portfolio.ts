@@ -174,7 +174,7 @@ export function loadGhPublish(): GhPublish {
   const base: GhPublish = {
     token: "",
     owner: "ethanliamjensen",
-    repo: "portfolio-reinaldo",
+    repo: "portfolio-ethanliamjensen",
     path: "public/content/portfolio.json",
     branch: "main",
   };
