@@ -11,7 +11,7 @@
 
 <img src="https://raw.githubusercontent.com/github/explore/main/topics/flutter/flutter.png" width="90" alt="Flutter" />
 
-# Ethan Liam Jensen
+# Ethan Liam Jensen Barreto
 
 ### 📱 Flutter/Dart Mobile Developer · 🧩 Full Stack Sênior
 

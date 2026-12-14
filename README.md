@@ -1,5 +1,5 @@
 
-# Portfólio Ethan Liam Jensen — Analista de Sistemas • Desenvolvedor de Software
+# Portfólio Ethan Liam Jensen Barreto — Analista de Sistemas • Desenvolvedor de Software
 
 🌐 **Acesse o portfólio**: [https://ethanliamjensen.github.io/portfolio-reinaldo/](https://ethanliamjensen.github.io/portfolio-reinaldo/)
 
@@ -144,7 +144,7 @@ Modifique `src/components/Scene3D.tsx` para:
 
 ## 📞 Contato
 
-**Ethan Liam Jensen**
+**Ethan Liam Jensen Barreto**
 - 📧 Email: ethan.liam.jensen.bs@gmail.com
 - 📱 WhatsApp: +55 (47) 98830-2308
 - 💼 LinkedIn: [linkedin.com/in/ethanliamjensen](https://www.linkedin.com/in/ethanliamjensen/)
