@@ -15,6 +15,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import {
+  DEFAULT_ADMIN,
   ICON_OPTIONS,
   newId,
   reorder,
@@ -47,6 +48,7 @@ interface AdminPanelProps {
 type ListKey = "highlights" | "skills" | "experiences" | "projects" | "education" | "languages";
 
 const AUTOSAVE_KEY = "portfolio-autosave-v1";
+const HINT_KEY = "portfolio-hint-v1";
 
 const TABS = [
   { id: "perfil", label: "Perfil" },
@@ -236,6 +238,13 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
   const dragFrom = useRef<number | null>(null);
   const lastSavedRef = useRef<string>(JSON.stringify(content));
   const autoSaveTimer = useRef<number | null>(null);
+  const [hint, setHint] = useState<string>(() => {
+    try {
+      return localStorage.getItem(HINT_KEY) ?? "";
+    } catch {
+      return "";
+    }
+  });
 
   // Trava o scroll do body enquanto o painel está aberto
   useEffect(() => {
@@ -432,9 +441,15 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
           <button onClick={doLogin} className="mt-6 w-full py-3 rounded-2xl neuo-pressable text-portfolio-primary font-bold">
             Entrar
           </button>
-          <p className="text-[10px] text-muted-foreground mt-4 text-center leading-relaxed">
-            Acesso padrão: <b>ethan</b> / <b>jensen2026</b> — troque em Publicar → Segurança.
-          </p>
+          {hint.trim() ? (
+            <p className="text-[10px] text-muted-foreground mt-4 text-center leading-relaxed">
+              Dica de senha: <b>{hint.trim()}</b>
+            </p>
+          ) : auth.user === DEFAULT_ADMIN.user && auth.pass === DEFAULT_ADMIN.pass ? (
+            <p className="text-[10px] text-muted-foreground mt-4 text-center leading-relaxed">
+              Acesso padrão: <b>ethan</b> / <b>jensen2026</b> — troque em Publicar → Segurança.
+            </p>
+          ) : null}
         </div>
       </div>
     );
@@ -769,8 +784,24 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
                   <TextField label="Usuário" value={auth.user} onChange={(v) => setAuth({ ...auth, user: v })} />
                   <TextField label="Senha" value={auth.pass} onChange={(v) => setAuth({ ...auth, pass: v })} />
                 </div>
+                <TextField
+                  label="Dica de senha (aparece na tela de login)"
+                  value={hint}
+                  onChange={(v) => setHint(v)}
+                />
+                <p className="text-[11px] text-muted-foreground">
+                  Deixe vazio para não mostrar dica. Não escreva a senha aqui — use algo que só você entenda.
+                </p>
                 <button
-                  onClick={() => { saveAdminAuth(auth); setStatus("Login/senha atualizados neste navegador."); }}
+                  onClick={() => {
+                    saveAdminAuth(auth);
+                    try {
+                      localStorage.setItem(HINT_KEY, hint);
+                    } catch {
+                      /* ignore */
+                    }
+                    setStatus("Login, senha e dica atualizados neste navegador.");
+                  }}
                   className="w-full py-3 rounded-2xl neuo-pressable text-foreground font-bold inline-flex items-center justify-center gap-2"
                 >
                   <Save size={16} /> Salvar credenciais
