@@ -4,8 +4,8 @@
     "nameNote": "",
     "showNameNote": false,
     "role": "Analista de Sistemas • Desenvolvedor de Software",
-    "summary": "Desenvolvo aplicações web e sistemas com PHP e Laravel — incluindo SSR com Livewire — além de Node.js, Java, C/C++ e Python. Somo a isso a experiência em suporte técnico e infraestrutura, o que dá visão de ponta a ponta: do código ao servidor, da rede ao usuário. Uso o que há de atual (SSR, Livewire e apoio de inteligência artificial) sem abandonar os sistemas legados que continuam em produção.",
-    "objective": "Atuar como Analista de Sistemas e Desenvolvedor de Software — com PHP/Laravel e Livewire (SSR) como frente principal e apoio em Node.js, Java, C/C++ e Python — entregando aplicações web confiáveis, APIs, sustentação de sistemas legados e apoio à infraestrutura, com renderização no servidor (SSR) quando a página precisa nascer pronta.",
+    "summary": "Especialista em TypeScript e JavaScript, com Node.js no back end e Java como segunda linguagem. Construo APIs e aplicações tipadas de ponta a ponta — do contrato ao deploy — e somo a isso a experiência em suporte técnico, infraestrutura e Python como conhecimentos complementares, o que dá visão de ponta a ponta: do código ao servidor, da rede ao usuário.",
+    "objective": "Atuar como desenvolvedor especialista em TypeScript e JavaScript, com Node.js no back end e Java como segunda linguagem — entregando APIs, aplicações web tipadas e sustentação de sistemas — tendo suporte técnico, infraestrutura e Python como conhecimentos complementares.",
     "location": "Navegantes, SC",
     "phone": "+55 (47) 98830-2308",
     "phoneHref": "tel:+5547988302308",
@@ -19,73 +19,51 @@
     "cvUrl": "curriculo/"
   },
   "highlights": [
-    { "id": "hl-php", "label": "PHP", "detail": "Laravel · Livewire" },
-    { "id": "hl-node", "label": "Node.js", "detail": "APIs e serviços" },
-    { "id": "hl-java", "label": "Java", "detail": "Spring · legado" },
-    { "id": "hl-cpp", "label": "C / C++", "detail": "Base e sistemas" },
-    { "id": "hl-py", "label": "Python", "detail": "Automação e dados" }
+    { "id": "hl-ts", "label": "TypeScript", "detail": "Especialidade" },
+    { "id": "hl-js", "label": "JavaScript", "detail": "Base do ecossistema" },
+    { "id": "hl-node", "label": "Node.js", "detail": "Back end e APIs" },
+    { "id": "hl-java", "label": "Java", "detail": "Segunda linguagem" }
   ],
   "skillsIntro": {
     "title": "Linguagens e ofício",
-    "subtitle": "As primeiras linguagens de resultado ficam na frente. O restante — web, dados, legado, inteligência artificial e mobile — segue a mesma linha de cards: dá para incluir, tirar e reordenar.",
-    "badges": ["PHP, Laravel e Livewire", "Analista de Sistemas", "SSR e IA no fluxo atual"]
+    "subtitle": "O foco é TypeScript e JavaScript, com Node.js no back end e Java como segunda linguagem. Python, suporte técnico e infraestrutura aparecem como conhecimentos complementares. Dá para incluir, tirar e reordenar os cards.",
+    "badges": ["TypeScript e JavaScript", "Node.js no back end", "Java como segunda linguagem"]
   },
   "skills": [
     {
-      "id": "skill-php",
-      "category": "PHP, Laravel e Livewire",
-      "icon": "php",
-      "technologies": ["PHP", "Laravel", "Livewire", "Blade", "Eloquent", "MySQL", "HTML", "SSR"],
-      "description": "Framework de maior uso prático: aplicações Laravel com Livewire, páginas que respondem no servidor e a base simples de PHP, HTML, CSS e JavaScript."
+      "id": "skill-ts",
+      "category": "TypeScript",
+      "icon": "ts",
+      "technologies": ["TypeScript", "Tipagem estática", "ESNext", "Decorators", "tsconfig", "Generics", "Node.js", "React"],
+      "description": "Linguagem principal do meu trabalho: código tipado de ponta a ponta, contratos de API explícitos e refatoração segura com o compilador no comando."
+    },
+    {
+      "id": "skill-js",
+      "category": "JavaScript",
+      "icon": "js",
+      "technologies": ["JavaScript", "ES2023", "ESM", "Async/await", "DOM", "NPM", "Vite"],
+      "description": "A base de tudo, no front e no back: JavaScript moderno (ESM, async/await) sustentando interfaces, APIs e ferramentas."
     },
     {
       "id": "skill-node",
       "category": "Node.js",
       "icon": "node",
-      "technologies": ["Node.js", "NestJS", "Express", "TypeScript", "JWT", "REST", "Swagger"],
-      "description": "Serviços e APIs em Node.js, inclusive ferramentas locais para operação, com NestJS quando o contrato da API precisa ficar explícito."
+      "technologies": ["Node.js", "NestJS", "Express", "Fastify", "REST", "JWT", "Swagger", "Prisma"],
+      "description": "Back end com Node.js: APIs REST e serviços, NestJS ou Express, autenticação com JWT e documentação Swagger."
     },
     {
       "id": "skill-java",
       "category": "Java",
       "icon": "java",
       "technologies": ["Java", "Spring Boot", "Java EE", "JSP", "JPA", "Maven", "REST"],
-      "description": "Linguagem de sistemas corporativos e sustentação: Spring Boot, Java EE, JSP e investigação de falha direto no código."
-    },
-    {
-      "id": "skill-cpp",
-      "category": "C e C++",
-      "icon": "cpp",
-      "technologies": ["C", "C++", "Ponteiros", "Memória", "STL", "Compilação", "Depuração"],
-      "description": "Base de linguagem de sistemas: memória, compilação e leitura de código próximo da máquina, útil quando a stack de cima não explica o problema."
-    },
-    {
-      "id": "skill-python",
-      "category": "Python",
-      "icon": "python",
-      "technologies": ["Python", "FastAPI", "Django", "Pandas", "Automação", "VBA", "SQL"],
-      "description": "Automação de rotina, análise, APIs e scripts que tiram trabalho manual de planilha e de processo interno."
-    },
-    {
-      "id": "skill-ai",
-      "category": "Inteligência artificial no ofício",
-      "icon": "ai",
-      "technologies": ["IA assistiva", "Revisão de código", "Documentação", "Automação", "Prompts técnicos"],
-      "description": "Uso de inteligência artificial como ferramenta de trabalho — revisão, rascunho e aceleração — com o código final ainda escrito e conferido na linguagem do projeto."
-    },
-    {
-      "id": "skill-legacy",
-      "category": "Raiz e legado",
-      "icon": "legacy",
-      "technologies": ["HTML", "CSS", "JavaScript", "jQuery", "PHP", "JSP", "SQL", "ERP"],
-      "description": "O que sustenta sistema antigo: página simples, consulta SQL, ERP, permissão de acesso e correção sem reescrever tudo."
+      "description": "Segunda linguagem: sistemas corporativos e sustentação com Spring Boot, Java EE e JSP, com investigação de falha direto no código."
     },
     {
       "id": "skill-web",
-      "category": "Web e SSR",
+      "category": "Front-end e SSR",
       "icon": "web",
-      "technologies": ["HTML", "CSS", "JavaScript", "React", "Vite", "Vue", "Angular", "SSR"],
-      "description": "Interface web do HTML puro ao React, com renderização no servidor — SSR e Livewire — quando a página precisa nascer pronta."
+      "technologies": ["React", "Next.js", "TypeScript", "Vite", "Tailwind", "SSR", "HTML", "CSS"],
+      "description": "Interfaces web do HTML puro ao React e Next.js, com renderização no servidor (SSR) quando a página precisa nascer pronta."
     },
     {
       "id": "skill-sql",
@@ -95,11 +73,39 @@
       "description": "Consulta, ajuste e diagnóstico em PostgreSQL, MySQL e Oracle, no ERP e nos sistemas internos."
     },
     {
+      "id": "skill-ai",
+      "category": "Inteligência artificial no ofício",
+      "icon": "ai",
+      "technologies": ["IA assistiva", "Revisão de código", "Documentação", "Automação", "Prompts técnicos"],
+      "description": "Uso de inteligência artificial como ferramenta de trabalho — revisão, rascunho e aceleração — com o código final ainda escrito e conferido na linguagem do projeto."
+    },
+    {
+      "id": "skill-python",
+      "category": "Python — conhecimento complementar",
+      "icon": "python",
+      "technologies": ["Python", "FastAPI", "Django", "Pandas", "Automação", "VBA", "SQL"],
+      "description": "Apoio em automação de rotina, análise de dados e scripts que tiram trabalho manual de planilha e de processo interno."
+    },
+    {
       "id": "skill-suporte",
-      "category": "Suporte técnico e infraestrutura",
+      "category": "Suporte técnico e infraestrutura — complementar",
       "icon": "cloud",
       "technologies": ["Suporte técnico", "Manutenção de hardware", "Redes (TCP/IP)", "Windows Server", "Active Directory", "RMA", "ERP"],
-      "description": "Atendimento e sustentação de ponta a ponta: diagnóstico e manutenção de hardware, RMA, redes, Windows e Active Directory, além de suporte a ERP e sistemas internos."
+      "description": "Conhecimento complementar em atendimento e sustentação: diagnóstico e manutenção de hardware, RMA, redes, Windows e Active Directory, além de suporte a ERP e sistemas internos."
+    },
+    {
+      "id": "skill-cpp",
+      "category": "C e C++ — fundamentos",
+      "icon": "cpp",
+      "technologies": ["C", "C++", "Ponteiros", "Memória", "STL", "Compilação", "Depuração"],
+      "description": "Fundamentos de linguagem de sistemas: memória, compilação e leitura de código próximo da máquina, útil quando a stack de cima não explica o problema."
+    },
+    {
+      "id": "skill-legacy",
+      "category": "Raiz e legado",
+      "icon": "legacy",
+      "technologies": ["HTML", "CSS", "JavaScript", "jQuery", "JSP", "SQL", "ERP"],
+      "description": "O que sustenta sistema antigo: página simples, consulta SQL, ERP, permissão de acesso e correção sem reescrever tudo."
     },
     {
       "id": "skill-mobile",
@@ -111,7 +117,7 @@
   ],
   "experienceIntro": {
     "title": "Experiência profissional",
-    "subtitle": "Sustentação, desenvolvimento interno e sistemas que misturam linguagem nova com base antiga. A ordem é a ordem de leitura: o primeiro card é o que aparece primeiro."
+    "subtitle": "Sustentação, desenvolvimento interno e sistemas que misturam TypeScript e JavaScript no dia a dia com base Java. A ordem é a ordem de leitura: o primeiro card é o que aparece primeiro."
   },
   "experiences": [
     {
@@ -152,52 +158,19 @@
       "period": "Entregas pontuais",
       "role": "Desenvolvimento sob demanda",
       "description": "Peças avulsas em mais de uma linguagem: APIs, automações, páginas web e alguns aplicativos, entre eles FinTrack360, contagem de assistência e o marketplace PopFaxina. O mobile entra como entrega do projeto, não como rótulo do perfil.",
-      "technologies": ["PHP", "Node.js", "Python", "Java", "JavaScript", "Flutter"]
+      "technologies": ["TypeScript", "Node.js", "JavaScript", "Python", "Java", "Flutter"]
     }
   ],
   "projectsIntro": {
     "title": "Projetos",
-    "subtitle": "A leitura começa pelo PHP e Laravel — incluindo os que estão em desenvolvimento — depois Node.js, automação com Python e a web. Aplicativos Flutter continuam na lista, mais abaixo."
+    "subtitle": "A leitura começa por TypeScript, JavaScript e Node.js — depois as APIs em Python e a web. Aplicativos Flutter continuam na lista, mais abaixo."
   },
   "projects": [
-    {
-      "id": "proj-php-laravel",
-      "title": "Aplicação PHP + Laravel (em desenvolvimento)",
-      "description": "Sistema web em Laravel com Livewire e renderização no servidor (SSR). Em desenvolvimento — título, imagens e link do repositório entram em breve.",
-      "technologies": ["PHP", "Laravel", "Livewire", "Blade", "Eloquent", "MySQL", "SSR"],
-      "image": "https://images.unsplash.com/photo-1599507593499-a3f7d7d97667?w=800&h=480&fit=crop",
-      "link": "",
-      "githubLink": "",
-      "featured": true,
-      "isPrivate": false
-    },
-    {
-      "id": "proj-php-sistema",
-      "title": "Sistema web em PHP (em desenvolvimento)",
-      "description": "Aplicação PHP com banco de dados, autenticação e painel administrativo. Em desenvolvimento — dados, imagens e link serão publicados aqui depois.",
-      "technologies": ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "CRUD"],
-      "image": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=480&fit=crop",
-      "link": "",
-      "githubLink": "",
-      "featured": true,
-      "isPrivate": false
-    },
-    {
-      "id": "proj-estoque-php",
-      "title": "Controle de Estoque (PHP puro)",
-      "description": "Sistema de estoque em PHP puro com PDO, SQLite e API REST. CRUD de produtos e categorias, movimentações com transação, alerta de estoque baixo e autenticação com PBKDF2.",
-      "technologies": ["PHP", "PDO", "SQLite", "API REST", "PBKDF2", "CRUD", "Tailwind"],
-      "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&h=480&fit=crop",
-      "link": "",
-      "githubLink": "https://github.com/ethanliamjensen/estoque-php",
-      "featured": true,
-      "isPrivate": false
-    },
     {
       "id": "proj-nest",
       "title": "APIs Node.js / NestJS",
       "description": "CRUD REST com JWT, Swagger e Redoc. Demo pública no GitHub Pages.",
-      "technologies": ["Node.js", "NestJS", "JWT", "Swagger", "REST"],
+      "technologies": ["Node.js", "NestJS", "TypeScript", "JWT", "Swagger", "REST"],
       "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=480&fit=crop",
       "link": "demos/apis-nestjs/",
       "githubLink": "https://github.com/ethanliamjensen/apis-node-nestjs-demo",
@@ -241,7 +214,7 @@
       "id": "proj-pdf",
       "title": "PDFTurbo",
       "description": "Ferramenta de otimização de PDF: interface em React e processamento em Python.",
-      "technologies": ["Python", "React", "Vite", "PDF"],
+      "technologies": ["React", "TypeScript", "Vite", "Python", "PDF"],
       "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=480&fit=crop",
       "link": "demos/pdfturbo/",
       "githubLink": "https://github.com/ethanliamjensen/pdfturbo",
@@ -322,7 +295,6 @@
     { "id": "lang-es", "label": "Espanhol", "level": "Básico (A2)", "detail": "Leitura e compreensão de vocabulário do dia a dia; conversação básica." }
   ],
   "courses": [
-    "PHP com Orientação a Objetos — Udemy (2023)",
     "JavaScript Completo — Hcode Treinamentos (2023) · React.js Completo — Udemy (2023)",
     "Full Stack com Node.js e Vue.js — Udemy (2023)",
     "APIs RESTful com Spring Boot e Java — Udemy (2022) · Angular com TypeScript — Udemy (2022)",
@@ -331,44 +303,44 @@
   "contact": {
     "eyebrow": "Contato",
     "title": "Vamos trabalhar juntos",
-    "subtitle": "PHP/Laravel, Node.js, Java, C/C++, Python, sustentação de legado ou uma página nova com SSR."
+    "subtitle": "TypeScript e JavaScript, Node.js no back end, Java como segunda linguagem — com Python, suporte e infraestrutura como apoio."
   },
   "en": {
     "profile": {
       "role": "Systems Analyst • Software Developer",
-      "summary": "I build web applications and systems with PHP and Laravel — including SSR with Livewire — as well as Node.js, Java, C/C++ and Python. On top of that I bring hands-on experience in technical support and infrastructure, which gives me an end-to-end view: from code to server, from network to user. I use what is current (SSR, Livewire and AI assistance) without abandoning the legacy systems that are still in production.",
-      "objective": "To work as a Systems Analyst and Software Developer — with PHP/Laravel and Livewire (SSR) as the main front and support in Node.js, Java, C/C++ and Python — delivering reliable web applications, APIs, legacy system maintenance and infrastructure support, with server-side rendering (SSR) when the page needs to arrive ready.",
+      "summary": "Specialist in TypeScript and JavaScript, with Node.js on the back end and Java as a second language. I build fully typed APIs and applications — from contract to deploy — and bring experience in technical support, infrastructure and Python as complementary knowledge, which gives me an end-to-end view: from code to server, from network to user.",
+      "objective": "To work as a developer specialized in TypeScript and JavaScript, with Node.js on the back end and Java as a second language — delivering APIs, typed web applications and system maintenance — with technical support, infrastructure and Python as complementary knowledge.",
       "location": "Navegantes, Santa Catarina, Brazil",
       "cvLabel": "Full résumé"
     },
     "highlights": [
-      { "id": "hl-php", "label": "PHP", "detail": "Laravel · Livewire" },
-      { "id": "hl-node", "label": "Node.js", "detail": "APIs and services" },
-      { "id": "hl-java", "label": "Java", "detail": "Spring · legacy" },
-      { "id": "hl-cpp", "label": "C / C++", "detail": "Foundations and systems" },
-      { "id": "hl-py", "label": "Python", "detail": "Automation and data" }
+      { "id": "hl-ts", "label": "TypeScript", "detail": "Specialty" },
+      { "id": "hl-js", "label": "JavaScript", "detail": "Ecosystem foundation" },
+      { "id": "hl-node", "label": "Node.js", "detail": "Back end and APIs" },
+      { "id": "hl-java", "label": "Java", "detail": "Second language" }
     ],
     "skillsIntro": {
       "title": "Languages and craft",
-      "subtitle": "The languages that deliver results come first. The rest — web, data, legacy, artificial intelligence and mobile — follows the same card layout: you can add, remove and reorder them.",
-      "badges": ["PHP, Laravel and Livewire", "Systems Analyst", "SSR and AI in the current workflow"]
+      "subtitle": "The focus is TypeScript and JavaScript, with Node.js on the back end and Java as a second language. Python, technical support and infrastructure show up as complementary knowledge. You can add, remove and reorder the cards.",
+      "badges": ["TypeScript and JavaScript", "Node.js on the back end", "Java as a second language"]
     },
     "skills": [
-      { "id": "skill-php", "category": "PHP, Laravel and Livewire", "description": "The framework I use most in practice: Laravel applications with Livewire, server-rendered pages, and the simple foundation of PHP, HTML, CSS and JavaScript." },
-      { "id": "skill-node", "category": "Node.js", "description": "Services and APIs in Node.js, including local tools for operations, with NestJS when the API contract needs to be explicit." },
-      { "id": "skill-java", "category": "Java", "description": "Language for enterprise systems and support: Spring Boot, Java EE, JSP and tracing failures straight in the code." },
-      { "id": "skill-cpp", "category": "C and C++", "description": "Systems-language foundations: memory, compilation and reading code close to the machine, useful when the upper layers do not explain the problem.", "technologies": ["C", "C++", "Pointers", "Memory", "STL", "Compilation", "Debugging"] },
-      { "id": "skill-python", "category": "Python", "description": "Automating routine work, analysis, APIs and scripts that remove manual spreadsheet and internal-process effort.", "technologies": ["Python", "FastAPI", "Django", "Pandas", "Automation", "VBA", "SQL"] },
-      { "id": "skill-ai", "category": "Artificial intelligence in the craft", "description": "Using artificial intelligence as a working tool — review, drafting and acceleration — with the final code still written and checked in the project's language.", "technologies": ["AI assistance", "Code review", "Documentation", "Automation", "Technical prompts"] },
-      { "id": "skill-legacy", "category": "Foundations and legacy", "description": "What keeps older systems running: simple pages, SQL queries, ERP, access permissions and fixes without rewriting everything." },
-      { "id": "skill-web", "category": "Web and SSR", "description": "Web interfaces from plain HTML to React, with server-side rendering — SSR and Livewire — when the page needs to arrive ready." },
+      { "id": "skill-ts", "category": "TypeScript", "description": "The main language of my work: fully typed code, explicit API contracts and safe refactoring with the compiler in charge.", "technologies": ["TypeScript", "Static typing", "ESNext", "Decorators", "tsconfig", "Generics", "Node.js", "React"] },
+      { "id": "skill-js", "category": "JavaScript", "description": "The foundation of everything, front and back: modern JavaScript (ESM, async/await) powering interfaces, APIs and tools.", "technologies": ["JavaScript", "ES2023", "ESM", "Async/await", "DOM", "NPM", "Vite"] },
+      { "id": "skill-node", "category": "Node.js", "description": "Back end with Node.js: REST APIs and services, NestJS or Express, JWT authentication and Swagger documentation.", "technologies": ["Node.js", "NestJS", "Express", "Fastify", "REST", "JWT", "Swagger", "Prisma"] },
+      { "id": "skill-java", "category": "Java", "description": "Second language: enterprise systems and support with Spring Boot, Java EE and JSP, tracing failures straight in the code.", "technologies": ["Java", "Spring Boot", "Java EE", "JSP", "JPA", "Maven", "REST"] },
+      { "id": "skill-web", "category": "Front-end and SSR", "description": "Web interfaces from plain HTML to React and Next.js, with server-side rendering (SSR) when the page needs to arrive ready.", "technologies": ["React", "Next.js", "TypeScript", "Vite", "Tailwind", "SSR", "HTML", "CSS"] },
       { "id": "skill-sql", "category": "SQL and databases", "description": "Queries, tuning and diagnostics in PostgreSQL, MySQL and Oracle, across the ERP and internal systems.", "technologies": ["PostgreSQL", "MySQL", "Oracle", "SQL", "Data modeling", "Indexes"] },
-      { "id": "skill-suporte", "category": "Technical support and infrastructure", "description": "End-to-end service and support: hardware diagnostics and maintenance, RMA, networking, Windows and Active Directory, plus support for the ERP and internal systems.", "technologies": ["Technical support", "Hardware maintenance", "Networking (TCP/IP)", "Windows Server", "Active Directory", "RMA", "ERP"] },
-      { "id": "skill-mobile", "category": "Mobile, when the project calls for it", "description": "Occasional mobile delivery, including Flutter, as one front of the work — not as the center of the profile." }
+      { "id": "skill-ai", "category": "Artificial intelligence in the craft", "description": "Using artificial intelligence as a working tool — review, drafting and acceleration — with the final code still written and checked in the project's language.", "technologies": ["AI assistance", "Code review", "Documentation", "Automation", "Technical prompts"] },
+      { "id": "skill-python", "category": "Python — complementary knowledge", "description": "Support in routine automation, data analysis and scripts that remove manual spreadsheet and internal-process effort.", "technologies": ["Python", "FastAPI", "Django", "Pandas", "Automation", "VBA", "SQL"] },
+      { "id": "skill-suporte", "category": "Technical support and infrastructure — complementary", "description": "Complementary knowledge in end-to-end service and support: hardware diagnostics and maintenance, RMA, networking, Windows and Active Directory, plus support for the ERP and internal systems.", "technologies": ["Technical support", "Hardware maintenance", "Networking (TCP/IP)", "Windows Server", "Active Directory", "RMA", "ERP"] },
+      { "id": "skill-cpp", "category": "C and C++ — foundations", "description": "Systems-language foundations: memory, compilation and reading code close to the machine, useful when the upper layers do not explain the problem.", "technologies": ["C", "C++", "Pointers", "Memory", "STL", "Compilation", "Debugging"] },
+      { "id": "skill-legacy", "category": "Foundations and legacy", "description": "What keeps older systems running: simple pages, SQL queries, ERP, access permissions and fixes without rewriting everything.", "technologies": ["HTML", "CSS", "JavaScript", "jQuery", "JSP", "SQL", "ERP"] },
+      { "id": "skill-mobile", "category": "Mobile, when the project calls for it", "description": "Occasional mobile delivery, including Flutter, as one front of the work — not as the center of the profile.", "technologies": ["Flutter", "Dart", "Android", "iOS", "SQLite", "REST APIs"] }
     ],
     "experienceIntro": {
       "title": "Professional experience",
-      "subtitle": "Support, internal development and systems that mix a new language with an older foundation. The order is the reading order: the first card is the one shown first."
+      "subtitle": "Support, internal development and systems that mix TypeScript and JavaScript day to day with a Java foundation. The order is the reading order: the first card is the one shown first."
     },
     "experiences": [
       { "id": "exp-prexx", "company": "Grupo Prexx · assigned to Vendemmia (Navegantes/SC)", "period": "Current", "role": "Support, RMA and internal development analyst", "description": "Hardware and RMA diagnostics, support for systems and internal tools. Web application and local servers in Node.js to standardize diagnostics, Python scripts and Excel/VBA macros for reporting and daily operations." },
@@ -379,12 +351,9 @@
     ],
     "projectsIntro": {
       "title": "Projects",
-      "subtitle": "The read starts with PHP and Laravel — including the ones still in development — then Node.js, Python automation and the web. Flutter apps stay on the list, further down."
+      "subtitle": "The read starts with TypeScript, JavaScript and Node.js — then the Python APIs and the web. Flutter apps stay on the list, further down."
     },
     "projects": [
-      { "id": "proj-php-laravel", "title": "PHP + Laravel application (in development)", "description": "Web system in Laravel with Livewire and server-side rendering (SSR). In development — title, images and repository link coming soon." },
-      { "id": "proj-php-sistema", "title": "PHP web system (in development)", "description": "PHP application with a database, authentication and an admin panel. In development — data, images and link will be published here later." },
-      { "id": "proj-estoque-php", "title": "Inventory Control (pure PHP)", "description": "Inventory system in pure PHP with PDO, SQLite and REST API. Product and category CRUD, movements with transactions, low-stock alerts and PBKDF2 authentication." },
       { "id": "proj-nest", "title": "Node.js / NestJS APIs", "description": "REST CRUD with JWT, Swagger and Redoc. Public demo on GitHub Pages." },
       { "id": "proj-fastapi", "title": "FastAPI — CRUD REST + OpenAPI", "description": "CRUD endpoints in Python, with Swagger, Redoc and simple API modeling." },
       { "id": "proj-django", "title": "Django + DRF — CRUD REST", "description": "Serializer, viewset and routes in Django REST Framework, with OpenAPI documentation." },
@@ -406,7 +375,6 @@
       { "id": "lang-es", "label": "Spanish", "level": "Basic (A2)", "detail": "Reading and understanding everyday vocabulary; basic conversation." }
     ],
     "courses": [
-      "PHP with Object-Oriented Programming — Udemy (2023)",
       "Complete JavaScript — Hcode Treinamentos (2023) · Complete React.js — Udemy (2023)",
       "Full Stack with Node.js and Vue.js — Udemy (2023)",
       "RESTful APIs with Spring Boot and Java — Udemy (2022) · Angular with TypeScript — Udemy (2022)",
@@ -415,7 +383,7 @@
     "contact": {
       "eyebrow": "Contact",
       "title": "Let's work together",
-      "subtitle": "PHP/Laravel, Node.js, Java, C/C++, Python, legacy system support or a new server-rendered page."
+      "subtitle": "TypeScript and JavaScript, Node.js on the back end, Java as a second language — with Python, support and infrastructure as backup."
     }
   }
 }

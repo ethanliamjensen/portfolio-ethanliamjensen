@@ -5,7 +5,6 @@ import {
   fetchPublishedPortfolio,
   loadDraft,
   localize,
-  publicUrl,
 } from "../lib/portfolio";
 import type { PortfolioContent } from "../lib/portfolio";
 import { resolveImage } from "../lib/assets";
@@ -43,7 +42,12 @@ const Curriculo = () => {
       <style>{CSS}</style>
 
       <div className="cv-toolbar">
-        <button className="cv-btn ghost" onClick={() => (window.location.href = publicUrl("/"))}>
+        <button
+          className="cv-btn ghost"
+          onClick={() => {
+            window.location.hash = "";
+          }}
+        >
           <ArrowLeft size={15} /> {lang === "en" ? "Back to portfolio" : "Voltar ao portfólio"}
         </button>
         <span className="cv-toolbar-title">
@@ -205,48 +209,48 @@ const Curriculo = () => {
 const styles: Record<string, React.CSSProperties> = {
   wrapper: {
     minHeight: "100vh",
-    background: "#e7eef6",
-    color: "#0b1b2b",
+    background: "#eef1f5",
+    color: "#0b2545",
     fontFamily: 'Inter, "Segoe UI", Arial, sans-serif',
   },
 };
 
 const CSS = `
-:root { --php:#4F5B93; --php-light:#777BB4; --navy:#042B59; --teal:#00B4AB; --line:#d9e6f2; --soft:#f4f9ff; --muted:#4b5c6b; }
+:root { --ts:#3178C6; --ts-light:#5B9BD5; --ink:#0B2545; --gold:#B8860B; --line:#dfe6ef; --soft:#f3f7fc; --muted:#4b5c6b; }
 * { box-sizing: border-box; }
-.cv-toolbar { position:sticky; top:0; z-index:20; display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; padding:12px; background:rgba(4,43,89,.94); color:#fff; }
+.cv-toolbar { position:sticky; top:0; z-index:20; display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; padding:12px; background:rgba(11,37,69,.96); color:#fff; }
 .cv-toolbar-title { font-size:13px; opacity:.85; }
-.cv-btn { border:0; cursor:pointer; font-weight:700; font-size:13px; padding:9px 16px; border-radius:999px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,var(--php-light),var(--php)); color:#fff; }
+.cv-btn { border:0; cursor:pointer; font-weight:700; font-size:13px; padding:9px 16px; border-radius:999px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,var(--ts-light),var(--ts)); color:#fff; }
 .cv-btn.ghost { background:rgba(255,255,255,.14); }
-.cv-sheet { position:relative; width:210mm; min-height:297mm; margin:12mm auto; padding:14mm 14mm 12mm; background:#fff; box-shadow:0 12px 30px rgba(4,43,89,.16); overflow:hidden; }
-.cv-sheet::before { content:""; position:absolute; inset:0 0 auto 0; height:6px; background:linear-gradient(90deg,var(--php-light),var(--php),var(--navy)); }
+.cv-sheet { position:relative; width:210mm; min-height:297mm; margin:12mm auto; padding:14mm 14mm 12mm; background:#fff; box-shadow:0 12px 30px rgba(11,37,69,.16); overflow:hidden; }
+.cv-sheet::before { content:""; position:absolute; inset:0 0 auto 0; height:6px; background:linear-gradient(90deg,var(--ts),var(--ts-light),#F7DF1E); }
 .cv-page-break { page-break-before: always; }
 .cv-head { display:flex; gap:18px; align-items:center; border-bottom:1px solid var(--line); padding-bottom:14px; }
-.cv-avatar { width:92px; height:92px; border-radius:50%; object-fit:cover; border:3px solid var(--php-light); flex:none; }
+.cv-avatar { width:92px; height:92px; border-radius:50%; object-fit:cover; border:3px solid var(--ts-light); flex:none; }
 .cv-h1 { margin:0; font-size:26px; font-weight:900; letter-spacing:-.02em; }
-.cv-role { margin:6px 0 8px; font-size:13px; font-weight:700; color:var(--php); }
+.cv-role { margin:6px 0 8px; font-size:13px; font-weight:700; color:var(--ts); }
 .cv-contact { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:11.5px; color:var(--muted); }
 .cv-contact a { color:var(--muted); text-decoration:none; }
 .cv-section { margin-top:16px; }
-.cv-section-title { color:var(--php); font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin:0 0 10px; }
-.cv-section-title::after { content:""; display:block; width:46px; height:2px; margin-top:6px; border-radius:999px; background:linear-gradient(90deg,var(--php-light),transparent); }
-.cv-section p, .cv-section li { font-size:11.8px; line-height:1.55; color:#0b1b2b; }
+.cv-section-title { color:var(--ts); font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin:0 0 10px; }
+.cv-section-title::after { content:""; display:block; width:46px; height:2px; margin-top:6px; border-radius:999px; background:linear-gradient(90deg,var(--ts),#F7DF1E); }
+.cv-section p, .cv-section li { font-size:11.8px; line-height:1.55; color:#0b2545; }
 .cv-muted { color:var(--muted); }
 .cv-chips { display:flex; flex-wrap:wrap; gap:6px; }
-.cv-chip { font-size:10.5px; font-weight:600; padding:4px 9px; border-radius:999px; background:var(--soft); border:1px solid var(--line); color:var(--navy); }
-.cv-chip.hi { background:linear-gradient(135deg,var(--php-light),var(--php)); color:#fff; border-color:transparent; }
+.cv-chip { font-size:10.5px; font-weight:600; padding:4px 9px; border-radius:999px; background:var(--soft); border:1px solid var(--line); color:var(--ink); }
+.cv-chip.hi { background:linear-gradient(135deg,#F7DF1E,var(--gold)); color:#1a1a1a; border-color:transparent; }
 .cv-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; }
 .cv-skill-row { margin-bottom:9px; }
-.cv-skill-label { font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--navy); margin-bottom:5px; }
+.cv-skill-label { font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--ink); margin-bottom:5px; }
 .cv-job { padding:10px 0; border-bottom:1px dashed var(--line); }
 .cv-job:last-child { border-bottom:0; }
 .cv-job-top { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
 .cv-job-role { font-size:13px; font-weight:800; margin:0; }
-.cv-job-period { font-size:10.5px; font-weight:700; color:var(--teal); white-space:nowrap; }
-.cv-job-company { font-size:11px; font-weight:700; color:var(--php); margin:2px 0 6px; text-transform:uppercase; letter-spacing:.05em; }
+.cv-job-period { font-size:10.5px; font-weight:700; color:var(--gold); white-space:nowrap; }
+.cv-job-company { font-size:11px; font-weight:700; color:var(--ts); margin:2px 0 6px; text-transform:uppercase; letter-spacing:.05em; }
 .cv-card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:var(--soft); }
-.cv-card h4 { margin:0 0 4px; font-size:12px; color:var(--navy); }
-.cv-card a { color:var(--php); font-size:10.5px; text-decoration:none; word-break:break-all; }
+.cv-card h4 { margin:0 0 4px; font-size:12px; color:var(--ink); }
+.cv-card a { color:var(--ts); font-size:10.5px; text-decoration:none; word-break:break-all; }
 .cv-foot { margin-top:16px; border-top:1px solid var(--line); padding-top:8px; font-size:10px; color:var(--muted); text-align:center; }
 @media print {
   body { background:#fff; }

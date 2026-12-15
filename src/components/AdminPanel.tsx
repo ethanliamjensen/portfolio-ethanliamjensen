@@ -907,7 +907,7 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
                 onClick={() =>
                   setList("skills", [
                     ...content.skills,
-                    { id: newId("skill"), category: "Nova habilidade", icon: "php", technologies: [], description: "" } as Skill,
+                    { id: newId("skill"), category: "Nova habilidade", icon: "ts", technologies: [], description: "" } as Skill,
                   ])
                 }
                 label="Adicionar habilidade"

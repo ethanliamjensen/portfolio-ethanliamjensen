@@ -8,6 +8,7 @@ import ProjectCard from '../components/ProjectCard';
 import ContactSection from '../components/ContactSection';
 import Navigation from '../components/Navigation';
 import AdminPanel from '../components/AdminPanel';
+import Curriculo from './Curriculo';
 import { Avatar, AvatarImage, AvatarFallback } from '../components/ui/avatar';
 import corelabsLogo from '../assets/corelabs-logo.png';
 import { resolveImage } from '../lib/assets';
@@ -42,6 +43,7 @@ import {
 const Index = () => {
   const [content, setContent] = useState<PortfolioContent>(() => loadDraft() ?? fallbackPortfolio);
   const [adminOpen, setAdminOpen] = useState(false);
+  const [showCv, setShowCv] = useState(() => window.location.hash === '#curriculo');
 
   const [heroRef, heroInView] = useInView({ threshold: 0.2, triggerOnce: true });
   const [skillsRef, skillsInView] = useInView({ threshold: 0.15, triggerOnce: true });
@@ -75,6 +77,13 @@ const Index = () => {
     return () => window.removeEventListener('hashchange', check);
   }, []);
 
+  // Alterna para o currículo via #curriculo (link do botão "Currículo completo").
+  useEffect(() => {
+    const onHash = () => setShowCv(window.location.hash === '#curriculo');
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
   const p = content.profile;
   const lang = useLang();
   const t = UI[lang];
@@ -91,7 +100,7 @@ const Index = () => {
   // Abre o currículo em uma nova aba. O currículo é uma página React que
   // lê do portfolio.json e já respeita o idioma atual (PT/EN).
   const downloadCV = () => {
-    window.open(publicUrl('curriculo/'), '_blank', 'noopener,noreferrer');
+    window.open(`${publicUrl('')}#curriculo`, '_blank', 'noopener,noreferrer');
   };
 
   const socials = [
@@ -99,6 +108,9 @@ const Index = () => {
     { Icon: Linkedin, href: p.linkedin, color: 'text-portfolio-secondary' },
     { Icon: Mail, href: `mailto:${p.email}`, color: 'text-portfolio-primary' },
   ].filter((s) => s.href);
+
+  // Currículo é renderizado na mesma página quando a URL traz #curriculo.
+  if (showCv) return <Curriculo />;
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--neuo-bg)' }}>

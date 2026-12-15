@@ -34,7 +34,7 @@ export const UI: Record<Lang, UiStrings> = {
     skill: { hover: "Passe o mouse" },
     contact: { connect: "Conecte-se comigo", seeProjects: "Veja meus projetos", rights: "Todos os direitos reservados." },
     langButton: "Mudar para inglês",
-    docTitle: "Ethan Liam Jensen Barreto — Analista de Sistemas e Desenvolvedor de Software",
+    docTitle: "Ethan Liam Jensen Barreto — Analista de Sistemas e Desenvolvedor de Software (TypeScript · JavaScript · Node.js)",
   },
   en: {
     nav: { home: "Home", skills: "Skills", experience: "Experience", projects: "Projects", contact: "Contact" },
@@ -54,7 +54,7 @@ export const UI: Record<Lang, UiStrings> = {
     skill: { hover: "Hover" },
     contact: { connect: "Connect with me", seeProjects: "See my projects", rights: "All rights reserved." },
     langButton: "Switch to Portuguese",
-    docTitle: "Ethan Liam Jensen Barreto — Systems Analyst and Software Developer",
+    docTitle: "Ethan Liam Jensen Barreto — Systems Analyst and Software Developer (TypeScript · JavaScript · Node.js)",
   },
 };
 

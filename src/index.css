@@ -3,101 +3,102 @@
 @tailwind utilities;
 
 /* ===============================================
-   Design System — Dark Neumorphism (Soft UI)
-   Inspired by https://neumorphism.io/#e0e0e0
-   Base: #2a2d35 (dark) / #e0e5ec (light)
+   Design System — TypeScript Blue + JavaScript Yellow
+   Base neutra (preto e branco) para leitura,
+   azul #3178C6 (TypeScript) como cor principal e
+   amarelo #F7DF1E (JavaScript) nos detalhes.
    =============================================== */
 
 @layer base {
   :root {
-    /* Light Neumorphism surface #e0e5ec */
-    --background: 216 22% 90%;
-    --foreground: 220 15% 20%;
+    /* Superfície neutra clara — alto contraste para leitura */
+    --background: 210 20% 98%;
+    --foreground: 220 20% 11%;
 
-    --card: 216 22% 90%;
-    --card-foreground: 220 15% 20%;
+    --card: 210 20% 98%;
+    --card-foreground: 220 20% 11%;
 
-    --popover: 216 22% 90%;
-    --popover-foreground: 220 15% 20%;
+    --popover: 210 20% 98%;
+    --popover-foreground: 220 20% 11%;
 
-    --primary: 205 99% 39%;        /* Flutter blue #0175C2 */
+    --primary: 211 60% 45%;        /* TypeScript blue #3178C6 */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 196 98% 44%;      /* Flutter sky #13B9FD */
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 211 55% 92%;      /* superfície azul suave */
+    --secondary-foreground: 211 60% 28%;
 
-    --muted: 216 20% 85%;
-    --muted-foreground: 220 10% 40%;
+    --muted: 210 16% 92%;
+    --muted-foreground: 220 10% 34%;
 
-    --accent: 177 100% 33%;        /* Dart teal #00B4AB */
-    --accent-foreground: 0 0% 100%;
+    --accent: 48 96% 53%;          /* JavaScript yellow #F7DF1E */
+    --accent-foreground: 220 20% 11%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 216 15% 80%;
-    --input: 216 15% 80%;
-    --ring: 205 99% 39%;
+    --border: 210 14% 88%;
+    --input: 210 14% 88%;
+    --ring: 211 60% 45%;
 
     --radius: 1rem;
 
-    /* Neumorphism shadows – light */
-    --neuo-bg: #e0e5ec;
-    --neuo-shadow-dark: #a3b1c6;
+    /* Neumorphism shadows – light (base quase branca) */
+    --neuo-bg: #f6f7f9;
+    --neuo-shadow-dark: #cfd4db;
     --neuo-shadow-light: #ffffff;
 
     /* Portfolio accents */
-    --portfolio-primary: 205 99% 39%;
-    --portfolio-secondary: 196 98% 44%;
-    --portfolio-accent: 207 90% 54%;
+    --portfolio-primary: 211 60% 45%;    /* TypeScript blue */
+    --portfolio-secondary: 45 100% 30%;  /* ouro escuro: amarelo JS legível no claro */
+    --portfolio-accent: 48 96% 53%;      /* JavaScript yellow */
     --portfolio-purple: 262 52% 60%;
-    --portfolio-green: 142 76% 45%;
-    --portfolio-orange: 31 100% 60%;
+    --portfolio-green: 142 76% 38%;
+    --portfolio-orange: 43 96% 42%;
     --portfolio-red: 4 90% 58%;
   }
 
   .dark {
-    /* Dark Neumorphism surface #2a2d35 */
-    --background: 222 11% 19%;
-    --foreground: 210 15% 85%;
+    /* Superfície neutra escura — preto de verdade para contraste */
+    --background: 220 18% 8%;
+    --foreground: 210 20% 96%;
 
-    --card: 222 11% 19%;
-    --card-foreground: 210 15% 85%;
+    --card: 220 18% 8%;
+    --card-foreground: 210 20% 96%;
 
-    --popover: 222 11% 19%;
-    --popover-foreground: 210 15% 85%;
+    --popover: 220 18% 8%;
+    --popover-foreground: 210 20% 96%;
 
-    --primary: 196 98% 53%;         /* Flutter sky #13B9FD */
-    --primary-foreground: 222 11% 19%;
+    --primary: 211 70% 62%;        /* TypeScript blue (claro) */
+    --primary-foreground: 220 18% 8%;
 
-    --secondary: 207 90% 61%;       /* Flutter blue #42A5F5 */
-    --secondary-foreground: 222 11% 19%;
+    --secondary: 211 40% 18%;
+    --secondary-foreground: 210 20% 96%;
 
-    --muted: 222 11% 22%;
-    --muted-foreground: 215 15% 65%;
+    --muted: 220 14% 14%;
+    --muted-foreground: 215 15% 68%;
 
-    --accent: 177 100% 40%;         /* Dart teal */
-    --accent-foreground: 222 11% 19%;
+    --accent: 48 96% 55%;          /* JavaScript yellow */
+    --accent-foreground: 220 18% 8%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 222 11% 15%;
-    --input: 222 11% 15%;
-    --ring: 196 98% 53%;
+    --border: 220 14% 18%;
+    --input: 220 14% 18%;
+    --ring: 211 70% 62%;
 
-    /* Neumorphism shadows – dark */
-    --neuo-bg: #2a2d35;
-    --neuo-shadow-dark: #1e2027;
-    --neuo-shadow-light: #363a45;
+    /* Neumorphism shadows – dark (base quase preta) */
+    --neuo-bg: #0e1014;
+    --neuo-shadow-dark: #06070a;
+    --neuo-shadow-light: #191d24;
 
-    --portfolio-primary: 196 98% 53%;
-    --portfolio-secondary: 207 90% 61%;
-    --portfolio-accent: 177 100% 45%;
-    --portfolio-purple: 262 52% 60%;
-    --portfolio-green: 142 76% 45%;
-    --portfolio-orange: 205 99% 45%;
-    --portfolio-red: 4 90% 58%;
+    --portfolio-primary: 211 70% 62%;    /* TypeScript blue */
+    --portfolio-secondary: 48 96% 55%;   /* JavaScript yellow (ótimo no escuro) */
+    --portfolio-accent: 48 96% 55%;
+    --portfolio-purple: 262 52% 68%;
+    --portfolio-green: 142 66% 52%;
+    --portfolio-orange: 43 96% 58%;
+    --portfolio-red: 4 90% 62%;
   }
 }
 

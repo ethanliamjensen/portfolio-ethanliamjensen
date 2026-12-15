@@ -93,7 +93,8 @@ export type PortfolioContent = {
 };
 
 export const ICON_OPTIONS = [
-  { id: "php", label: "PHP / código" },
+  { id: "ts", label: "TypeScript" },
+  { id: "js", label: "JavaScript" },
   { id: "node", label: "Node / servidor" },
   { id: "java", label: "Java" },
   { id: "cpp", label: "C / C++" },

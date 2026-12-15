@@ -3,7 +3,7 @@
 
 🌐 **Acesse o portfólio**: [https://ethanliamjensen.github.io/portfolio-ethanliamjensen/](https://ethanliamjensen.github.io/portfolio-ethanliamjensen/)
 
-Portfólio moderno com React, TypeScript, Vite e Framer Motion. Foco em **PHP/Laravel (com SSR/Livewire)**, **Node.js**, **Java**, **C/C++** e **Python**, somado a experiência em **suporte técnico e infraestrutura**.
+Portfólio moderno com React, TypeScript, Vite e Framer Motion. Foco em **TypeScript** e **JavaScript**, com **Node.js** no back end e **Java** como segunda linguagem; **suporte técnico**, **infraestrutura** e **Python** entram como conhecimentos complementares.
 
 ## 🚀 Passo a Passo para Criar o Projeto
 

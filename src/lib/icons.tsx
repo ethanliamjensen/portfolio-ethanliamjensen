@@ -12,11 +12,14 @@ import {
   Smartphone,
   ShieldCheck,
   Cloud,
+  FileCode2,
+  Braces,
 } from "lucide-react";
 
 /** Mapa de id de ícone (usado no portfolio.json) para ícone do lucide. */
 export const SKILL_ICONS: Record<string, LucideIcon> = {
-  php: Code2,
+  ts: FileCode2,
+  js: Braces,
   node: Server,
   java: Coffee,
   cpp: Cpu,
