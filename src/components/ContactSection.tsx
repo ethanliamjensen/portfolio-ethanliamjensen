@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Github, Linkedin } from 'lucide-react';
 import type { PortfolioContent } from '../lib/portfolio';
+import { UI, useLang } from '../lib/i18n';
 
 interface ContactSectionProps {
   profile: PortfolioContent['profile'];
@@ -8,6 +9,8 @@ interface ContactSectionProps {
 }
 
 const ContactSection = ({ profile, contact }: ContactSectionProps) => {
+  const lang = useLang();
+  const t = UI[lang];
   const contacts = [
     {
       icon: Mail,
@@ -26,14 +29,14 @@ const ContactSection = ({ profile, contact }: ContactSectionProps) => {
     {
       icon: Linkedin,
       label: 'LinkedIn',
-      value: 'Conecte-se comigo',
+      value: t.contact.connect,
       href: profile.linkedin,
       color: 'text-portfolio-secondary',
     },
     {
       icon: Github,
       label: 'GitHub',
-      value: 'Veja meus projetos',
+      value: t.contact.seeProjects,
       href: profile.github,
       color: 'text-foreground',
     },
@@ -95,7 +98,7 @@ const ContactSection = ({ profile, contact }: ContactSectionProps) => {
             {profile.location}
           </div>
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} {profile.name} · {profile.brand} · Todos os direitos reservados.
+            © {new Date().getFullYear()} {profile.name} · {profile.brand} · {t.contact.rights}
           </p>
         </motion.div>
       </div>

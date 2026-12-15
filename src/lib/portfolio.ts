@@ -1,4 +1,5 @@
 import fallback from "../../public/content/portfolio.json";
+import type { Lang } from "./i18n";
 
 export type Highlight = { id: string; label: string; detail: string };
 export type Skill = {
@@ -30,6 +31,32 @@ export type Project = {
 export type Education = { id: string; title: string; place: string };
 export type SpokenLanguage = { id: string; label: string; level: string; detail?: string };
 
+/**
+ * Conteúdo em inglês. Guarda apenas o que muda em relação ao português:
+ * o que faltar aqui cai automaticamente para o texto em português.
+ */
+export type EnContent = {
+  profile?: Partial<PortfolioContent["profile"]>;
+  highlights?: { id: string; label?: string; detail?: string }[];
+  skillsIntro?: Partial<PortfolioContent["skillsIntro"]>;
+  skills?: { id: string; category?: string; description?: string; technologies?: string[] }[];
+  experienceIntro?: Partial<PortfolioContent["experienceIntro"]>;
+  experiences?: {
+    id: string;
+    company?: string;
+    period?: string;
+    role?: string;
+    description?: string;
+    technologies?: string[];
+  }[];
+  projectsIntro?: Partial<PortfolioContent["projectsIntro"]>;
+  projects?: { id: string; title?: string; description?: string; technologies?: string[] }[];
+  education?: { id: string; title?: string; place?: string }[];
+  languages?: { id: string; label?: string; level?: string; detail?: string }[];
+  courses?: string[];
+  contact?: Partial<PortfolioContent["contact"]>;
+};
+
 export type PortfolioContent = {
   profile: {
     name: string;
@@ -37,6 +64,7 @@ export type PortfolioContent = {
     showNameNote: boolean;
     role: string;
     summary: string;
+    objective: string;
     location: string;
     phone: string;
     phoneHref: string;
@@ -58,7 +86,10 @@ export type PortfolioContent = {
   projects: Project[];
   education: Education[];
   languages: SpokenLanguage[];
+  courses: string[];
   contact: { eyebrow: string; title: string; subtitle: string };
+  /** Tradução em inglês (opcional). Sem ela, o site usa o português. */
+  en?: EnContent;
 };
 
 export const ICON_OPTIONS = [
@@ -245,4 +276,45 @@ export function publicUrl(path: string) {
   if (/^(https?:|data:|blob:|asset:)/.test(path)) return path;
   const base = import.meta.env.BASE_URL || "/";
   return `${base}${path.replace(/^\//, "")}`;
+}
+
+/** Remove chaves vazias para que o valor em português sirva de reserva. */
+function fill<T extends Record<string, unknown>>(base: T, over?: Partial<T>): T {
+  if (!over) return base;
+  const out = { ...base };
+  for (const [key, value] of Object.entries(over)) {
+    if (value === undefined || value === null || value === "") continue;
+    (out as Record<string, unknown>)[key] = value;
+  }
+  return out;
+}
+
+function mergeById<T extends { id: string }>(base: T[], over?: Partial<T>[]): T[] {
+  if (!over?.length) return base;
+  const byId = new Map(over.map((item) => [item.id, item]));
+  return base.map((item) => {
+    const patch = byId.get(item.id);
+    return patch ? fill(item as Record<string, unknown>, patch as Record<string, unknown>) as T : item;
+  });
+}
+
+/** Aplica a tradução em inglês (quando existir). Em português, devolve o original. */
+export function localize(content: PortfolioContent, lang: Lang): PortfolioContent {
+  if (lang !== "en" || !content.en) return content;
+  const en = content.en;
+  return {
+    ...content,
+    profile: fill(content.profile, en.profile),
+    highlights: mergeById(content.highlights, en.highlights),
+    skillsIntro: fill(content.skillsIntro, en.skillsIntro),
+    skills: mergeById(content.skills, en.skills),
+    experienceIntro: fill(content.experienceIntro, en.experienceIntro),
+    experiences: mergeById(content.experiences, en.experiences),
+    projectsIntro: fill(content.projectsIntro, en.projectsIntro),
+    projects: mergeById(content.projects, en.projects),
+    education: mergeById(content.education, en.education),
+    languages: mergeById(content.languages, en.languages),
+    courses: en.courses ?? content.courses,
+    contact: fill(content.contact, en.contact),
+  };
 }

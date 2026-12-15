@@ -5,6 +5,7 @@
     "showNameNote": false,
     "role": "Analista de Sistemas • Desenvolvedor de Software",
     "summary": "Desenvolvo aplicações web e sistemas com PHP e Laravel — incluindo SSR com Livewire — além de Node.js, Java, C/C++ e Python. Somo a isso a experiência em suporte técnico e infraestrutura, o que dá visão de ponta a ponta: do código ao servidor, da rede ao usuário. Uso o que há de atual (SSR, Livewire e apoio de inteligência artificial) sem abandonar os sistemas legados que continuam em produção.",
+    "objective": "Atuar como Analista de Sistemas e Desenvolvedor de Software — com PHP/Laravel e Livewire (SSR) como frente principal e apoio em Node.js, Java, C/C++ e Python — entregando aplicações web confiáveis, APIs, sustentação de sistemas legados e apoio à infraestrutura, com renderização no servidor (SSR) quando a página precisa nascer pronta.",
     "location": "Navegantes, SC",
     "phone": "+55 (47) 98830-2308",
     "phoneHref": "tel:+5547988302308",
@@ -182,6 +183,17 @@
       "isPrivate": false
     },
     {
+      "id": "proj-estoque-php",
+      "title": "Controle de Estoque (PHP puro)",
+      "description": "Sistema de estoque em PHP puro com PDO, SQLite e API REST. CRUD de produtos e categorias, movimentações com transação, alerta de estoque baixo e autenticação com PBKDF2.",
+      "technologies": ["PHP", "PDO", "SQLite", "API REST", "PBKDF2", "CRUD", "Tailwind"],
+      "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&h=480&fit=crop",
+      "link": "",
+      "githubLink": "https://github.com/ethanliamjensen/estoque-php",
+      "featured": true,
+      "isPrivate": false
+    },
+    {
       "id": "proj-nest",
       "title": "APIs Node.js / NestJS",
       "description": "CRUD REST com JWT, Swagger e Redoc. Demo pública no GitHub Pages.",
@@ -309,9 +321,101 @@
     { "id": "lang-en", "label": "Inglês", "level": "Intermediário (B1–B2)", "detail": "Leitura de documentação técnica e artigos; escrita profissional (e-mails, issues, commits); fala em desenvolvimento, com prática de conversação." },
     { "id": "lang-es", "label": "Espanhol", "level": "Básico (A2)", "detail": "Leitura e compreensão de vocabulário do dia a dia; conversação básica." }
   ],
+  "courses": [
+    "PHP com Orientação a Objetos — Udemy (2023)",
+    "JavaScript Completo — Hcode Treinamentos (2023) · React.js Completo — Udemy (2023)",
+    "Full Stack com Node.js e Vue.js — Udemy (2023)",
+    "APIs RESTful com Spring Boot e Java — Udemy (2022) · Angular com TypeScript — Udemy (2022)",
+    "Inglês — Matheus Werner Jerke"
+  ],
   "contact": {
     "eyebrow": "Contato",
     "title": "Vamos trabalhar juntos",
     "subtitle": "PHP/Laravel, Node.js, Java, C/C++, Python, sustentação de legado ou uma página nova com SSR."
+  },
+  "en": {
+    "profile": {
+      "role": "Systems Analyst • Software Developer",
+      "summary": "I build web applications and systems with PHP and Laravel — including SSR with Livewire — as well as Node.js, Java, C/C++ and Python. On top of that I bring hands-on experience in technical support and infrastructure, which gives me an end-to-end view: from code to server, from network to user. I use what is current (SSR, Livewire and AI assistance) without abandoning the legacy systems that are still in production.",
+      "objective": "To work as a Systems Analyst and Software Developer — with PHP/Laravel and Livewire (SSR) as the main front and support in Node.js, Java, C/C++ and Python — delivering reliable web applications, APIs, legacy system maintenance and infrastructure support, with server-side rendering (SSR) when the page needs to arrive ready.",
+      "location": "Navegantes, Santa Catarina, Brazil",
+      "cvLabel": "Full résumé"
+    },
+    "highlights": [
+      { "id": "hl-php", "label": "PHP", "detail": "Laravel · Livewire" },
+      { "id": "hl-node", "label": "Node.js", "detail": "APIs and services" },
+      { "id": "hl-java", "label": "Java", "detail": "Spring · legacy" },
+      { "id": "hl-cpp", "label": "C / C++", "detail": "Foundations and systems" },
+      { "id": "hl-py", "label": "Python", "detail": "Automation and data" }
+    ],
+    "skillsIntro": {
+      "title": "Languages and craft",
+      "subtitle": "The languages that deliver results come first. The rest — web, data, legacy, artificial intelligence and mobile — follows the same card layout: you can add, remove and reorder them.",
+      "badges": ["PHP, Laravel and Livewire", "Systems Analyst", "SSR and AI in the current workflow"]
+    },
+    "skills": [
+      { "id": "skill-php", "category": "PHP, Laravel and Livewire", "description": "The framework I use most in practice: Laravel applications with Livewire, server-rendered pages, and the simple foundation of PHP, HTML, CSS and JavaScript." },
+      { "id": "skill-node", "category": "Node.js", "description": "Services and APIs in Node.js, including local tools for operations, with NestJS when the API contract needs to be explicit." },
+      { "id": "skill-java", "category": "Java", "description": "Language for enterprise systems and support: Spring Boot, Java EE, JSP and tracing failures straight in the code." },
+      { "id": "skill-cpp", "category": "C and C++", "description": "Systems-language foundations: memory, compilation and reading code close to the machine, useful when the upper layers do not explain the problem.", "technologies": ["C", "C++", "Pointers", "Memory", "STL", "Compilation", "Debugging"] },
+      { "id": "skill-python", "category": "Python", "description": "Automating routine work, analysis, APIs and scripts that remove manual spreadsheet and internal-process effort.", "technologies": ["Python", "FastAPI", "Django", "Pandas", "Automation", "VBA", "SQL"] },
+      { "id": "skill-ai", "category": "Artificial intelligence in the craft", "description": "Using artificial intelligence as a working tool — review, drafting and acceleration — with the final code still written and checked in the project's language.", "technologies": ["AI assistance", "Code review", "Documentation", "Automation", "Technical prompts"] },
+      { "id": "skill-legacy", "category": "Foundations and legacy", "description": "What keeps older systems running: simple pages, SQL queries, ERP, access permissions and fixes without rewriting everything." },
+      { "id": "skill-web", "category": "Web and SSR", "description": "Web interfaces from plain HTML to React, with server-side rendering — SSR and Livewire — when the page needs to arrive ready." },
+      { "id": "skill-sql", "category": "SQL and databases", "description": "Queries, tuning and diagnostics in PostgreSQL, MySQL and Oracle, across the ERP and internal systems.", "technologies": ["PostgreSQL", "MySQL", "Oracle", "SQL", "Data modeling", "Indexes"] },
+      { "id": "skill-suporte", "category": "Technical support and infrastructure", "description": "End-to-end service and support: hardware diagnostics and maintenance, RMA, networking, Windows and Active Directory, plus support for the ERP and internal systems.", "technologies": ["Technical support", "Hardware maintenance", "Networking (TCP/IP)", "Windows Server", "Active Directory", "RMA", "ERP"] },
+      { "id": "skill-mobile", "category": "Mobile, when the project calls for it", "description": "Occasional mobile delivery, including Flutter, as one front of the work — not as the center of the profile." }
+    ],
+    "experienceIntro": {
+      "title": "Professional experience",
+      "subtitle": "Support, internal development and systems that mix a new language with an older foundation. The order is the reading order: the first card is the one shown first."
+    },
+    "experiences": [
+      { "id": "exp-prexx", "company": "Grupo Prexx · assigned to Vendemmia (Navegantes/SC)", "period": "Current", "role": "Support, RMA and internal development analyst", "description": "Hardware and RMA diagnostics, support for systems and internal tools. Web application and local servers in Node.js to standardize diagnostics, Python scripts and Excel/VBA macros for reporting and daily operations." },
+      { "id": "exp-prodeb", "company": "PRODEB — Bahia State Data Processing Company", "period": "Mar/2024 – Sep/2024", "role": "Full stack developer", "description": "Web systems for state agencies with Vue.js and Spring Boot. REST APIs with OAuth2/JWT, Git and CI/CD routines." },
+      { "id": "exp-lampp", "company": "LAMPP-IT Solutions", "period": "Mar/2022 – May/2022", "role": "Systems analyst (support and maintenance)", "description": "Service desk, triage and incidents on internal systems. Support in Java and SQL to find the root cause of failures, plus projects with Node.js, Java/Spring Boot and Angular. Included a mobile module in Flutter consuming the existing APIs." },
+      { "id": "exp-edza", "company": "EDZA Planejamento Consultoria e Informática", "period": "Nov/2019 – Mar/2022", "role": "Programmer — technical support and systems", "description": "Administrative systems for city councils (HR, tax and accounting) in Java EE/Spring Boot, JSP, JavaScript and jQuery, with Angular and Vue in the newer modules. ERP support, SQL (PostgreSQL, MySQL and Oracle), permissions and legacy routines. Also a mobile prototype in Flutter connected to those APIs." },
+      { "id": "exp-freelance", "company": "Own projects and freelance work", "period": "Occasional deliveries", "role": "On-demand development", "description": "One-off pieces in more than one language: APIs, automations, web pages and a few applications, among them FinTrack360, an attendance count and the PopFaxina marketplace. Mobile appears as a project delivery, not as a label for the profile." }
+    ],
+    "projectsIntro": {
+      "title": "Projects",
+      "subtitle": "The read starts with PHP and Laravel — including the ones still in development — then Node.js, Python automation and the web. Flutter apps stay on the list, further down."
+    },
+    "projects": [
+      { "id": "proj-php-laravel", "title": "PHP + Laravel application (in development)", "description": "Web system in Laravel with Livewire and server-side rendering (SSR). In development — title, images and repository link coming soon." },
+      { "id": "proj-php-sistema", "title": "PHP web system (in development)", "description": "PHP application with a database, authentication and an admin panel. In development — data, images and link will be published here later." },
+      { "id": "proj-estoque-php", "title": "Inventory Control (pure PHP)", "description": "Inventory system in pure PHP with PDO, SQLite and REST API. Product and category CRUD, movements with transactions, low-stock alerts and PBKDF2 authentication." },
+      { "id": "proj-nest", "title": "Node.js / NestJS APIs", "description": "REST CRUD with JWT, Swagger and Redoc. Public demo on GitHub Pages." },
+      { "id": "proj-fastapi", "title": "FastAPI — CRUD REST + OpenAPI", "description": "CRUD endpoints in Python, with Swagger, Redoc and simple API modeling." },
+      { "id": "proj-django", "title": "Django + DRF — CRUD REST", "description": "Serializer, viewset and routes in Django REST Framework, with OpenAPI documentation." },
+      { "id": "proj-data", "title": "Python — analysis and KPIs", "description": "Reading CSV files, cleaning data and computing indicators with descriptive statistics." },
+      { "id": "proj-pdf", "title": "PDFTurbo", "description": "PDF optimization tool: React interface and Python processing." },
+      { "id": "proj-site", "title": "This portfolio", "description": "Site built with React, TypeScript and Tailwind, with editable content published through GitHub Pages itself." },
+      { "id": "proj-saber", "title": "Show do Saber", "description": "Interactive JavaScript application, designed mobile-first." },
+      { "id": "proj-fin", "title": "FinTrack360", "description": "Personal finance app. One mobile delivery among others, with a dashboard, categories and local data." },
+      { "id": "proj-contagem", "title": "Attendance count", "description": "Registration and counting with offline use and quick reporting on the phone." },
+      { "id": "proj-pop", "title": "PopFaxina", "description": "Services marketplace in progress: app and API for scheduling, providers and notifications." }
+    ],
+    "education": [
+      { "id": "edu-ads", "title": "Systems Analysis and Development", "place": "Centro Universitário Jorge Amado (UNIJORGE) · 2021–2023" },
+      { "id": "edu-adm", "title": "Technical Certificate in Administration", "place": "CEEP Newton Sucupira · 1994–1996" }
+    ],
+    "languages": [
+      { "id": "lang-pt", "label": "Portuguese", "level": "Native", "detail": "Reading, writing and speaking." },
+      { "id": "lang-en", "label": "English", "level": "Intermediate (B1–B2)", "detail": "Reading technical documentation and articles; professional writing (emails, issues, commits); speaking in development, with conversation practice." },
+      { "id": "lang-es", "label": "Spanish", "level": "Basic (A2)", "detail": "Reading and understanding everyday vocabulary; basic conversation." }
+    ],
+    "courses": [
+      "PHP with Object-Oriented Programming — Udemy (2023)",
+      "Complete JavaScript — Hcode Treinamentos (2023) · Complete React.js — Udemy (2023)",
+      "Full Stack with Node.js and Vue.js — Udemy (2023)",
+      "RESTful APIs with Spring Boot and Java — Udemy (2022) · Angular with TypeScript — Udemy (2022)",
+      "English — Matheus Werner Jerke"
+    ],
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Let's work together",
+      "subtitle": "PHP/Laravel, Node.js, Java, C/C++, Python, legacy system support or a new server-rendered page."
+    }
   }
 }

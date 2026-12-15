@@ -1,11 +1,14 @@
 import { getSkillIcon } from "../lib/icons";
 import type { Skill } from "../lib/portfolio";
+import { UI, useLang } from "../lib/i18n";
 
 interface SkillCardProps {
   skill: Skill;
 }
 
 const SkillCard = ({ skill }: SkillCardProps) => {
+  const lang = useLang();
+  const t = UI[lang];
   const Icon = getSkillIcon(skill.icon);
   return (
     <div className="skill-card">
@@ -34,7 +37,7 @@ const SkillCard = ({ skill }: SkillCardProps) => {
             )}
           </div>
           <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mt-5">
-            Passe o mouse
+            {t.skill.hover}
           </p>
         </div>
 

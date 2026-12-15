@@ -14,6 +14,8 @@ import {
   KeyRound,
   ExternalLink,
   AlertTriangle,
+  Sparkles,
+  Languages,
 } from "lucide-react";
 import {
   DEFAULT_ADMIN,
@@ -34,6 +36,7 @@ import {
 import type {
   AdminConfig,
   Education,
+  EnContent,
   Experience,
   GhPublish,
   Highlight,
@@ -43,6 +46,7 @@ import type {
   SpokenLanguage,
 } from "../lib/portfolio";
 import { resolveImage } from "../lib/assets";
+import { translateText } from "../lib/translate";
 
 interface AdminPanelProps {
   content: PortfolioContent;
@@ -177,6 +181,118 @@ const ChipsField = ({
   );
 };
 
+/** Botão que traduz o texto em português para inglês usando o tradutor online. */
+const TranslateButton = ({
+  text,
+  onDone,
+}: {
+  text: string;
+  onDone: (value: string) => void;
+}) => {
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const run = async () => {
+    if (!text.trim()) return;
+    setBusy(true);
+    setFailed(false);
+    try {
+      onDone(await translateText(text));
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <button
+      type="button"
+      onClick={() => void run()}
+      disabled={busy || !text.trim()}
+      title={failed ? "Não foi possível traduzir — tente de novo" : "Traduzir o português para inglês"}
+      className={`flex-none px-3 rounded-xl text-[11px] font-bold inline-flex items-center gap-1.5 disabled:opacity-40 ${
+        failed ? "neuo-pressable text-portfolio-red" : "neuo-pressable text-portfolio-secondary"
+      }`}
+    >
+      <Sparkles size={13} />
+      {busy ? "..." : failed ? "erro" : "Traduzir"}
+    </button>
+  );
+};
+
+/** Campo com o texto em português e, logo abaixo, a versão em inglês. */
+const BiText = ({
+  label,
+  pt,
+  en,
+  onPt,
+  onEn,
+  rows,
+}: {
+  label: string;
+  pt?: string;
+  en?: string;
+  onPt: (v: string) => void;
+  onEn: (v: string) => void;
+  rows?: number;
+}) => (
+  <div className="space-y-2">
+    {rows ? (
+      <AreaField label={label} value={pt} onChange={onPt} rows={rows} />
+    ) : (
+      <TextField label={label} value={pt} onChange={onPt} />
+    )}
+    <div className="flex items-stretch gap-2">
+      <div className="flex-1 min-w-0">
+        {rows ? (
+          <AreaField label="English" value={en} onChange={onEn} rows={rows} />
+        ) : (
+          <TextField label="English" value={en} onChange={onEn} />
+        )}
+      </div>
+      <div className="flex items-end pb-1.5">
+        <TranslateButton text={pt ?? ""} onDone={onEn} />
+      </div>
+    </div>
+  </div>
+);
+
+/** Lista de tecnologias: português e inglês (separadas por vírgula). */
+const BiChips = ({
+  label,
+  pt,
+  en,
+  onPt,
+  onEn,
+}: {
+  label: string;
+  pt: string[];
+  en: string[];
+  onPt: (v: string[]) => void;
+  onEn: (v: string[]) => void;
+}) => (
+  <div className="space-y-2">
+    <ChipsField label={label} value={pt} onChange={onPt} />
+    <div className="flex items-stretch gap-2">
+      <div className="flex-1 min-w-0">
+        <ChipsField label="English" value={en} onChange={onEn} />
+      </div>
+      <div className="flex items-end pb-1.5">
+        <TranslateButton
+          text={pt.join(", ")}
+          onDone={(value) =>
+            onEn(
+              value
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean)
+            )
+          }
+        />
+      </div>
+    </div>
+  </div>
+);
+
 const ImageField = ({
   label,
   value,
@@ -304,6 +420,54 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
   const moveItem = (key: ListKey, from: number, to: number) => {
     setList(key, reorder(content[key] as unknown[], from, to) as never);
   };
+
+  // -------- Conteúdo em inglês (camada opcional em cima do português) --------
+  const en = (content.en ?? {}) as unknown as Record<string, unknown>;
+
+  const enItem = (key: ListKey, index: number): Record<string, unknown> => {
+    const list = en[key];
+    const item = Array.isArray(list) ? (list[index] as Record<string, unknown> | undefined) : undefined;
+    return item ?? {};
+  };
+
+  const saveEn = (patch: Record<string, unknown>) =>
+    commit({ ...content, en: { ...en, ...patch } as unknown as EnContent });
+
+  const updateEnItem = (key: ListKey, index: number, patch: Record<string, unknown>) => {
+    const list = Array.isArray(en[key]) ? [...(en[key] as Record<string, unknown>[])] : [];
+    while (list.length <= index) list.push({});
+    const id = (content[key] as { id: string }[])[index]?.id ?? "";
+    list[index] = { ...list[index], ...patch, id };
+    saveEn({ [key]: list });
+  };
+
+  const enSection = (key: string): Record<string, unknown> => {
+    const value = en[key];
+    return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
+  };
+
+  const enVal = (section: string, field: string): string => {
+    const value = enSection(section)[field];
+    return typeof value === "string" ? value : "";
+  };
+
+  const enList = (section: string, field: string): string[] => {
+    const value = enSection(section)[field];
+    return Array.isArray(value) ? (value as string[]) : [];
+  };
+
+  const enStr = (item: Record<string, unknown>, field: string): string => {
+    const value = item[field];
+    return typeof value === "string" ? value : "";
+  };
+
+  const enArr = (item: Record<string, unknown>, field: string): string[] => {
+    const value = item[field];
+    return Array.isArray(value) ? (value as string[]) : [];
+  };
+
+  const updateEnSection = (key: "profile" | "skillsIntro" | "experienceIntro" | "projectsIntro" | "contact", patch: Record<string, unknown>) =>
+    saveEn({ [key]: { ...enSection(key), ...patch } });
 
   const onDragStart = (index: number) => () => {
     dragFrom.current = index;
@@ -627,6 +791,15 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
 
         {/* Content */}
         <div className="flex-1 overflow-y-auto p-4 md:p-6 min-h-0">
+          {tab !== "publicar" && (
+            <div className="max-w-2xl mb-4 flex items-start gap-3 px-3 py-2.5 rounded-2xl neuo-inset-sm">
+              <Languages size={16} className="text-portfolio-secondary flex-none mt-0.5" />
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                Cada campo tem o texto em <b>português</b> e, logo abaixo, a linha <b>English</b>. Deixe o inglês vazio
+                para o site usar o português. Clique em <b>Traduzir</b> para preencher o inglês automaticamente.
+              </p>
+            </div>
+          )}
           {/* PERFIL */}
           {tab === "perfil" && (
             <div className="max-w-2xl space-y-4">
@@ -638,10 +811,37 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
                 value={content.profile.showNameNote}
                 onChange={(v) => patchProfile({ showNameNote: v })}
               />
-              <TextField label="Cargo / título" value={content.profile.role} onChange={(v) => patchProfile({ role: v })} />
-              <AreaField label="Resumo" value={content.profile.summary} onChange={(v) => patchProfile({ summary: v })} rows={5} />
+              <BiText
+                label="Cargo / título"
+                pt={content.profile.role}
+                en={enVal("profile", "role")}
+                onPt={(v) => patchProfile({ role: v })}
+                onEn={(v) => updateEnSection("profile", { role: v })}
+              />
+              <BiText
+                label="Resumo"
+                pt={content.profile.summary}
+                en={enVal("profile", "summary")}
+                onPt={(v) => patchProfile({ summary: v })}
+                onEn={(v) => updateEnSection("profile", { summary: v })}
+                rows={5}
+              />
+              <BiText
+                label="Objetivo"
+                pt={content.profile.objective}
+                en={enVal("profile", "objective")}
+                onPt={(v) => patchProfile({ objective: v })}
+                onEn={(v) => updateEnSection("profile", { objective: v })}
+                rows={3}
+              />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <TextField label="Localização" value={content.profile.location} onChange={(v) => patchProfile({ location: v })} />
+                <BiText
+                  label="Localização"
+                  pt={content.profile.location}
+                  en={enVal("profile", "location")}
+                  onPt={(v) => patchProfile({ location: v })}
+                  onEn={(v) => updateEnSection("profile", { location: v })}
+                />
                 <TextField label="Telefone (exibido)" value={content.profile.phone} onChange={(v) => patchProfile({ phone: v })} />
                 <TextField label="Telefone (href)" value={content.profile.phoneHref} onChange={(v) => patchProfile({ phoneHref: v })} />
                 <TextField label="E-mail" value={content.profile.email} onChange={(v) => patchProfile({ email: v })} />
@@ -657,8 +857,18 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
                   value={content.profile.showCv}
                   onChange={(v) => patchProfile({ showCv: v })}
                 />
-                <TextField label="Rótulo do botão do currículo" value={content.profile.cvLabel} onChange={(v) => patchProfile({ cvLabel: v })} />
-                <TextField label="URL do currículo" value={content.profile.cvUrl} onChange={(v) => patchProfile({ cvUrl: v })} />
+                <BiText
+                  label="Rótulo do botão do currículo"
+                  pt={content.profile.cvLabel}
+                  en={enVal("profile", "cvLabel")}
+                  onPt={(v) => patchProfile({ cvLabel: v })}
+                  onEn={(v) => updateEnSection("profile", { cvLabel: v })}
+                />
+                <TextField label="URL do currículo (português)" value={content.profile.cvUrl} onChange={(v) => patchProfile({ cvUrl: v })} />
+                <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  Em inglês, o botão abre o currículo em <code>curriculo/en/</code> — coloque o arquivo em
+                  <code>public/curriculo/en/index.html</code>.
+                </p>
               </div>
             </div>
           )}
@@ -670,8 +880,20 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
               {content.highlights.map((h, i) => (
                 <Row key={h.id} onDragStart={onDragStart(i)} onDragEnter={onDragEnter("highlights", i)} onDragEnd={onDragEnd} onRemove={() => removeItem("highlights", i)}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <TextField label="Rótulo" value={h.label} onChange={(v) => updateItem("highlights", i, { label: v })} />
-                    <TextField label="Detalhe" value={h.detail} onChange={(v) => updateItem("highlights", i, { detail: v })} />
+                    <BiText
+                      label="Rótulo"
+                      pt={h.label}
+                      en={enStr(enItem("highlights", i), "label")}
+                      onPt={(v) => updateItem("highlights", i, { label: v })}
+                      onEn={(v) => updateEnItem("highlights", i, { label: v })}
+                    />
+                    <BiText
+                      label="Detalhe"
+                      pt={h.detail}
+                      en={enStr(enItem("highlights", i), "detail")}
+                      onPt={(v) => updateItem("highlights", i, { detail: v })}
+                      onEn={(v) => updateEnItem("highlights", i, { detail: v })}
+                    />
                   </div>
                 </Row>
               ))}
@@ -694,7 +916,13 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
                 <Row key={s.id} onDragStart={onDragStart(i)} onDragEnter={onDragEnter("skills", i)} onDragEnd={onDragEnd} onRemove={() => removeItem("skills", i)}>
                   <div className="space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <TextField label="Categoria" value={s.category} onChange={(v) => updateItem("skills", i, { category: v })} />
+                      <BiText
+                        label="Categoria"
+                        pt={s.category}
+                        en={enStr(enItem("skills", i), "category")}
+                        onPt={(v) => updateItem("skills", i, { category: v })}
+                        onEn={(v) => updateEnItem("skills", i, { category: v })}
+                      />
                       <label className="block">
                         <Label>Ícone</Label>
                         <select className={inputCls} value={s.icon} onChange={(e) => updateItem("skills", i, { icon: e.target.value })}>
@@ -706,8 +934,20 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
                         </select>
                       </label>
                     </div>
-                    <AreaField label="Descrição" value={s.description} onChange={(v) => updateItem("skills", i, { description: v })} />
-                    <ChipsField label="Tecnologias" value={s.technologies} onChange={(v) => updateItem("skills", i, { technologies: v })} />
+                    <BiText
+                      label="Descrição"
+                      pt={s.description}
+                      en={enStr(enItem("skills", i), "description")}
+                      onPt={(v) => updateItem("skills", i, { description: v })}
+                      onEn={(v) => updateEnItem("skills", i, { description: v })}
+                    />
+                    <BiChips
+                      label="Tecnologias"
+                      pt={s.technologies}
+                      en={enArr(enItem("skills", i), "technologies")}
+                      onPt={(v) => updateItem("skills", i, { technologies: v })}
+                      onEn={(v) => updateEnItem("skills", i, { technologies: v })}
+                    />
                   </div>
                 </Row>
               ))}
@@ -730,12 +970,43 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
                 <Row key={x.id} onDragStart={onDragStart(i)} onDragEnter={onDragEnter("experiences", i)} onDragEnd={onDragEnd} onRemove={() => removeItem("experiences", i)}>
                   <div className="space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <TextField label="Cargo" value={x.role} onChange={(v) => updateItem("experiences", i, { role: v })} />
-                      <TextField label="Período" value={x.period} onChange={(v) => updateItem("experiences", i, { period: v })} />
+                      <BiText
+                        label="Cargo"
+                        pt={x.role}
+                        en={enStr(enItem("experiences", i), "role")}
+                        onPt={(v) => updateItem("experiences", i, { role: v })}
+                        onEn={(v) => updateEnItem("experiences", i, { role: v })}
+                      />
+                      <BiText
+                        label="Período"
+                        pt={x.period}
+                        en={enStr(enItem("experiences", i), "period")}
+                        onPt={(v) => updateItem("experiences", i, { period: v })}
+                        onEn={(v) => updateEnItem("experiences", i, { period: v })}
+                      />
                     </div>
-                    <TextField label="Empresa" value={x.company} onChange={(v) => updateItem("experiences", i, { company: v })} />
-                    <AreaField label="Descrição" value={x.description} onChange={(v) => updateItem("experiences", i, { description: v })} />
-                    <ChipsField label="Tecnologias" value={x.technologies} onChange={(v) => updateItem("experiences", i, { technologies: v })} />
+                    <BiText
+                      label="Empresa"
+                      pt={x.company}
+                      en={enStr(enItem("experiences", i), "company")}
+                      onPt={(v) => updateItem("experiences", i, { company: v })}
+                      onEn={(v) => updateEnItem("experiences", i, { company: v })}
+                    />
+                    <BiText
+                      label="Descrição"
+                      pt={x.description}
+                      en={enStr(enItem("experiences", i), "description")}
+                      onPt={(v) => updateItem("experiences", i, { description: v })}
+                      onEn={(v) => updateEnItem("experiences", i, { description: v })}
+                      rows={3}
+                    />
+                    <BiChips
+                      label="Tecnologias"
+                      pt={x.technologies}
+                      en={enArr(enItem("experiences", i), "technologies")}
+                      onPt={(v) => updateItem("experiences", i, { technologies: v })}
+                      onEn={(v) => updateEnItem("experiences", i, { technologies: v })}
+                    />
                   </div>
                 </Row>
               ))}
@@ -767,9 +1038,28 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
               {content.projects.map((p, i) => (
                 <Row key={p.id} onDragStart={onDragStart(i)} onDragEnter={onDragEnter("projects", i)} onDragEnd={onDragEnd} onRemove={() => removeItem("projects", i)}>
                   <div className="space-y-3">
-                    <TextField label="Título" value={p.title} onChange={(v) => updateItem("projects", i, { title: v })} />
-                    <AreaField label="Descrição" value={p.description} onChange={(v) => updateItem("projects", i, { description: v })} />
-                    <ChipsField label="Tecnologias" value={p.technologies} onChange={(v) => updateItem("projects", i, { technologies: v })} />
+                    <BiText
+                      label="Título"
+                      pt={p.title}
+                      en={enStr(enItem("projects", i), "title")}
+                      onPt={(v) => updateItem("projects", i, { title: v })}
+                      onEn={(v) => updateEnItem("projects", i, { title: v })}
+                    />
+                    <BiText
+                      label="Descrição"
+                      pt={p.description}
+                      en={enStr(enItem("projects", i), "description")}
+                      onPt={(v) => updateItem("projects", i, { description: v })}
+                      onEn={(v) => updateEnItem("projects", i, { description: v })}
+                      rows={3}
+                    />
+                    <BiChips
+                      label="Tecnologias"
+                      pt={p.technologies}
+                      en={enArr(enItem("projects", i), "technologies")}
+                      onPt={(v) => updateItem("projects", i, { technologies: v })}
+                      onEn={(v) => updateEnItem("projects", i, { technologies: v })}
+                    />
                     <ImageField label="Imagem" value={p.image} onChange={(v) => updateItem("projects", i, { image: v })} />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <TextField label="Link (preview)" value={p.link} onChange={(v) => updateItem("projects", i, { link: v })} />
@@ -795,8 +1085,20 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
               {content.education.map((e, i) => (
                 <Row key={e.id} onDragStart={onDragStart(i)} onDragEnter={onDragEnter("education", i)} onDragEnd={onDragEnd} onRemove={() => removeItem("education", i)}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <TextField label="Curso" value={e.title} onChange={(v) => updateItem("education", i, { title: v })} />
-                    <TextField label="Instituição / ano" value={e.place} onChange={(v) => updateItem("education", i, { place: v })} />
+                    <BiText
+                      label="Curso"
+                      pt={e.title}
+                      en={enStr(enItem("education", i), "title")}
+                      onPt={(v) => updateItem("education", i, { title: v })}
+                      onEn={(v) => updateEnItem("education", i, { title: v })}
+                    />
+                    <BiText
+                      label="Instituição / ano"
+                      pt={e.place}
+                      en={enStr(enItem("education", i), "place")}
+                      onPt={(v) => updateItem("education", i, { place: v })}
+                      onEn={(v) => updateEnItem("education", i, { place: v })}
+                    />
                   </div>
                 </Row>
               ))}
@@ -813,10 +1115,29 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
               {content.languages.map((l, i) => (
                 <Row key={l.id} onDragStart={onDragStart(i)} onDragEnter={onDragEnter("languages", i)} onDragEnd={onDragEnd} onRemove={() => removeItem("languages", i)}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <TextField label="Idioma" value={l.label} onChange={(v) => updateItem("languages", i, { label: v })} />
-                    <TextField label="Nível" value={l.level} onChange={(v) => updateItem("languages", i, { level: v })} />
+                    <BiText
+                      label="Idioma"
+                      pt={l.label}
+                      en={enStr(enItem("languages", i), "label")}
+                      onPt={(v) => updateItem("languages", i, { label: v })}
+                      onEn={(v) => updateEnItem("languages", i, { label: v })}
+                    />
+                    <BiText
+                      label="Nível"
+                      pt={l.level}
+                      en={enStr(enItem("languages", i), "level")}
+                      onPt={(v) => updateItem("languages", i, { level: v })}
+                      onEn={(v) => updateEnItem("languages", i, { level: v })}
+                    />
                     <div className="sm:col-span-2">
-                      <TextField label="Detalhe (leitura / escrita / fala)" value={l.detail} onChange={(v) => updateItem("languages", i, { detail: v })} />
+                      <BiText
+                        label="Detalhe (leitura / escrita / fala)"
+                        pt={l.detail}
+                        en={enStr(enItem("languages", i), "detail")}
+                        onPt={(v) => updateItem("languages", i, { detail: v })}
+                        onEn={(v) => updateEnItem("languages", i, { detail: v })}
+                        rows={2}
+                      />
                     </div>
                   </div>
                 </Row>
@@ -828,22 +1149,92 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
           {tab === "textos" && (
             <div className="max-w-2xl space-y-5">
               <SectionBox title="Habilidades (intro)">
-                <TextField label="Título" value={content.skillsIntro.title} onChange={(v) => commit({ ...content, skillsIntro: { ...content.skillsIntro, title: v } })} />
-                <AreaField label="Subtítulo" value={content.skillsIntro.subtitle} onChange={(v) => commit({ ...content, skillsIntro: { ...content.skillsIntro, subtitle: v } })} />
-                <ChipsField label="Selos" value={content.skillsIntro.badges} onChange={(v) => commit({ ...content, skillsIntro: { ...content.skillsIntro, badges: v } })} />
+                <BiText
+                  label="Título"
+                  pt={content.skillsIntro.title}
+                  en={enVal("skillsIntro", "title")}
+                  onPt={(v) => commit({ ...content, skillsIntro: { ...content.skillsIntro, title: v } })}
+                  onEn={(v) => updateEnSection("skillsIntro", { title: v })}
+                />
+                <BiText
+                  label="Subtítulo"
+                  pt={content.skillsIntro.subtitle}
+                  en={enVal("skillsIntro", "subtitle")}
+                  onPt={(v) => commit({ ...content, skillsIntro: { ...content.skillsIntro, subtitle: v } })}
+                  onEn={(v) => updateEnSection("skillsIntro", { subtitle: v })}
+                />
+                <BiChips
+                  label="Selos"
+                  pt={content.skillsIntro.badges}
+                  en={enList("skillsIntro", "badges")}
+                  onPt={(v) => commit({ ...content, skillsIntro: { ...content.skillsIntro, badges: v } })}
+                  onEn={(v) => updateEnSection("skillsIntro", { badges: v })}
+                />
               </SectionBox>
               <SectionBox title="Experiência (intro)">
-                <TextField label="Título" value={content.experienceIntro.title} onChange={(v) => commit({ ...content, experienceIntro: { ...content.experienceIntro, title: v } })} />
-                <AreaField label="Subtítulo" value={content.experienceIntro.subtitle} onChange={(v) => commit({ ...content, experienceIntro: { ...content.experienceIntro, subtitle: v } })} />
+                <BiText
+                  label="Título"
+                  pt={content.experienceIntro.title}
+                  en={enVal("experienceIntro", "title")}
+                  onPt={(v) => commit({ ...content, experienceIntro: { ...content.experienceIntro, title: v } })}
+                  onEn={(v) => updateEnSection("experienceIntro", { title: v })}
+                />
+                <BiText
+                  label="Subtítulo"
+                  pt={content.experienceIntro.subtitle}
+                  en={enVal("experienceIntro", "subtitle")}
+                  onPt={(v) => commit({ ...content, experienceIntro: { ...content.experienceIntro, subtitle: v } })}
+                  onEn={(v) => updateEnSection("experienceIntro", { subtitle: v })}
+                />
               </SectionBox>
               <SectionBox title="Projetos (intro)">
-                <TextField label="Título" value={content.projectsIntro.title} onChange={(v) => commit({ ...content, projectsIntro: { ...content.projectsIntro, title: v } })} />
-                <AreaField label="Subtítulo" value={content.projectsIntro.subtitle} onChange={(v) => commit({ ...content, projectsIntro: { ...content.projectsIntro, subtitle: v } })} />
+                <BiText
+                  label="Título"
+                  pt={content.projectsIntro.title}
+                  en={enVal("projectsIntro", "title")}
+                  onPt={(v) => commit({ ...content, projectsIntro: { ...content.projectsIntro, title: v } })}
+                  onEn={(v) => updateEnSection("projectsIntro", { title: v })}
+                />
+                <BiText
+                  label="Subtítulo"
+                  pt={content.projectsIntro.subtitle}
+                  en={enVal("projectsIntro", "subtitle")}
+                  onPt={(v) => commit({ ...content, projectsIntro: { ...content.projectsIntro, subtitle: v } })}
+                  onEn={(v) => updateEnSection("projectsIntro", { subtitle: v })}
+                />
               </SectionBox>
               <SectionBox title="Contato">
-                <TextField label="Rótulo" value={content.contact.eyebrow} onChange={(v) => commit({ ...content, contact: { ...content.contact, eyebrow: v } })} />
-                <TextField label="Título" value={content.contact.title} onChange={(v) => commit({ ...content, contact: { ...content.contact, title: v } })} />
-                <AreaField label="Subtítulo" value={content.contact.subtitle} onChange={(v) => commit({ ...content, contact: { ...content.contact, subtitle: v } })} />
+                <BiText
+                  label="Rótulo"
+                  pt={content.contact.eyebrow}
+                  en={enVal("contact", "eyebrow")}
+                  onPt={(v) => commit({ ...content, contact: { ...content.contact, eyebrow: v } })}
+                  onEn={(v) => updateEnSection("contact", { eyebrow: v })}
+                />
+                <BiText
+                  label="Título"
+                  pt={content.contact.title}
+                  en={enVal("contact", "title")}
+                  onPt={(v) => commit({ ...content, contact: { ...content.contact, title: v } })}
+                  onEn={(v) => updateEnSection("contact", { title: v })}
+                />
+                <BiText
+                  label="Subtítulo"
+                  pt={content.contact.subtitle}
+                  en={enVal("contact", "subtitle")}
+                  onPt={(v) => commit({ ...content, contact: { ...content.contact, subtitle: v } })}
+                  onEn={(v) => updateEnSection("contact", { subtitle: v })}
+                />
+              </SectionBox>
+              <SectionBox title="Cursos e certificações">
+                <BiText
+                  label="Cursos (um por linha)"
+                  pt={content.courses.join("\n")}
+                  en={(en.courses as string[] | undefined)?.join("\n") ?? ""}
+                  onPt={(v) => commit({ ...content, courses: v.split("\n").map((s) => s.trim()).filter(Boolean) })}
+                  onEn={(v) => saveEn({ courses: v.split("\n").map((s) => s.trim()).filter(Boolean) })}
+                  rows={6}
+                />
               </SectionBox>
             </div>
           )}

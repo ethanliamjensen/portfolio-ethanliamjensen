@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ExternalLink, Github, Lock } from 'lucide-react';
 import { resolveImage } from '../lib/assets';
+import { UI, useLang } from '../lib/i18n';
 
 interface Project {
   title: string;
@@ -17,6 +18,8 @@ interface ProjectCardProps {
 }
 
 const ProjectCard = ({ project }: ProjectCardProps) => {
+  const lang = useLang();
+  const t = UI[lang];
   const isPrivate = project.isPrivate === true;
   const hasLink = !isPrivate && project.link && project.link !== '#';
   const githubHref = isPrivate ? undefined : project.githubLink || undefined;
@@ -69,7 +72,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
           {isPrivate ? (
             <div className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl neuo-inset-sm text-xs font-bold text-muted-foreground cursor-default">
               <Lock size={14} />
-              Projeto Privado
+              {t.project.privateProject}
             </div>
           ) : (
             <a
@@ -84,7 +87,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
               }`}
             >
               <ExternalLink size={14} />
-              {hasLink ? 'Ver Preview' : 'Em breve'}
+              {hasLink ? t.project.preview : t.project.soon}
             </a>
           )}
           {githubHref ? (
@@ -100,8 +103,8 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
           ) : (
             <div
               className="p-2.5 rounded-xl neuo-inset-sm text-muted-foreground cursor-default"
-              aria-label="Código privado"
-              title="Código-fonte privado"
+              aria-label={t.project.privateCode}
+              title={t.project.privateSource}
             >
               <Lock size={16} />
             </div>

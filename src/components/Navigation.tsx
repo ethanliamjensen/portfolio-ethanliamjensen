@@ -1,12 +1,33 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Languages } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import corelabsLogo from '../assets/corelabs-logo.png';
+import { UI, toggleLang, useLang } from '../lib/i18n';
+
+/** Botão de idioma: alterna o site inteiro entre português e inglês. */
+const LanguageToggle = () => {
+  const lang = useLang();
+  const t = UI[lang];
+  return (
+    <motion.button
+      onClick={toggleLang}
+      whileTap={{ scale: 0.92 }}
+      className="px-3 py-2.5 rounded-xl neuo-pressable text-portfolio-primary inline-flex items-center gap-1.5"
+      aria-label={t.langButton}
+      title={t.langButton}
+    >
+      <Languages size={18} />
+      <span className="text-xs font-bold">{lang === 'pt' ? 'EN' : 'PT'}</span>
+    </motion.button>
+  );
+};
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const lang = useLang();
+  const t = UI[lang];
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -15,11 +36,11 @@ const Navigation = () => {
   }, []);
 
   const navItems = [
-    { name: 'Início', href: '#home' },
-    { name: 'Habilidades', href: '#skills' },
-    { name: 'Experiência', href: '#experience' },
-    { name: 'Projetos', href: '#projects' },
-    { name: 'Contato', href: '#contact' },
+    { name: t.nav.home, href: '#home' },
+    { name: t.nav.skills, href: '#skills' },
+    { name: t.nav.experience, href: '#experience' },
+    { name: t.nav.projects, href: '#projects' },
+    { name: t.nav.contact, href: '#contact' },
   ];
 
   const handleNavClick = (href: string) => {
@@ -55,11 +76,13 @@ const Navigation = () => {
                 {item.name}
               </motion.button>
             ))}
+            <LanguageToggle />
             <ThemeToggle />
           </div>
 
           {/* Mobile */}
           <div className="md:hidden flex items-center gap-2">
+            <LanguageToggle />
             <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}

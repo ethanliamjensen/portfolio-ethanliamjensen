@@ -15,9 +15,11 @@ import {
   fallbackPortfolio,
   fetchPublishedPortfolio,
   loadDraft,
+  localize,
   publicUrl,
 } from '../lib/portfolio';
 import type { PortfolioContent } from '../lib/portfolio';
+import { UI, useLang } from '../lib/i18n';
 import {
   Github,
   Linkedin,
@@ -74,6 +76,10 @@ const Index = () => {
   }, []);
 
   const p = content.profile;
+  const lang = useLang();
+  const t = UI[lang];
+  const view = localize(content, lang);
+  const vp = view.profile;
   const initials = p.name
     .split(' ')
     .map((w) => w[0])
@@ -82,8 +88,10 @@ const Index = () => {
     .join('')
     .toUpperCase();
 
+  // Abre o currículo em uma nova aba. O currículo é uma página React que
+  // lê do portfolio.json e já respeita o idioma atual (PT/EN).
   const downloadCV = () => {
-    window.open(publicUrl(p.cvUrl), '_blank', 'noopener,noreferrer');
+    window.open(publicUrl('curriculo/'), '_blank', 'noopener,noreferrer');
   };
 
   const socials = [
@@ -160,7 +168,7 @@ const Index = () => {
               className="inline-flex items-center gap-3 px-5 py-3 rounded-2xl neuo-inset-sm mb-6 max-w-full"
             >
               <Layers className="w-5 h-5 text-portfolio-secondary flex-none" />
-              <span className="text-sm md:text-lg text-foreground font-mono font-semibold text-balance">{p.role}</span>
+              <span className="text-sm md:text-lg text-foreground font-mono font-semibold text-balance">{vp.role}</span>
               <Rocket className="w-5 h-5 text-portfolio-primary flex-none" />
             </motion.div>
 
@@ -170,7 +178,7 @@ const Index = () => {
               animate={heroInView ? { opacity: 1 } : {}}
               transition={{ duration: 0.6, delay: 0.6 }}
             >
-              {p.summary}
+              {vp.summary}
             </motion.p>
 
             {/* Destaques */}
@@ -180,7 +188,7 @@ const Index = () => {
               transition={{ duration: 0.6, delay: 0.7 }}
               className="flex flex-wrap justify-center gap-2.5 mb-9"
             >
-              {content.highlights.map((h) => (
+              {view.highlights.map((h) => (
                 <div key={h.id} className="px-4 py-2 rounded-2xl neuo-flat-sm text-left">
                   <div className="text-sm font-bold text-portfolio-primary leading-none">{h.label}</div>
                   {h.detail && <div className="text-[10px] text-muted-foreground mt-1">{h.detail}</div>}
@@ -201,7 +209,7 @@ const Index = () => {
                   className="px-7 py-4 rounded-2xl neuo-pressable text-portfolio-primary font-bold inline-flex items-center justify-center gap-3 group"
                 >
                   <Download className="w-5 h-5 group-hover:translate-y-0.5 transition-transform" />
-                  {p.cvLabel}
+                  {vp.cvLabel}
                 </button>
               )}
               <button
@@ -209,7 +217,7 @@ const Index = () => {
                 className="px-7 py-4 rounded-2xl neuo-pressable text-portfolio-secondary font-bold inline-flex items-center justify-center gap-3 group"
               >
                 <Briefcase className="w-5 h-5 group-hover:rotate-6 transition-transform" />
-                Ver projetos
+                {t.hero.viewProjects}
               </button>
             </motion.div>
 
@@ -242,12 +250,12 @@ const Index = () => {
             >
               <div className="flex items-center gap-2">
                 <MapPin size={14} className="text-portfolio-primary" />
-                {p.location}
+                {vp.location}
               </div>
               <div className="hidden sm:block w-px h-4 bg-border" />
               <div className="flex items-center gap-2">
                 <Phone size={14} className="text-portfolio-secondary" />
-                {p.phone}
+                {vp.phone}
               </div>
             </motion.div>
 
@@ -281,16 +289,16 @@ const Index = () => {
             <div className="flex items-center justify-center mb-6">
               <Layers className="w-8 h-8 text-portfolio-primary mr-3" />
               <h2 className="text-3xl md:text-5xl font-bold portfolio-text-gradient text-center">
-                {content.skillsIntro.title}
+                {view.skillsIntro.title}
               </h2>
               <Zap className="w-8 h-8 text-portfolio-accent ml-3 animate-pulse" />
             </div>
             <p className="text-base md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              {content.skillsIntro.subtitle}
+              {view.skillsIntro.subtitle}
             </p>
-            {content.skillsIntro.badges?.length > 0 && (
+            {view.skillsIntro.badges?.length > 0 && (
               <div className="flex flex-wrap justify-center gap-2 mt-5">
-                {content.skillsIntro.badges.map((b) => (
+                {view.skillsIntro.badges.map((b) => (
                   <span key={b} className="px-4 py-1.5 rounded-full text-xs font-semibold text-portfolio-secondary neuo-inset-sm">
                     {b}
                   </span>
@@ -300,7 +308,7 @@ const Index = () => {
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {content.skills.map((skill, index) => (
+            {view.skills.map((skill, index) => (
               <motion.div
                 key={skill.id}
                 initial={{ opacity: 0, y: 50, rotateY: 180 }}
@@ -327,15 +335,15 @@ const Index = () => {
             <div className="flex items-center justify-center mb-6">
               <Briefcase className="w-8 h-8 text-portfolio-secondary mr-3" />
               <h2 className="text-3xl md:text-5xl font-bold portfolio-text-gradient text-center">
-                {content.experienceIntro.title}
+                {view.experienceIntro.title}
               </h2>
             </div>
             <p className="text-base md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              {content.experienceIntro.subtitle}
+              {view.experienceIntro.subtitle}
             </p>
           </motion.div>
 
-          <ExperienceTimeline experiences={content.experiences} inView={experienceInView} />
+          <ExperienceTimeline experiences={view.experiences} inView={experienceInView} />
         </div>
       </section>
 
@@ -352,17 +360,17 @@ const Index = () => {
             <div className="flex items-center justify-center mb-6">
               <Rocket className="w-8 h-8 text-portfolio-orange mr-3 animate-bounce" />
               <h2 className="text-3xl md:text-5xl font-bold portfolio-text-gradient text-center">
-                {content.projectsIntro.title}
+                {view.projectsIntro.title}
               </h2>
               <Star className="w-8 h-8 text-portfolio-accent ml-3 animate-pulse" />
             </div>
             <p className="text-base md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              {content.projectsIntro.subtitle}
+              {view.projectsIntro.subtitle}
             </p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {content.projects.map((project, index) => (
+            {view.projects.map((project, index) => (
               <motion.div
                 key={project.id}
                 initial={{ opacity: 0, y: 50 }}
@@ -384,11 +392,11 @@ const Index = () => {
       </section>
 
       {/* FORMAÇÃO E IDIOMAS */}
-      {(content.education.length > 0 || content.languages.length > 0) && (
+      {(view.education.length > 0 || view.languages.length > 0) && (
         <section className="py-24">
           <div className="container mx-auto px-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-              {content.education.length > 0 && (
+              {view.education.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -398,10 +406,10 @@ const Index = () => {
                 >
                   <div className="flex items-center gap-3 mb-6">
                     <GraduationCap className="w-7 h-7 text-portfolio-primary" />
-                    <h3 className="text-xl font-bold text-foreground">Formação</h3>
+                    <h3 className="text-xl font-bold text-foreground">{t.sections.education}</h3>
                   </div>
                   <div className="space-y-5">
-                    {content.education.map((e) => (
+                    {view.education.map((e) => (
                       <div key={e.id} className="border-l-2 border-portfolio-primary/40 pl-4">
                         <div className="font-semibold text-foreground">{e.title}</div>
                         <div className="text-sm text-muted-foreground">{e.place}</div>
@@ -411,7 +419,7 @@ const Index = () => {
                 </motion.div>
               )}
 
-              {content.languages.length > 0 && (
+              {view.languages.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -421,10 +429,10 @@ const Index = () => {
                 >
                   <div className="flex items-center gap-3 mb-6">
                     <LanguagesIcon className="w-7 h-7 text-portfolio-secondary" />
-                    <h3 className="text-xl font-bold text-foreground">Idiomas</h3>
+                    <h3 className="text-xl font-bold text-foreground">{t.sections.languages}</h3>
                   </div>
                   <div className="space-y-4">
-                    {content.languages.map((l) => (
+                    {view.languages.map((l) => (
                       <div key={l.id} className="space-y-1">
                         <div className="flex items-center justify-between gap-4">
                           <span className="font-semibold text-foreground">{l.label}</span>
@@ -438,7 +446,7 @@ const Index = () => {
                   </div>
                   <div className="mt-6 flex items-center gap-2 text-xs text-muted-foreground">
                     <Award className="w-4 h-4 text-portfolio-green" />
-                    Aprendizado contínuo em novas linguagens e frameworks
+                    {t.sections.learning}
                   </div>
                 </motion.div>
               )}
@@ -449,7 +457,7 @@ const Index = () => {
 
       {/* CONTATO */}
       <div id="contact">
-        <ContactSection profile={p} contact={content.contact} />
+        <ContactSection profile={vp} contact={view.contact} />
       </div>
 
       {/* RODAPÉ / ACESSO ADMIN */}
@@ -459,7 +467,7 @@ const Index = () => {
             onClick={() => setAdminOpen(true)}
             className="text-[11px] text-muted-foreground hover:text-portfolio-primary inline-flex items-center gap-1.5 neuo-pressable px-4 py-2 rounded-xl"
           >
-            <Settings size={12} /> Painel administrativo
+            <Settings size={12} /> {t.hero.adminPanel}
           </button>
         </div>
       </footer>
