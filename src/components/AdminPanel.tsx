@@ -815,6 +815,9 @@ const AdminPanel = ({ content, onChange, onClose }: AdminPanelProps) => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <TextField label="Idioma" value={l.label} onChange={(v) => updateItem("languages", i, { label: v })} />
                     <TextField label="Nível" value={l.level} onChange={(v) => updateItem("languages", i, { level: v })} />
+                    <div className="sm:col-span-2">
+                      <TextField label="Detalhe (leitura / escrita / fala)" value={l.detail} onChange={(v) => updateItem("languages", i, { detail: v })} />
+                    </div>
                   </div>
                 </Row>
               ))}

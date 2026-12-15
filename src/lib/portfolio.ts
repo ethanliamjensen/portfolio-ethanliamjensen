@@ -28,7 +28,7 @@ export type Project = {
   isPrivate: boolean;
 };
 export type Education = { id: string; title: string; place: string };
-export type SpokenLanguage = { id: string; label: string; level: string };
+export type SpokenLanguage = { id: string; label: string; level: string; detail?: string };
 
 export type PortfolioContent = {
   profile: {

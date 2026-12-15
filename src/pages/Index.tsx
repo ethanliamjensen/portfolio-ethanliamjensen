@@ -425,11 +425,14 @@ const Index = () => {
                   </div>
                   <div className="space-y-4">
                     {content.languages.map((l) => (
-                      <div key={l.id} className="flex items-center justify-between gap-4">
-                        <span className="font-semibold text-foreground">{l.label}</span>
-                        <span className="text-xs font-semibold text-portfolio-secondary neuo-inset-sm px-3 py-1 rounded-full">
-                          {l.level}
-                        </span>
+                      <div key={l.id} className="space-y-1">
+                        <div className="flex items-center justify-between gap-4">
+                          <span className="font-semibold text-foreground">{l.label}</span>
+                          <span className="text-xs font-semibold text-portfolio-secondary neuo-inset-sm px-3 py-1 rounded-full">
+                            {l.level}
+                          </span>
+                        </div>
+                        {l.detail && <p className="text-xs text-muted-foreground leading-relaxed">{l.detail}</p>}
                       </div>
                     ))}
                   </div>

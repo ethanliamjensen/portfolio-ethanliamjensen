@@ -305,9 +305,9 @@
     }
   ],
   "languages": [
-    { "id": "lang-pt", "label": "Português", "level": "Nativo" },
-    { "id": "lang-en", "label": "Inglês técnico", "level": "Leitura e escrita" },
-    { "id": "lang-es", "label": "Espanhol", "level": "Básico" }
+    { "id": "lang-pt", "label": "Português", "level": "Nativo", "detail": "Leitura, escrita e fala." },
+    { "id": "lang-en", "label": "Inglês", "level": "Intermediário (B1–B2)", "detail": "Leitura de documentação técnica e artigos; escrita profissional (e-mails, issues, commits); fala em desenvolvimento, com prática de conversação." },
+    { "id": "lang-es", "label": "Espanhol", "level": "Básico (A2)", "detail": "Leitura e compreensão de vocabulário do dia a dia; conversação básica." }
   ],
   "contact": {
     "eyebrow": "Contato",
