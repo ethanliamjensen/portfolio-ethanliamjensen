@@ -3,9 +3,9 @@
     "name": "Ethan Liam Jensen Barreto",
     "nameNote": "",
     "showNameNote": false,
-    "role": "Analista de Sistemas • Desenvolvedor Full Stack",
-    "summary": "Desenvolvedor focado em Node.js / NestJS, TypeScript e JavaScript — construindo APIs REST e aplicações web com React, Vue.js, Next.js e projetos puros em JavaScript, HTML, CSS e Tailwind CSS — com Java e Spring Boot como segunda stack corporativa. Somo a isso experiência prática em diagnóstico de RMA, suporte técnico e infraestrutura, com visão completa do código ao usuário.",
-    "objective": "Atuar como desenvolvedor Full Stack com foco em Node.js / NestJS, TypeScript, JavaScript (HTML, CSS, Tailwind CSS), React, Vue.js e Next.js — além de Java com Spring Boot — entregando APIs tipadas, sistemas corporativos e ferramentas internas de diagnóstico e sustentação.",
+    "role": "Analista de Sistemas • Desenvolvedor Full Stack (Node.js · Java · TypeScript)",
+    "summary": "Desenvolvedor Full Stack generalista com base sólida nos dois pilares do mercado corporativo: Node.js / NestJS e Java / Spring Boot no back end, unidos a TypeScript, JavaScript puro (HTML5, CSS3, Tailwind CSS), React, Vue.js e Next.js no front end. Somo a isso experiência prática em diagnóstico de RMA, suporte técnico e infraestrutura para entregas completas em produção.",
+    "objective": "Atuar como desenvolvedor Full Stack generalista com Node.js / NestJS e Java / Spring Boot no back end, junto a TypeScript, JavaScript (HTML, CSS, Tailwind CSS), React, Vue.js e Next.js no front end — entregando APIs escaláveis, sistemas corporativos e ferramentas internas.",
     "location": "Navegantes, SC",
     "phone": "+55 (47) 98830-2308",
     "phoneHref": "tel:+5547988302308",
@@ -19,15 +19,15 @@
     "cvUrl": "curriculo/"
   },
   "highlights": [
-    { "id": "hl-node", "label": "Node.js · NestJS", "detail": "Back end e APIs" },
-    { "id": "hl-js", "label": "JS · TS · Tailwind", "detail": "Puro, HTML e CSS" },
-    { "id": "hl-front", "label": "React · Vue · Next.js", "detail": "Front end e SSR" },
-    { "id": "hl-java", "label": "Java · Spring Boot", "detail": "Stack corporativa" }
+    { "id": "hl-node", "label": "Node.js · NestJS", "detail": "Back end & APIs" },
+    { "id": "hl-java", "label": "Java · Spring Boot", "detail": "Back end corporativo" },
+    { "id": "hl-js", "label": "TS · JS · Tailwind", "detail": "Puro, HTML e CSS" },
+    { "id": "hl-front", "label": "React · Vue · Next.js", "detail": "Front end e SSR" }
   ],
   "skillsIntro": {
     "title": "Linguagens e stacks",
-    "subtitle": "Minhas stacks principais em ordem de atuação: Node.js / NestJS, TypeScript e JavaScript puro (JS, HTML, CSS e Tailwind CSS), React, Vue.js e Next.js, além de Java com Spring Boot — presente junto ao Node.js em toda a minha trajetória nas empresas.",
-    "badges": ["Node.js / NestJS", "React · Vue.js · Next.js", "JS · HTML · CSS · Tailwind", "Java / Spring Boot"]
+    "subtitle": "Perfil Full Stack generalista sólido para o mercado: Node.js / NestJS e Java / Spring Boot no back end, com TypeScript, JavaScript puro (JS, HTML, CSS e Tailwind CSS), React, Vue.js e Next.js no front end.",
+    "badges": ["Node.js / NestJS", "Java / Spring Boot", "TypeScript · JS · Tailwind", "React · Vue.js · Next.js"]
   },
   "skills": [
     {
@@ -35,7 +35,14 @@
       "category": "Node.js & NestJS",
       "icon": "node",
       "technologies": ["Node.js", "NestJS", "Express", "Fastify", "REST", "JWT", "Swagger", "Prisma"],
-      "description": "Back end principal: APIs REST escaláveis com Node.js e NestJS, servidores locais para diagnóstico, autenticação JWT e documentação Swagger/OpenAPI."
+      "description": "Pilar de back end em JavaScript/TypeScript: APIs REST escaláveis com Node.js e NestJS, servidores locais para diagnóstico, autenticação JWT e documentação Swagger/OpenAPI."
+    },
+    {
+      "id": "skill-java",
+      "category": "Java & Spring Boot",
+      "icon": "java",
+      "technologies": ["Java", "Spring Boot", "OAuth2/JWT", "JPA/Hibernate", "Java EE", "JSP", "Maven", "REST"],
+      "description": "Pilar corporativo ao lado do Node.js: APIs REST seguras com Spring Boot, sistemas públicos e empresariais em Java EE e JSP, com sustentação e depuração direta em produção."
     },
     {
       "id": "skill-ts",
@@ -57,13 +64,6 @@
       "icon": "web",
       "technologies": ["React", "Vue.js", "Next.js", "SSR", "Tailwind CSS", "TypeScript", "Vite", "HTML/CSS"],
       "description": "Aplicações modernas com React, Vue.js e Next.js (incluindo SSR), compondo painéis administrativos, vitrines e fluxos operacionais responsivos."
-    },
-    {
-      "id": "skill-java",
-      "category": "Java & Spring Boot",
-      "icon": "java",
-      "technologies": ["Java", "Spring Boot", "Java EE", "JSP", "JPA", "Maven", "OAuth2/JWT", "REST"],
-      "description": "Segunda stack corporativa: APIs e sistemas com Spring Boot, Java EE e JSP, sustentação em produção e investigação de falhas direto no código."
     },
     {
       "id": "skill-sql",
@@ -110,7 +110,7 @@
   ],
   "experienceIntro": {
     "title": "Experiência profissional",
-    "subtitle": "Trajetória combinando Node.js e Java / Spring Boot em toda empresa por onde passei, junto com React, Vue.js, Next.js, JavaScript puro e projetos reais de diagnóstico RMA."
+    "subtitle": "Trajetória generalista combinando Node.js e Java / Spring Boot em toda empresa por onde passei, junto com React, Vue.js, Next.js, JavaScript puro e projetos reais de diagnóstico RMA."
   },
   "experiences": [
     {
@@ -127,7 +127,7 @@
       "period": "Mar/2024 – Set/2024",
       "role": "Desenvolvedor full stack",
       "description": "Desenvolvimento de sistemas web para órgãos estaduais com Vue.js no front end e Java com Spring Boot no back end. Construção de APIs REST com OAuth2/JWT, integração PostgreSQL, Git e rotinas de CI/CD.",
-      "technologies": ["Vue.js", "Java", "Spring Boot", "APIs REST", "OAuth2/JWT", "PostgreSQL"]
+      "technologies": ["Java", "Spring Boot", "Vue.js", "APIs REST", "OAuth2/JWT", "PostgreSQL"]
     },
     {
       "id": "exp-lampp",
@@ -150,13 +150,13 @@
       "company": "Projetos próprios e freelance",
       "period": "Entregas pontuais",
       "role": "Desenvolvimento full stack sob demanda",
-      "description": "Projetos completos sob demanda com Node.js / NestJS, TypeScript, React, Vue.js, Next.js, JavaScript puro (HTML, CSS e Tailwind CSS) e Java / Spring Boot, além de entregas mobile pontuais como FinTrack360, Contagem de assistência e o marketplace PopFaxina.",
-      "technologies": ["Node.js", "NestJS", "TypeScript", "JavaScript", "React", "Vue.js", "Next.js", "Tailwind CSS", "Java", "Spring Boot", "Flutter"]
+      "description": "Projetos completos sob demanda com Node.js / NestJS e Java / Spring Boot no back end, além de TypeScript, React, Vue.js, Next.js e JavaScript puro (HTML, CSS e Tailwind CSS) no front end, e entregas mobile pontuais como FinTrack360, Contagem de assistência e PopFaxina.",
+      "technologies": ["Node.js", "NestJS", "Java", "Spring Boot", "TypeScript", "JavaScript", "React", "Vue.js", "Next.js", "Tailwind CSS", "Flutter"]
     }
   ],
   "projectsIntro": {
     "title": "Projetos",
-    "subtitle": "Projetos em Node.js / NestJS, diagnóstico de RMA (Grupo Prexx · Vendemmia), React, Vue.js + Spring Boot, Next.js e JavaScript puro (JS, HTML, CSS e Tailwind CSS) — além dos apps mobile mais abaixo."
+    "subtitle": "Projetos em Node.js / NestJS, Java / Spring Boot + Vue.js, diagnóstico de RMA (Grupo Prexx · Vendemmia), React, Next.js e JavaScript puro (JS, HTML, CSS e Tailwind CSS) — além dos apps mobile mais abaixo."
   },
   "projects": [
     {
@@ -167,6 +167,17 @@
       "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=480&fit=crop",
       "link": "demos/apis-nestjs/",
       "githubLink": "https://github.com/ethanliamjensen/apis-node-nestjs-demo",
+      "featured": true,
+      "isPrivate": false
+    },
+    {
+      "id": "proj-vue-spring",
+      "title": "Painel Corporativo — Java Spring Boot + Vue.js",
+      "description": "Fluxo administrativo inspirado em sistemas públicos e corporativos: API REST em Java / Spring Boot com OAuth2/JWT integrada a interface reativa em Vue.js.",
+      "technologies": ["Java", "Spring Boot", "Vue.js", "OAuth2/JWT", "REST"],
+      "image": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&h=480&fit=crop",
+      "link": "demos/vue-spring-ops/",
+      "githubLink": "",
       "featured": true,
       "isPrivate": false
     },
@@ -190,17 +201,6 @@
       "link": "demo/",
       "githubLink": "https://github.com/ethanliamjensen/portfolio-ethanliamjensen",
       "featured": true,
-      "isPrivate": false
-    },
-    {
-      "id": "proj-vue-spring",
-      "title": "Painel Corporativo — Vue.js + Spring Boot",
-      "description": "Fluxo administrativo inspirado em sistemas públicos e corporativos: interface reativa em Vue.js consumindo API REST Java / Spring Boot com OAuth2/JWT.",
-      "technologies": ["Vue.js", "Java", "Spring Boot", "OAuth2/JWT", "REST"],
-      "image": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&h=480&fit=crop",
-      "link": "demos/vue-spring-ops/",
-      "githubLink": "",
-      "featured": false,
       "isPrivate": false
     },
     {
@@ -318,33 +318,33 @@
   "contact": {
     "eyebrow": "Contato",
     "title": "Vamos trabalhar juntos",
-    "subtitle": "Node.js / NestJS, TypeScript, JavaScript puro (HTML, CSS e Tailwind CSS), React, Vue.js, Next.js e Java com Spring Boot."
+    "subtitle": "Full Stack generalista: Node.js / NestJS e Java / Spring Boot no back end, TypeScript, JavaScript puro (HTML, CSS, Tailwind CSS), React, Vue.js e Next.js."
   },
   "en": {
     "profile": {
-      "role": "Systems Analyst • Full Stack Software Developer",
-      "summary": "Developer focused on Node.js / NestJS, TypeScript and JavaScript — building REST APIs and web applications with React, Vue.js, Next.js and pure JavaScript, HTML, CSS and Tailwind CSS projects — with Java and Spring Boot as my second corporate stack. Combined with hands-on experience in RMA diagnostics, technical support and infrastructure for end-to-end delivery.",
-      "objective": "To work as a Full Stack Developer focused on Node.js / NestJS, TypeScript, JavaScript (HTML, CSS, Tailwind CSS), React, Vue.js and Next.js — plus Java with Spring Boot — delivering typed APIs, enterprise systems and internal diagnostic tools.",
+      "role": "Systems Analyst • Full Stack Developer (Node.js · Java · TypeScript)",
+      "summary": "Generalist Full Stack Developer grounded in the two strongest corporate back-end pillars: Node.js / NestJS and Java / Spring Boot, paired with TypeScript, pure JavaScript (HTML5, CSS3, Tailwind CSS), React, Vue.js and Next.js on the front end. Combined with hands-on experience in RMA diagnostics, technical support and infrastructure for production-ready delivery.",
+      "objective": "To work as a generalist Full Stack Developer with Node.js / NestJS and Java / Spring Boot on the back end, alongside TypeScript, JavaScript (HTML, CSS, Tailwind CSS), React, Vue.js and Next.js on the front end — delivering scalable APIs, enterprise systems and internal tools.",
       "location": "Navegantes, Santa Catarina, Brazil",
       "cvLabel": "Full résumé"
     },
     "highlights": [
       { "id": "hl-node", "label": "Node.js · NestJS", "detail": "Back end & APIs" },
-      { "id": "hl-js", "label": "JS · TS · Tailwind", "detail": "Vanilla, HTML & CSS" },
-      { "id": "hl-front", "label": "React · Vue · Next.js", "detail": "Front end & SSR" },
-      { "id": "hl-java", "label": "Java · Spring Boot", "detail": "Enterprise stack" }
+      { "id": "hl-java", "label": "Java · Spring Boot", "detail": "Enterprise back end" },
+      { "id": "hl-js", "label": "TS · JS · Tailwind", "detail": "Vanilla, HTML & CSS" },
+      { "id": "hl-front", "label": "React · Vue · Next.js", "detail": "Front end & SSR" }
     ],
     "skillsIntro": {
       "title": "Languages and stacks",
-      "subtitle": "My core stacks in working order: Node.js / NestJS, TypeScript and pure JavaScript (JS, HTML, CSS and Tailwind CSS), React, Vue.js and Next.js, plus Java with Spring Boot — present alongside Node.js throughout my company experience.",
-      "badges": ["Node.js / NestJS", "React · Vue.js · Next.js", "JS · HTML · CSS · Tailwind", "Java / Spring Boot"]
+      "subtitle": "Market-ready generalist Full Stack profile: Node.js / NestJS and Java / Spring Boot on the back end, with TypeScript, pure JavaScript (JS, HTML, CSS and Tailwind CSS), React, Vue.js and Next.js on the front end.",
+      "badges": ["Node.js / NestJS", "Java / Spring Boot", "TypeScript · JS · Tailwind", "React · Vue.js · Next.js"]
     },
     "skills": [
-      { "id": "skill-node", "category": "Node.js & NestJS", "description": "Primary back end: scalable REST APIs with Node.js and NestJS, local diagnostic servers, JWT authentication and Swagger/OpenAPI documentation.", "technologies": ["Node.js", "NestJS", "Express", "Fastify", "REST", "JWT", "Swagger", "Prisma"] },
+      { "id": "skill-node", "category": "Node.js & NestJS", "description": "JavaScript/TypeScript back-end pillar: scalable REST APIs with Node.js and NestJS, local diagnostic servers, JWT authentication and Swagger/OpenAPI documentation.", "technologies": ["Node.js", "NestJS", "Express", "Fastify", "REST", "JWT", "Swagger", "Prisma"] },
+      { "id": "skill-java", "category": "Java & Spring Boot", "description": "Corporate back-end pillar alongside Node.js: secure REST APIs with Spring Boot, public and enterprise systems with Java EE and JSP, and production debugging.", "technologies": ["Java", "Spring Boot", "OAuth2/JWT", "JPA/Hibernate", "Java EE", "JSP", "Maven", "REST"] },
       { "id": "skill-ts", "category": "TypeScript", "description": "End-to-end typed foundation across back end and front end: explicit contracts, safe code and reliable refactoring.", "technologies": ["TypeScript", "Static typing", "ESNext", "Generics", "Decorators", "tsconfig", "Node.js", "React"] },
       { "id": "skill-js", "category": "Pure JavaScript & Web", "description": "Pure JavaScript, HTML5, CSS3 and Tailwind CSS projects: direct DOM manipulation, animations, visual effects and lightweight interfaces.", "technologies": ["JavaScript", "HTML5", "CSS3", "Tailwind CSS", "ES2023", "DOM", "Async/await", "Vite"] },
       { "id": "skill-web", "category": "React, Vue.js & Next.js", "description": "Modern web applications with React, Vue.js and Next.js (including SSR), building dashboards, showcases and responsive operational flows.", "technologies": ["React", "Vue.js", "Next.js", "SSR", "Tailwind CSS", "TypeScript", "Vite", "HTML/CSS"] },
-      { "id": "skill-java", "category": "Java & Spring Boot", "description": "Second corporate stack: APIs and enterprise systems with Spring Boot, Java EE and JSP, production support and root-cause debugging straight in the code.", "technologies": ["Java", "Spring Boot", "Java EE", "JSP", "JPA", "Maven", "OAuth2/JWT", "REST"] },
       { "id": "skill-sql", "category": "SQL and databases", "description": "Queries, modeling, tuning and diagnostics in PostgreSQL, MySQL and Oracle across ERPs and internal systems.", "technologies": ["PostgreSQL", "MySQL", "Oracle", "SQL", "Data modeling", "Indexes"] },
       { "id": "skill-suporte", "category": "RMA Diagnostics, Support & Infra", "description": "Hands-on experience in hardware diagnostics and RMA workflows, networking, Windows Server, Active Directory and ERP/internal system support.", "technologies": ["RMA", "Hardware diagnostics", "Technical support", "Networking (TCP/IP)", "Windows Server", "Active Directory", "ERP"] },
       { "id": "skill-ai", "category": "Artificial intelligence in the craft", "description": "Using artificial intelligence as a working tool — review, drafting and acceleration — while keeping full ownership of architecture and final code.", "technologies": ["AI assistance", "Code review", "Documentation", "Automation", "Technical prompts"] },
@@ -354,24 +354,24 @@
     ],
     "experienceIntro": {
       "title": "Professional experience",
-      "subtitle": "Career combining Node.js and Java / Spring Boot across every company, alongside React, Vue.js, Next.js, pure JavaScript and real-world RMA diagnostic projects."
+      "subtitle": "Generalist career combining Node.js and Java / Spring Boot across every company, alongside React, Vue.js, Next.js, pure JavaScript and real-world RMA diagnostic projects."
     },
     "experiences": [
       { "id": "exp-prexx", "company": "Grupo Prexx · assigned to Vendemmia (Navegantes/SC)", "period": "Current", "role": "Support, RMA and internal development analyst", "description": "Built internal RMA diagnostic projects for Grupo Prexx inside Vendemmia (Navegantes/SC). Web applications and local Node.js servers with pure JavaScript, HTML, CSS and Tailwind CSS to standardize bench tests, triage and technical reports, plus SQL and Excel/VBA macros for operations." },
       { "id": "exp-prodeb", "company": "PRODEB — Bahia State Data Processing Company", "period": "Mar/2024 – Sep/2024", "role": "Full stack developer", "description": "Web systems for state agencies with Vue.js on the front end and Java with Spring Boot on the back end. REST APIs with OAuth2/JWT, PostgreSQL, Git and CI/CD pipelines." },
       { "id": "exp-lampp", "company": "LAMPP-IT Solutions", "period": "Mar/2022 – May/2022", "role": "Systems analyst (support and maintenance)", "description": "Service desk, triage and internal system support using Node.js and Java / Spring Boot, SQL root-cause analysis and Angular interfaces. Also included a Flutter mobile module consuming existing APIs." },
       { "id": "exp-edza", "company": "EDZA Planejamento Consultoria e Informática", "period": "Nov/2019 – Mar/2022", "role": "Programmer — technical support and systems", "description": "Administrative systems for city councils (HR, tax and accounting) using Java (Spring Boot, Java EE and JSP), JavaScript, HTML, CSS and jQuery, plus Vue.js and Angular in newer modules. ERP support, SQL (PostgreSQL, MySQL and Oracle) and an integrated mobile module." },
-      { "id": "exp-freelance", "company": "Own projects and freelance work", "period": "Occasional deliveries", "role": "On-demand full stack development", "description": "End-to-end deliveries built with Node.js / NestJS, TypeScript, React, Vue.js, Next.js, pure JavaScript (HTML, CSS, Tailwind CSS) and Java / Spring Boot, alongside occasional mobile apps like FinTrack360, Attendance count and PopFaxina." }
+      { "id": "exp-freelance", "company": "Own projects and freelance work", "period": "Occasional deliveries", "role": "On-demand full stack development", "description": "End-to-end deliveries built with Node.js / NestJS and Java / Spring Boot on the back end, plus TypeScript, React, Vue.js, Next.js and pure JavaScript (HTML, CSS, Tailwind CSS) on the front end, alongside occasional mobile apps like FinTrack360, Attendance count and PopFaxina." }
     ],
     "projectsIntro": {
       "title": "Projects",
-      "subtitle": "Projects in Node.js / NestJS, RMA diagnostics (Grupo Prexx · Vendemmia), React, Vue.js + Spring Boot, Next.js and pure JavaScript (JS, HTML, CSS and Tailwind CSS) — with mobile apps further down."
+      "subtitle": "Projects in Node.js / NestJS, Java / Spring Boot + Vue.js, RMA diagnostics (Grupo Prexx · Vendemmia), React, Next.js and pure JavaScript (JS, HTML, CSS and Tailwind CSS) — with mobile apps further down."
     },
     "projects": [
       { "id": "proj-nest", "title": "Node.js / NestJS APIs", "description": "Full REST CRUD with NestJS, TypeScript, JWT, Swagger and Redoc. Public interactive demo with local persistence." },
+      { "id": "proj-vue-spring", "title": "Enterprise Dashboard — Java Spring Boot + Vue.js", "description": "Administrative workflow inspired by public and enterprise systems: Java / Spring Boot REST API with OAuth2/JWT integrated with a reactive Vue.js front end." },
       { "id": "proj-rma", "title": "RMA Diagnostics — Grupo Prexx / Vendemmia", "description": "Internal system built for Grupo Prexx inside Vendemmia (Navegantes/SC): local Node.js server and web UI in pure JavaScript, HTML and Tailwind CSS for bench triage, hardware tests and RMA reports." },
       { "id": "proj-ts-demo", "title": "React + TypeScript · Mock Node.js API", "description": "Interactive app featuring real-time typed search, explicit TypeScript contracts and a simulated Node.js REST endpoint." },
-      { "id": "proj-vue-spring", "title": "Enterprise Dashboard — Vue.js + Spring Boot", "description": "Administrative workflow inspired by public and enterprise systems: reactive Vue.js front end consuming a Java / Spring Boot REST API with OAuth2/JWT." },
       { "id": "proj-nextjs-ssr", "title": "Next.js SSR + Tailwind CSS", "description": "Showcase and metrics dashboard built on Next.js (SSR/SSG) architecture, TypeScript and responsive Tailwind CSS styling." },
       { "id": "proj-js-pure", "title": "Pure JavaScript — JS Effects & Dashboard", "description": "100% pure JavaScript (ESNext), HTML5, CSS3 and Tailwind CSS project with DOM animations, interactive effects and local state." },
       { "id": "proj-saber", "title": "Show do Saber", "description": "Interactive pure JavaScript, HTML and CSS application designed mobile-first." },
@@ -399,7 +399,7 @@
     "contact": {
       "eyebrow": "Contact",
       "title": "Let's work together",
-      "subtitle": "Node.js / NestJS, TypeScript, pure JavaScript (HTML, CSS and Tailwind CSS), React, Vue.js, Next.js and Java with Spring Boot."
+      "subtitle": "Generalist Full Stack: Node.js / NestJS and Java / Spring Boot on the back end, TypeScript, pure JavaScript (HTML, CSS, Tailwind CSS), React, Vue.js and Next.js."
     }
   }
 }

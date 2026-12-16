@@ -3,51 +3,55 @@
 -->
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:3178C6,100:F7DF1E&height=120&section=header&text=Node.js%20%E2%80%A2%20JavaScript%20%E2%80%A2%20TypeScript&fontSize=26&fontColor=F7DF1E&animation=fadeIn&fontAlignY=38" width="100%" alt="Header JavaScript & TypeScript" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:3178C6,100:F7DF1E&height=120&section=header&text=Node.js%20%E2%80%A2%20Java%20%E2%80%A2%20JavaScript%20%E2%80%A2%20TypeScript&fontSize=24&fontColor=F7DF1E&animation=fadeIn&fontAlignY=38" width="100%" alt="Header Node.js, Java, JavaScript & TypeScript" />
 </div>
 
 <div align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="54" alt="JavaScript" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="52" alt="JavaScript" />
   &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" width="54" alt="TypeScript" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" width="52" alt="TypeScript" />
   &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" width="54" alt="Node.js" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" width="52" alt="Node.js" />
   &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg" width="54" alt="NestJS" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg" width="52" alt="NestJS" />
+  &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="52" alt="Java" />
+  &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" width="52" alt="Spring Boot" />
 </div>
 
 <br />
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&pause=1000&color=F7DF1E&center=true&vCenter=true&width=980&lines=Node.js+%2F+NestJS+%7C+TypeScript+%7C+JavaScript+Puro;React+%7C+Vue.js+%7C+Next.js+%7C+HTML5+%7C+CSS3+%7C+Tailwind+CSS;Java+%7C+Spring+Boot+%7C+APIs+REST+%26+Sistemas+Corporativos;Diagn%C3%B3stico+de+RMA+%C2%B7+Grupo+Prexx+%2F+Vendemmia+(Navegantes%2FSC)" alt="Animated JavaScript & TypeScript headline" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&pause=1000&color=F7DF1E&center=true&vCenter=true&width=980&lines=Full+Stack+Generalista+%7C+Node.js+%2F+NestJS+%26+Java+%2F+Spring+Boot;TypeScript+%7C+JavaScript+Puro+(HTML5%2C+CSS3%2C+Tailwind+CSS);React+%C2%B7+Vue.js+%C2%B7+Next.js+%7C+APIs+REST+%26+Sistemas+Corporativos;Diagn%C3%B3stico+de+RMA+%C2%B7+Grupo+Prexx+%2F+Vendemmia+(Navegantes%2FSC)" alt="Animated JavaScript & TypeScript headline" />
 </div>
 
 <h1 align="center">Ethan Liam Jensen Barreto</h1>
 
 <p align="center">
-  <strong>Analista de Sistemas • Desenvolvedor Full Stack</strong>
+  <strong>Analista de Sistemas • Desenvolvedor Full Stack Generalista (Node.js · Java · TypeScript)</strong>
 </p>
 
 <p align="center">
-  Desenvolvimento de APIs e aplicações web com <strong>Node.js / NestJS</strong>,
-  <strong>TypeScript</strong>, <strong>JavaScript puro (HTML5, CSS3, Tailwind CSS)</strong>,
-  <strong>React</strong>, <strong>Vue.js</strong> e <strong>Next.js</strong> — com
-  <strong>Java e Spring Boot</strong> presentes em toda a minha trajetória corporativa, além de experiência prática em
-  <strong>diagnóstico de RMA, suporte técnico e infraestrutura</strong>.
+  Atuação nos dois pilares mais fortes do mercado corporativo — <strong>Node.js / NestJS</strong> e
+  <strong>Java / Spring Boot</strong> no back end — unidos a <strong>TypeScript</strong>,
+  <strong>JavaScript puro (HTML5, CSS3, Tailwind CSS)</strong>, <strong>React</strong>, <strong>Vue.js</strong>
+  e <strong>Next.js</strong> no front end, além de experiência prática em <strong>diagnóstico de RMA,
+  suporte técnico e infraestrutura</strong>.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/JavaScript-ESNext-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111" alt="JavaScript" />
   <img src="https://img.shields.io/badge/TypeScript-Full_Stack-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Node.js-NestJS-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js NestJS" />
+  <img src="https://img.shields.io/badge/Java-Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Java Spring Boot" />
   <img src="https://img.shields.io/badge/React_%C2%B7_Vue.js-Next.js-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Vue Next.js" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-HTML5_%C2%B7_CSS3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Java-Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Java Spring Boot" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Focus-Node.js_%26_JavaScript_Ecosystem-F7DF1E?style=flat-square&logoColor=111111" alt="Focus" />
-  <img src="https://img.shields.io/badge/Architecture-Clean_%7C_REST_%7C_SSR_%7C_SOLID-3178C6?style=flat-square" alt="Architecture" />
+  <img src="https://img.shields.io/badge/Profile-Full_Stack_Generalist-F7DF1E?style=flat-square&logoColor=111111" alt="Profile" />
+  <img src="https://img.shields.io/badge/Backends-Node.js_%26_Java_Spring_Boot-3178C6?style=flat-square" alt="Backends" />
   <img src="https://img.shields.io/badge/RMA_Diagnostics-Grupo_Prexx_%C2%B7_Vendemmia-339933?style=flat-square" alt="RMA Diagnostics" />
   <img src="https://img.shields.io/badge/Location-Navegantes%2C_SC-0D1117?style=flat-square" alt="Location" />
 </p>
@@ -55,23 +59,27 @@
 <table>
   <tr>
     <td width="66%" valign="top">
-      <h2>Do Node.js e JavaScript puro ao sistema corporativo</h2>
+      <h2>Perfil Full Stack Generalista: Node.js &amp; Java no Back End</h2>
       <p>
-        Construo APIs REST, serviços locais e interfaces web tipadas com <b>Node.js / NestJS</b>,
-        <b>TypeScript</b> e <b>JavaScript puro (HTML5, CSS3 e Tailwind CSS)</b>, além de aplicações modernas
-        em <b>React</b>, <b>Vue.js</b> e <b>Next.js</b>. Em toda experiência em empresa, uni esse ecossistema ao
-        back end em <b>Java com Spring Boot</b>.
+        Construo APIs REST, microsserviços e sistemas corporativos combinando <b>Node.js / NestJS</b> e
+        <b>Java / Spring Boot</b> — os dois ecossistemas presentes em toda a minha trajetória nas empresas —
+        integrados a interfaces modernas e responsivas em <b>TypeScript</b>, <b>JavaScript puro (HTML5, CSS3 e
+        Tailwind CSS)</b>, <b>React</b>, <b>Vue.js</b> e <b>Next.js</b>.
       </p>
       <p>
-        Atualmente atuo no <b>Grupo Prexx</b> alocado na <b>Vendemmia (Navegantes/SC)</b>, onde desenvolvo
+        Atualmente atuo no <b>Grupo Prexx</b> alocado na <b>Vendemmia (Navegantes/SC)</b>, desenvolvendo
         projetos internos de <b>diagnóstico de RMA</b> com servidores locais em Node.js e interface web em
         JavaScript, HTML, CSS e Tailwind CSS — conectando código, bancada, rede e operação real.
       </p>
     </td>
     <td width="34%" align="center" valign="top">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="120" alt="JavaScript" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="95" alt="JavaScript" />
+      &nbsp;&nbsp;
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="95" alt="Java" />
       <br /><br />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original-wordmark.svg" width="135" alt="Node.js" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original-wordmark.svg" width="115" alt="Node.js" />
+      &nbsp;
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" width="60" alt="Spring Boot" />
     </td>
   </tr>
 </table>
@@ -79,7 +87,7 @@
 ## `whoami.ts` — Animações JS & Perfil Tipado
 
 ```typescript
-type StackLayer = "backend" | "frontend" | "diagnostics";
+type StackLayer = "nodejs" | "java" | "frontend" | "diagnostics";
 
 interface RmaProject {
   company: string;
@@ -91,19 +99,19 @@ interface RmaProject {
 
 interface DeveloperProfile {
   role: string;
-  primaryStack: readonly ["Node.js", "NestJS", "TypeScript", "JavaScript"];
+  backendPillars: readonly ["Node.js / NestJS", "Java / Spring Boot"];
+  coreLanguages: readonly ["TypeScript", "JavaScript", "Java", "SQL"];
   frontendStack: readonly ["React", "Vue.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"];
-  corporateBackend: readonly ["Java", "Spring Boot", "Java EE", "JSP"];
   databases: readonly ["PostgreSQL", "MySQL", "Oracle", "SQLite"];
   rmaProject: RmaProject;
   animatePulse: (layer: StackLayer) => Promise<string>;
 }
 
 export const developer: DeveloperProfile = {
-  role: "Analista de Sistemas • Desenvolvedor Full Stack",
-  primaryStack: ["Node.js", "NestJS", "TypeScript", "JavaScript"],
+  role: "Analista de Sistemas • Desenvolvedor Full Stack Generalista",
+  backendPillars: ["Node.js / NestJS", "Java / Spring Boot"],
+  coreLanguages: ["TypeScript", "JavaScript", "Java", "SQL"],
   frontendStack: ["React", "Vue.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"],
-  corporateBackend: ["Java", "Spring Boot", "Java EE", "JSP"],
   databases: ["PostgreSQL", "MySQL", "Oracle", "SQLite"],
   rmaProject: {
     company: "Grupo Prexx",
@@ -113,29 +121,30 @@ export const developer: DeveloperProfile = {
     ui: ["JavaScript", "HTML5", "CSS3", "Tailwind CSS"],
   },
   async animatePulse(layer) {
-    const frames = ["⚡ JS", "🔷 TS", "🟢 Node.js", "☕ Spring Boot"];
+    const frames = ["⚡ JS", "🔷 TS", "🟢 Node.js", "☕ Java/Spring Boot"];
     return `${frames.join(" -> ")} [${layer}] ready!`;
   },
 };
 ```
 
-## Stacks principais (em ordem de atuação)
+## Stacks principais (visão generalista de mercado)
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=js,ts,nodejs,nestjs,react,vue,nextjs,html,css,tailwind,java,spring,postgres,mysql&perline=14" alt="Node.js, JavaScript, TypeScript, React, Vue.js, Next.js and Java Spring Boot stack" />
+  <img src="https://skillicons.dev/icons?i=js,ts,nodejs,nestjs,java,spring,react,vue,nextjs,html,css,tailwind,postgres,mysql&perline=14" alt="JavaScript, TypeScript, Node.js, NestJS, Java, Spring Boot, React, Vue.js, Next.js and Tailwind CSS stack" />
 </p>
 
 <table>
   <tr>
-    <td width="175"><strong>Back end principal</strong></td>
+    <td width="175"><strong>Back end (Node &amp; Java)</strong></td>
     <td>
       <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
       <img src="https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white" alt="NestJS" />
+      <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
+      <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" />
       <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express" />
       <img src="https://img.shields.io/badge/Fastify-000000?style=flat-square&logo=fastify&logoColor=white" alt="Fastify" />
-      <img src="https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white" alt="Prisma" />
+      <img src="https://img.shields.io/badge/OAuth2_%2F_JWT-3178C6?style=flat-square" alt="OAuth2 JWT" />
       <img src="https://img.shields.io/badge/Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black" alt="Swagger" />
-      <img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=F7DF1E" alt="JWT" />
     </td>
   </tr>
   <tr>
@@ -149,17 +158,7 @@ export const developer: DeveloperProfile = {
       <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
       <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
       <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-      <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Java &amp; Corporativo</strong></td>
-    <td>
-      <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
-      <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" />
-      <img src="https://img.shields.io/badge/OAuth2_%2F_JWT-3178C6?style=flat-square" alt="OAuth2 JWT" />
       <img src="https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular" />
-      <img src="https://img.shields.io/badge/REST_API-0D1117?style=flat-square" alt="REST API" />
     </td>
   </tr>
   <tr>
@@ -168,6 +167,7 @@ export const developer: DeveloperProfile = {
       <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
       <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
       <img src="https://img.shields.io/badge/Oracle-F80000?style=flat-square&logo=oracle&logoColor=white" alt="Oracle" />
+      <img src="https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white" alt="Prisma" />
       <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
       <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
       <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
@@ -188,16 +188,16 @@ export const developer: DeveloperProfile = {
       </p>
     </td>
     <td width="50%" valign="top">
-      <h3>Diagnóstico de RMA — Grupo Prexx / Vendemmia</h3>
-      <p>Sistema criado para triagem, testes de bancada e laudos de RMA em Navegantes/SC (Node.js, JS puro, HTML, CSS e Tailwind CSS).</p>
-      <p><a href="https://aistudio.google.com/apps/7cd8361d-6f1a-4877-ac4f-123cfb08cf93?showPreview=true&showAssistant=true" target="_blank" rel="noreferrer">Abrir preview</a></p>
+      <h3>Painel Java Spring Boot + Vue.js</h3>
+      <p>Arquitetura corporativa com API REST em Java / Spring Boot (OAuth2/JWT) integrada a front end reativo em Vue.js.</p>
+      <p><a href="https://ethanliamjensen.github.io/portfolio-ethanliamjensen/demos/vue-spring-ops/" target="_blank" rel="noreferrer">Abrir demo</a></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>Painel Vue.js + Java Spring Boot</h3>
-      <p>Interface reativa em Vue.js consumindo API REST em Java com Spring Boot e OAuth2/JWT.</p>
-      <p><a href="https://ethanliamjensen.github.io/portfolio-ethanliamjensen/demos/vue-spring-ops/" target="_blank" rel="noreferrer">Abrir demo</a></p>
+      <h3>Diagnóstico de RMA — Grupo Prexx / Vendemmia</h3>
+      <p>Sistema criado para triagem, testes de bancada e laudos de RMA em Navegantes/SC (Node.js, JS puro, HTML, CSS e Tailwind CSS).</p>
+      <p><a href="https://aistudio.google.com/apps/7cd8361d-6f1a-4877-ac4f-123cfb08cf93?showPreview=true&showAssistant=true" target="_blank" rel="noreferrer">Abrir preview</a></p>
     </td>
     <td width="50%" valign="top">
       <h3>JavaScript Puro — Efeitos &amp; Painel</h3>
@@ -222,7 +222,7 @@ export const developer: DeveloperProfile = {
 ## Experiência nas Empresas
 
 - **Grupo Prexx · alocado na Vendemmia (Navegantes/SC)** · *Atual* — Analista em suporte, RMA e desenvolvimento interno: projetos de diagnóstico de RMA com **Node.js**, **JavaScript puro**, **HTML**, **CSS**, **Tailwind CSS**, **SQL** e **Excel/VBA**.
-- **PRODEB** · *Mar/2024 – Set/2024* — Full Stack com **Vue.js** e **Java / Spring Boot**, APIs RESTful (OAuth2/JWT), **PostgreSQL**, Git e CI/CD.
+- **PRODEB** · *Mar/2024 – Set/2024* — Full Stack com **Java / Spring Boot** e **Vue.js**, APIs RESTful (OAuth2/JWT), **PostgreSQL**, Git e CI/CD.
 - **LAMPP-IT Solutions** · *Mar/2022 – Mai/2022* — Sustentação e desenvolvimento com **Node.js**, **Java / Spring Boot**, **Angular** e **SQL** (com módulo Flutter).
 - **EDZA Planejamento Consultoria e Informática** · *Nov/2019 – Mar/2022* — Sistemas públicos com **Java / Spring Boot / Java EE / JSP**, **JavaScript**, **Vue.js**, **Angular**, **jQuery** e bancos **PostgreSQL / MySQL / Oracle**.
 
