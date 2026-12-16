@@ -4,7 +4,6 @@ import {
   Server,
   Coffee,
   Cpu,
-  Terminal,
   Brain,
   Layers,
   Globe,
@@ -14,6 +13,7 @@ import {
   Cloud,
   FileCode2,
   Braces,
+  Wrench,
 } from "lucide-react";
 
 /** Mapa de id de ícone (usado no portfolio.json) para ícone do lucide. */
@@ -23,7 +23,6 @@ export const SKILL_ICONS: Record<string, LucideIcon> = {
   node: Server,
   java: Coffee,
   cpp: Cpu,
-  python: Terminal,
   ai: Brain,
   legacy: Layers,
   web: Globe,
@@ -31,6 +30,7 @@ export const SKILL_ICONS: Record<string, LucideIcon> = {
   mobile: Smartphone,
   security: ShieldCheck,
   cloud: Cloud,
+  rma: Wrench,
 };
 
 export function getSkillIcon(id?: string): LucideIcon {

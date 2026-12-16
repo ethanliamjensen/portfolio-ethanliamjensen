@@ -1,119 +1,265 @@
 <!--
-  README do PERFIL do GitHub
-  Como usar:
-  1) Crie (ou abra) o repositório especial: https://github.com/ethanliamjensen/ethanliamjensen
-     -> o nome do repo DEVE ser igual ao seu usuário: "ethanliamjensen"
-  2) Marque "Add a README file" (ou crie o arquivo README.md na raiz)
-  3) Cole TODO o conteúdo abaixo (a partir da linha <div align="center">) e faça commit
+  README do PERFIL do GitHub (https://github.com/ethanliamjensen/ethanliamjensen)
 -->
 
 <div align="center">
-
-<img src="https://raw.githubusercontent.com/github/explore/main/topics/flutter/flutter.png" width="90" alt="Flutter" />
-
-# Ethan Liam Jensen Barreto
-
-### 📱 Flutter/Dart Mobile Developer · 🧩 Full Stack Sênior
-
-**Android · iOS · Web — um único código-base, performance de app nativo.**
-
-[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-13B9FD?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ethanliamjensen.github.io/portfolio-ethanliamjensen/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ethanliamjensen)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/5547988302308)
-[![Gmail](https://img.shields.io/badge/E--mail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ethan.liam.jensen.bs@gmail.com)
-
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
-![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
-![iOS](https://img.shields.io/badge/iOS-000000?style=flat-square&logo=apple&logoColor=white)
-
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:3178C6,100:F7DF1E&height=120&section=header&text=Node.js%20%E2%80%A2%20JavaScript%20%E2%80%A2%20TypeScript&fontSize=26&fontColor=F7DF1E&animation=fadeIn&fontAlignY=38" width="100%" alt="Header JavaScript & TypeScript" />
 </div>
-
----
-
-## 🚀 Sobre mim
-
-Desenvolvedor com **6+ anos** em sistemas corporativos e setor público (EDZA, LamppIT e PRODEB), hoje
-**especializado em Flutter/Dart**. Construo aplicativos multiplataforma com **Clean Architecture**,
-**state management** (Riverpod/BLoC), **offline-first** e integração com **Firebase** e **APIs REST** —
-e quando preciso, escrevo também o backend em **Python/FastAPI**, **Node/NestJS** ou **Java/Spring Boot**.
-
-- 📱 **Especialidade:** Flutter & Dart (Android, iOS e Flutter Web)
-- 🧠 **1+ ano dedicado** a projetos freelance mobile em Flutter
-- 🏛️ Experiência sólida com **sistemas públicos** e módulos de **app interno** em Flutter
-- 🧰 Full stack: APIs REST, PostgreSQL/MySQL/Oracle, Docker, CI/CD, OAuth2/JWT
-- 📍 Navegantes – SC, Brasil · Disponível para **remoto**
-
----
-
-## 📱 Stack Mobile (destaque)
 
 <div align="center">
-
-| Camada | Tecnologias |
-| --- | --- |
-| **UI** | Flutter · Material 3 · Cupertino · Slivers · Animations · Rive/Lottie |
-| **Arquitetura** | Clean Architecture · MVVM · Riverpod · BLoC/Cubit · Provider · GetX · go_router · Freezed · get_it |
-| **Dados** | sqflite · Hive · Isar · Drift · Dio · Retrofit · JSON Serializable |
-| **Firebase** | Auth · Firestore · Cloud Functions · FCM Push · Crashlytics · Analytics · Remote Config |
-| **Nativo** | Kotlin · Java · Swift · Platform Channels · Gradle · Xcode |
-| **Qualidade** | Widget/Unit/Integration Tests · Mocktail · Flavors · Codemagic · GitHub Actions · Fastlane |
-
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="54" alt="JavaScript" />
+  &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" width="54" alt="TypeScript" />
+  &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" width="54" alt="Node.js" />
+  &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg" width="54" alt="NestJS" />
 </div>
 
-## 🧩 Stack Full Stack
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Angular](https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white)
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Vue.js](https://img.shields.io/badge/Vue.js-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Oracle](https://img.shields.io/badge/Oracle-F80000?style=flat-square&logo=oracle&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black)
-
----
-
-## 📌 Projetos em destaque
-
-| Projeto | Descrição | Stack | Links |
-| --- | --- | --- | --- |
-| **FinTrack360** | App de controle financeiro pessoal/familiar, mobile-first com build web | Flutter · Dart · SQLite · Material 3 | [Demo](https://ethanliamjensen.github.io/fintrack360/) · [Código](https://github.com/ethanliamjensen/fintrack360) |
-| **Contagem de Assistência** | Registro e relatórios offline-first, interface simples e rápida | Flutter · Dart · SQLite | [Código](https://github.com/ethanliamjensen/contagem_assistencia_teocratica) |
-| **PopFaxina** 🚧 | Marketplace de serviços de limpeza — app Flutter + backend FastAPI (em andamento) | Flutter · Firebase · Python/FastAPI | [Código](https://github.com/ethanliamjensen/popfaxina) |
-| **Portfólio** | Portfólio pessoal em Vite + React + TypeScript com demos de API | React · TS · Tailwind | [Ver online](https://ethanliamjensen.github.io/portfolio-ethanliamjensen/) |
-
----
-
-## 💼 Experiência
-
-- **Freelance Mobile — RBtech** · *2024 – Atual* — apps Flutter/Dart para Android, iOS e Web (Clean Architecture, Riverpod/BLoC, offline-first, Firebase).
-- **PRODEB** · *Mar/2024 – Set/2024* — Vue.js + Spring Boot, APIs RESTful seguras (OAuth2/JWT), Git e CI/CD.
-- **LAMPP IT Solutions** · *Mar/2022 – Mai/2022* — Node.js + Angular 2+ em segurança pública; **módulo de app interno em Flutter** para consulta em campo com cache offline.
-- **EDZA** · *Nov/2019 – Mar/2022* — sistemas para prefeituras (RH, Tributário, Contábil) com Java EE/JSP/jQuery, módulos Angular e Vue.js e **módulo de app interno em Flutter** (holerite, protocolo e consultas tributárias no celular).
-
----
+<br />
 
 <div align="center">
-
-### 📊 GitHub
-
-![Stats](https://github-readme-stats.vercel.app/api?username=ethanliamjensen&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=13B9FD&icon_color=13B9FD)
-![Streak](https://streak-stats.demolab.com?user=ethanliamjensen&theme=tokyonight&hide_border=true&background=0D1117&ring=13B9FD&fire=0175C2)
-![Linguagens](https://github-readme-stats.vercel.app/api/top-langs/?username=ethanliamjensen&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=13B9FD)
-
-**Vamos construir seu app?** 📱 [WhatsApp](https://wa.me/5547988302308) · ✉️ [ethan.liam.jensen.bs@gmail.com](mailto:ethan.liam.jensen.bs@gmail.com)
-
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&pause=1000&color=F7DF1E&center=true&vCenter=true&width=980&lines=Node.js+%2F+NestJS+%7C+TypeScript+%7C+JavaScript+Puro;React+%7C+Vue.js+%7C+Next.js+%7C+HTML5+%7C+CSS3+%7C+Tailwind+CSS;Java+%7C+Spring+Boot+%7C+APIs+REST+%26+Sistemas+Corporativos;Diagn%C3%B3stico+de+RMA+%C2%B7+Grupo+Prexx+%2F+Vendemmia+(Navegantes%2FSC)" alt="Animated JavaScript & TypeScript headline" />
 </div>
+
+<h1 align="center">Ethan Liam Jensen Barreto</h1>
+
+<p align="center">
+  <strong>Analista de Sistemas • Desenvolvedor Full Stack</strong>
+</p>
+
+<p align="center">
+  Desenvolvimento de APIs e aplicações web com <strong>Node.js / NestJS</strong>,
+  <strong>TypeScript</strong>, <strong>JavaScript puro (HTML5, CSS3, Tailwind CSS)</strong>,
+  <strong>React</strong>, <strong>Vue.js</strong> e <strong>Next.js</strong> — com
+  <strong>Java e Spring Boot</strong> presentes em toda a minha trajetória corporativa, além de experiência prática em
+  <strong>diagnóstico de RMA, suporte técnico e infraestrutura</strong>.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/JavaScript-ESNext-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/TypeScript-Full_Stack-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Node.js-NestJS-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js NestJS" />
+  <img src="https://img.shields.io/badge/React_%C2%B7_Vue.js-Next.js-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Vue Next.js" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-HTML5_%C2%B7_CSS3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Java-Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Java Spring Boot" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Focus-Node.js_%26_JavaScript_Ecosystem-F7DF1E?style=flat-square&logoColor=111111" alt="Focus" />
+  <img src="https://img.shields.io/badge/Architecture-Clean_%7C_REST_%7C_SSR_%7C_SOLID-3178C6?style=flat-square" alt="Architecture" />
+  <img src="https://img.shields.io/badge/RMA_Diagnostics-Grupo_Prexx_%C2%B7_Vendemmia-339933?style=flat-square" alt="RMA Diagnostics" />
+  <img src="https://img.shields.io/badge/Location-Navegantes%2C_SC-0D1117?style=flat-square" alt="Location" />
+</p>
+
+<table>
+  <tr>
+    <td width="66%" valign="top">
+      <h2>Do Node.js e JavaScript puro ao sistema corporativo</h2>
+      <p>
+        Construo APIs REST, serviços locais e interfaces web tipadas com <b>Node.js / NestJS</b>,
+        <b>TypeScript</b> e <b>JavaScript puro (HTML5, CSS3 e Tailwind CSS)</b>, além de aplicações modernas
+        em <b>React</b>, <b>Vue.js</b> e <b>Next.js</b>. Em toda experiência em empresa, uni esse ecossistema ao
+        back end em <b>Java com Spring Boot</b>.
+      </p>
+      <p>
+        Atualmente atuo no <b>Grupo Prexx</b> alocado na <b>Vendemmia (Navegantes/SC)</b>, onde desenvolvo
+        projetos internos de <b>diagnóstico de RMA</b> com servidores locais em Node.js e interface web em
+        JavaScript, HTML, CSS e Tailwind CSS — conectando código, bancada, rede e operação real.
+      </p>
+    </td>
+    <td width="34%" align="center" valign="top">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="120" alt="JavaScript" />
+      <br /><br />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original-wordmark.svg" width="135" alt="Node.js" />
+    </td>
+  </tr>
+</table>
+
+## `whoami.ts` — Animações JS & Perfil Tipado
+
+```typescript
+type StackLayer = "backend" | "frontend" | "diagnostics";
+
+interface RmaProject {
+  company: string;
+  unit: string;
+  city: string;
+  runtime: "Node.js";
+  ui: readonly ["JavaScript", "HTML5", "CSS3", "Tailwind CSS"];
+}
+
+interface DeveloperProfile {
+  role: string;
+  primaryStack: readonly ["Node.js", "NestJS", "TypeScript", "JavaScript"];
+  frontendStack: readonly ["React", "Vue.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"];
+  corporateBackend: readonly ["Java", "Spring Boot", "Java EE", "JSP"];
+  databases: readonly ["PostgreSQL", "MySQL", "Oracle", "SQLite"];
+  rmaProject: RmaProject;
+  animatePulse: (layer: StackLayer) => Promise<string>;
+}
+
+export const developer: DeveloperProfile = {
+  role: "Analista de Sistemas • Desenvolvedor Full Stack",
+  primaryStack: ["Node.js", "NestJS", "TypeScript", "JavaScript"],
+  frontendStack: ["React", "Vue.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"],
+  corporateBackend: ["Java", "Spring Boot", "Java EE", "JSP"],
+  databases: ["PostgreSQL", "MySQL", "Oracle", "SQLite"],
+  rmaProject: {
+    company: "Grupo Prexx",
+    unit: "Vendemmia",
+    city: "Navegantes - SC",
+    runtime: "Node.js",
+    ui: ["JavaScript", "HTML5", "CSS3", "Tailwind CSS"],
+  },
+  async animatePulse(layer) {
+    const frames = ["⚡ JS", "🔷 TS", "🟢 Node.js", "☕ Spring Boot"];
+    return `${frames.join(" -> ")} [${layer}] ready!`;
+  },
+};
+```
+
+## Stacks principais (em ordem de atuação)
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=js,ts,nodejs,nestjs,react,vue,nextjs,html,css,tailwind,java,spring,postgres,mysql&perline=14" alt="Node.js, JavaScript, TypeScript, React, Vue.js, Next.js and Java Spring Boot stack" />
+</p>
+
+<table>
+  <tr>
+    <td width="175"><strong>Back end principal</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
+      <img src="https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white" alt="NestJS" />
+      <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express" />
+      <img src="https://img.shields.io/badge/Fastify-000000?style=flat-square&logo=fastify&logoColor=white" alt="Fastify" />
+      <img src="https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white" alt="Prisma" />
+      <img src="https://img.shields.io/badge/Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black" alt="Swagger" />
+      <img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=F7DF1E" alt="JWT" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>JS puro &amp; Front end</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=111111" alt="JavaScript" />
+      <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+      <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+      <img src="https://img.shields.io/badge/Vue.js-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue.js" />
+      <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=F7DF1E" alt="Next.js" />
+      <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
+      <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
+      <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+      <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Java &amp; Corporativo</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
+      <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" />
+      <img src="https://img.shields.io/badge/OAuth2_%2F_JWT-3178C6?style=flat-square" alt="OAuth2 JWT" />
+      <img src="https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular" />
+      <img src="https://img.shields.io/badge/REST_API-0D1117?style=flat-square" alt="REST API" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Bancos &amp; Infra</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+      <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
+      <img src="https://img.shields.io/badge/Oracle-F80000?style=flat-square&logo=oracle&logoColor=white" alt="Oracle" />
+      <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+      <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
+      <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+    </td>
+  </tr>
+</table>
+
+## Projetos em destaque
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>APIs Node.js / NestJS</h3>
+      <p>CRUD REST completo com NestJS, TypeScript, JWT, Swagger e Redoc.</p>
+      <p>
+        <a href="https://ethanliamjensen.github.io/portfolio-ethanliamjensen/demos/apis-nestjs/" target="_blank" rel="noreferrer">Abrir demo</a> ·
+        <a href="https://github.com/ethanliamjensen/apis-node-nestjs-demo" target="_blank" rel="noreferrer">Código</a>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Diagnóstico de RMA — Grupo Prexx / Vendemmia</h3>
+      <p>Sistema criado para triagem, testes de bancada e laudos de RMA em Navegantes/SC (Node.js, JS puro, HTML, CSS e Tailwind CSS).</p>
+      <p><a href="https://aistudio.google.com/apps/7cd8361d-6f1a-4877-ac4f-123cfb08cf93?showPreview=true&showAssistant=true" target="_blank" rel="noreferrer">Abrir preview</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Painel Vue.js + Java Spring Boot</h3>
+      <p>Interface reativa em Vue.js consumindo API REST em Java com Spring Boot e OAuth2/JWT.</p>
+      <p><a href="https://ethanliamjensen.github.io/portfolio-ethanliamjensen/demos/vue-spring-ops/" target="_blank" rel="noreferrer">Abrir demo</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>JavaScript Puro — Efeitos &amp; Painel</h3>
+      <p>Animações em Canvas 60fps, efeitos no DOM e painel com estado local sem frameworks (JS, HTML5, CSS3 e Tailwind CSS).</p>
+      <p><a href="https://ethanliamjensen.github.io/portfolio-ethanliamjensen/demos/js-puro-dashboard/" target="_blank" rel="noreferrer">Abrir demo</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Next.js SSR + Tailwind CSS</h3>
+      <p>Vitrine e painel de métricas com arquitetura Next.js (SSR/SSG/ISR), TypeScript e Tailwind CSS.</p>
+      <p><a href="https://ethanliamjensen.github.io/portfolio-ethanliamjensen/demos/nextjs-tailwind/" target="_blank" rel="noreferrer">Abrir demo</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Portfólio Full Stack (React + TypeScript)</h3>
+      <p>Portfólio em React, TypeScript, Tailwind CSS e Framer Motion com painel administrativo e currículo dinâmico.</p>
+      <p><a href="https://ethanliamjensen.github.io/portfolio-ethanliamjensen/" target="_blank" rel="noreferrer">Abrir portfólio</a></p>
+    </td>
+  </tr>
+</table>
+
+## Experiência nas Empresas
+
+- **Grupo Prexx · alocado na Vendemmia (Navegantes/SC)** · *Atual* — Analista em suporte, RMA e desenvolvimento interno: projetos de diagnóstico de RMA com **Node.js**, **JavaScript puro**, **HTML**, **CSS**, **Tailwind CSS**, **SQL** e **Excel/VBA**.
+- **PRODEB** · *Mar/2024 – Set/2024* — Full Stack com **Vue.js** e **Java / Spring Boot**, APIs RESTful (OAuth2/JWT), **PostgreSQL**, Git e CI/CD.
+- **LAMPP-IT Solutions** · *Mar/2022 – Mai/2022* — Sustentação e desenvolvimento com **Node.js**, **Java / Spring Boot**, **Angular** e **SQL** (com módulo Flutter).
+- **EDZA Planejamento Consultoria e Informática** · *Nov/2019 – Mar/2022* — Sistemas públicos com **Java / Spring Boot / Java EE / JSP**, **JavaScript**, **Vue.js**, **Angular**, **jQuery** e bancos **PostgreSQL / MySQL / Oracle**.
+
+## GitHub analytics (Paleta JavaScript &amp; TypeScript)
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/ethanliamjensen/ethanliamjensen/output/metrics.svg" width="100%" alt="GitHub metrics" />
+</div>
+
+<div align="center">
+  <img src="https://streak-stats.demolab.com?user=ethanliamjensen&theme=transparent&background=0D1117&ring=F7DF1E&fire=3178C6&currStreakLabel=F7DF1E&sideLabels=E6EDF3&currStreakNum=F7DF1E&dates=8BA3C1&sideNums=E6EDF3&stroke=3178C6&border=3178C6" height="180" alt="GitHub streak" />
+</div>
+
+<div align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=ethanliamjensen&hide_border=true&bg_color=0D1117&color=E6EDF3&line=F7DF1E&point=3178C6&area=true&area_color=F7DF1E&title_color=F7DF1E" width="100%" alt="Contribution graph" />
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ethanliamjensen/ethanliamjensen/output/snake.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ethanliamjensen/ethanliamjensen/output/snake-light.svg" />
+  <img src="https://raw.githubusercontent.com/ethanliamjensen/ethanliamjensen/output/snake.svg" width="100%" alt="Animated contribution snake" />
+</picture>
+
+## Contact
+
+<p align="center">
+  <a href="mailto:ethan.liam.jensen.bs@gmail.com">
+    <img src="https://img.shields.io/badge/Email-ethan.liam.jensen.bs%40gmail.com-F7DF1E?style=for-the-badge&logo=gmail&logoColor=111111" alt="Email" />
+  </a>
+  <a href="https://www.linkedin.com/in/ethanliamjensen/">
+    <img src="https://img.shields.io/badge/LinkedIn-Ethan_Liam_Jensen-3178C6?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  <a href="https://github.com/ethanliamjensen">
+    <img src="https://img.shields.io/badge/GitHub-@ethanliamjensen-0D1117?style=for-the-badge&logo=github&logoColor=F7DF1E" alt="GitHub" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=ethanliamjensen&label=PROFILE+VIEWS&color=F7DF1E&style=for-the-badge" alt="Profile views" />
+</p>

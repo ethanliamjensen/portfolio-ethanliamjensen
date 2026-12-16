@@ -6,7 +6,7 @@
   <title>PDFTurbo · Otimizador Brutal</title>
   <meta
     name="description"
-    content="Preview do PDFTurbo: frontend React + Tailwind + Vite com apoio backend em Python para processamento, filas e automação de PDFs."
+    content="Preview do PDFTurbo: frontend React + Tailwind CSS + Vite com processamento e filas em Node.js + TypeScript para automação de PDFs."
   />
   <link rel="icon" href="../../favicon.png" type="image/png" />
   <style>
@@ -141,7 +141,7 @@
       color: #0b1220;
       background: linear-gradient(135deg, var(--yellow), #f59e0b);
     }
-    .tag.python { background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #eaf4ff; }
+    .tag.node { background: linear-gradient(135deg, #339933, #22c55e); color: #eaf4ff; }
     .tag.front { background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: #06243a; }
     .simulator {
       display: grid;
@@ -295,7 +295,7 @@
             <h1>PDFTurbo · Otimizador Brutal</h1>
             <p class="lead">
               Preview conceitual do produto com <strong>frontend em React + Tailwind CSS + Vite</strong> e
-              <strong>apoio backend em Python</strong> para processamento pesado, automação, filas e geração de artefatos.
+              <strong>workers em Node.js + TypeScript</strong> para processamento, automação, filas e geração de artefatos.
             </p>
           </div>
         </div>
@@ -306,7 +306,7 @@
       </div>
 
       <div class="chips">
-        <span class="chip">Python backend helpers</span>
+        <span class="chip">Node.js + TypeScript</span>
         <span class="chip">React UI</span>
         <span class="chip">Tailwind CSS</span>
         <span class="chip">Vite</span>
@@ -333,8 +333,8 @@
             <div class="label">camada visual / dashboard</div>
           </div>
           <div class="metric">
-            <div class="value">Python</div>
-            <div class="label">workers, pipelines e automação</div>
+            <div class="value">Node.js + TS</div>
+            <div class="label">workers, filas e automação</div>
           </div>
         </div>
 
@@ -349,9 +349,9 @@
           <div class="step">
             <div>
               <strong>Fila de processamento e regras pesadas</strong>
-              Python para compressão, limpeza, extração, OCR pipeline, merge, split e automações batch.
+              Node.js e TypeScript para compressão, limpeza, extração, pipeline de filas, merge, split e automações batch.
             </div>
-            <span class="tag python">Python</span>
+            <span class="tag node">Node.js</span>
           </div>
           <div class="step">
             <div>
@@ -387,7 +387,7 @@
           <pre id="output">{
   "status": "idle",
   "frontend": "React + Tailwind + Vite",
-  "backend_helper": "Python worker",
+  "backend_helper": "Node.js + TypeScript worker",
   "job": null
 }</pre>
         </div>
@@ -399,9 +399,9 @@
         <h2>Por que esse stack</h2>
         <ul class="list">
           <li>React + Tailwind CSS + Vite aceleram entrega do painel e deixam a UX responsiva.</li>
-          <li>Python entra onde faz mais diferença: automação, parsing, filas e processamento de documentos.</li>
+          <li>Node.js + TypeScript entram no back end com streams, filas assíncronas e processamento de documentos.</li>
           <li>GitHub Pages hospeda o preview estático com zero fricção para demonstração comercial.</li>
-          <li>O backend real pode ficar separado depois, com API/worker em FastAPI, Celery, Redis ou jobs assíncronos.</li>
+          <li>O backend real pode ficar separado depois, com API/worker em NestJS, BullMQ, Redis ou jobs assíncronos.</li>
         </ul>
       </section>
       <section class="card">
@@ -492,14 +492,14 @@
       );
 
       document.getElementById("summary").textContent =
-        `${fileName} enviado para a fila do PDFTurbo. O frontend exibiu progresso enquanto o worker Python recebia o job.`;
+        `${fileName} enviado para a fila do PDFTurbo. O frontend exibiu progresso enquanto o worker Node.js recebia o job.`;
 
       document.getElementById("output").textContent = JSON.stringify({
         status: "uploaded",
         file_name: fileName,
         queue: "pdf.jobs.optimize",
         frontend: "React + Tailwind CSS + Vite",
-        backend_helper: "Python upload handler",
+        backend_helper: "Node.js upload handler",
         next_step: "waiting-for-optimization"
       }, null, 2);
     }
@@ -521,7 +521,7 @@
         file_name: fileName,
         artifact_url: "/downloads/" + fileName,
         frontend: "React + Tailwind CSS + Vite",
-        backend_helper: "Python artifact generator",
+        backend_helper: "Node.js artifact generator",
         retention: "24h"
       }, null, 2);
     }
@@ -551,7 +551,7 @@
       document.getElementById("output").textContent = JSON.stringify({
         status: "processed",
         frontend: "React + Tailwind CSS + Vite",
-        backend_helper: "Python worker / queue",
+        backend_helper: "Node.js worker / queue",
         job: {
           file_name: name,
           preset,

@@ -3,9 +3,9 @@
     "name": "Ethan Liam Jensen Barreto",
     "nameNote": "",
     "showNameNote": false,
-    "role": "Analista de Sistemas • Desenvolvedor de Software",
-    "summary": "Especialista em TypeScript e JavaScript, com Node.js no back end e Java como segunda linguagem. Construo APIs e aplicações tipadas de ponta a ponta — do contrato ao deploy — e somo a isso a experiência em suporte técnico, infraestrutura e Python como conhecimentos complementares, o que dá visão de ponta a ponta: do código ao servidor, da rede ao usuário.",
-    "objective": "Atuar como desenvolvedor especialista em TypeScript e JavaScript, com Node.js no back end e Java como segunda linguagem — entregando APIs, aplicações web tipadas e sustentação de sistemas — tendo suporte técnico, infraestrutura e Python como conhecimentos complementares.",
+    "role": "Analista de Sistemas • Desenvolvedor Full Stack",
+    "summary": "Desenvolvedor focado em Node.js / NestJS, TypeScript e JavaScript — construindo APIs REST e aplicações web com React, Vue.js, Next.js e projetos puros em JavaScript, HTML, CSS e Tailwind CSS — com Java e Spring Boot como segunda stack corporativa. Somo a isso experiência prática em diagnóstico de RMA, suporte técnico e infraestrutura, com visão completa do código ao usuário.",
+    "objective": "Atuar como desenvolvedor Full Stack com foco em Node.js / NestJS, TypeScript, JavaScript (HTML, CSS, Tailwind CSS), React, Vue.js e Next.js — além de Java com Spring Boot — entregando APIs tipadas, sistemas corporativos e ferramentas internas de diagnóstico e sustentação.",
     "location": "Navegantes, SC",
     "phone": "+55 (47) 98830-2308",
     "phoneHref": "tel:+5547988302308",
@@ -19,105 +19,98 @@
     "cvUrl": "curriculo/"
   },
   "highlights": [
-    { "id": "hl-ts", "label": "TypeScript", "detail": "Especialidade" },
-    { "id": "hl-js", "label": "JavaScript", "detail": "Base do ecossistema" },
-    { "id": "hl-node", "label": "Node.js", "detail": "Back end e APIs" },
-    { "id": "hl-java", "label": "Java", "detail": "Segunda linguagem" }
+    { "id": "hl-node", "label": "Node.js · NestJS", "detail": "Back end e APIs" },
+    { "id": "hl-js", "label": "JS · TS · Tailwind", "detail": "Puro, HTML e CSS" },
+    { "id": "hl-front", "label": "React · Vue · Next.js", "detail": "Front end e SSR" },
+    { "id": "hl-java", "label": "Java · Spring Boot", "detail": "Stack corporativa" }
   ],
   "skillsIntro": {
-    "title": "Linguagens e ofício",
-    "subtitle": "O foco é TypeScript e JavaScript, com Node.js no back end e Java como segunda linguagem. Python, suporte técnico e infraestrutura aparecem como conhecimentos complementares. Dá para incluir, tirar e reordenar os cards.",
-    "badges": ["TypeScript e JavaScript", "Node.js no back end", "Java como segunda linguagem"]
+    "title": "Linguagens e stacks",
+    "subtitle": "Minhas stacks principais em ordem de atuação: Node.js / NestJS, TypeScript e JavaScript puro (JS, HTML, CSS e Tailwind CSS), React, Vue.js e Next.js, além de Java com Spring Boot — presente junto ao Node.js em toda a minha trajetória nas empresas.",
+    "badges": ["Node.js / NestJS", "React · Vue.js · Next.js", "JS · HTML · CSS · Tailwind", "Java / Spring Boot"]
   },
   "skills": [
+    {
+      "id": "skill-node",
+      "category": "Node.js & NestJS",
+      "icon": "node",
+      "technologies": ["Node.js", "NestJS", "Express", "Fastify", "REST", "JWT", "Swagger", "Prisma"],
+      "description": "Back end principal: APIs REST escaláveis com Node.js e NestJS, servidores locais para diagnóstico, autenticação JWT e documentação Swagger/OpenAPI."
+    },
     {
       "id": "skill-ts",
       "category": "TypeScript",
       "icon": "ts",
-      "technologies": ["TypeScript", "Tipagem estática", "ESNext", "Decorators", "tsconfig", "Generics", "Node.js", "React"],
-      "description": "Linguagem principal do meu trabalho: código tipado de ponta a ponta, contratos de API explícitos e refatoração segura com o compilador no comando."
+      "technologies": ["TypeScript", "Tipagem estática", "ESNext", "Generics", "Decorators", "tsconfig", "Node.js", "React"],
+      "description": "Base tipada de ponta a ponta entre back end e front end: contratos explícitos, código seguro e refatoração confiável."
     },
     {
       "id": "skill-js",
-      "category": "JavaScript",
+      "category": "JavaScript Puro & Web",
       "icon": "js",
-      "technologies": ["JavaScript", "ES2023", "ESM", "Async/await", "DOM", "NPM", "Vite"],
-      "description": "A base de tudo, no front e no back: JavaScript moderno (ESM, async/await) sustentando interfaces, APIs e ferramentas."
-    },
-    {
-      "id": "skill-node",
-      "category": "Node.js",
-      "icon": "node",
-      "technologies": ["Node.js", "NestJS", "Express", "Fastify", "REST", "JWT", "Swagger", "Prisma"],
-      "description": "Back end com Node.js: APIs REST e serviços, NestJS ou Express, autenticação com JWT e documentação Swagger."
-    },
-    {
-      "id": "skill-java",
-      "category": "Java",
-      "icon": "java",
-      "technologies": ["Java", "Spring Boot", "Java EE", "JSP", "JPA", "Maven", "REST"],
-      "description": "Segunda linguagem: sistemas corporativos e sustentação com Spring Boot, Java EE e JSP, com investigação de falha direto no código."
+      "technologies": ["JavaScript", "HTML5", "CSS3", "Tailwind CSS", "ES2023", "DOM", "Async/await", "Vite"],
+      "description": "Projetos puros em JavaScript, HTML5, CSS3 e Tailwind CSS: manipulação direta de DOM, animações, efeitos visuais e interfaces leves sem peso extra."
     },
     {
       "id": "skill-web",
-      "category": "Front-end e SSR",
+      "category": "React, Vue.js & Next.js",
       "icon": "web",
-      "technologies": ["React", "Next.js", "TypeScript", "Vite", "Tailwind", "SSR", "HTML", "CSS"],
-      "description": "Interfaces web do HTML puro ao React e Next.js, com renderização no servidor (SSR) quando a página precisa nascer pronta."
+      "technologies": ["React", "Vue.js", "Next.js", "SSR", "Tailwind CSS", "TypeScript", "Vite", "HTML/CSS"],
+      "description": "Aplicações modernas com React, Vue.js e Next.js (incluindo SSR), compondo painéis administrativos, vitrines e fluxos operacionais responsivos."
+    },
+    {
+      "id": "skill-java",
+      "category": "Java & Spring Boot",
+      "icon": "java",
+      "technologies": ["Java", "Spring Boot", "Java EE", "JSP", "JPA", "Maven", "OAuth2/JWT", "REST"],
+      "description": "Segunda stack corporativa: APIs e sistemas com Spring Boot, Java EE e JSP, sustentação em produção e investigação de falhas direto no código."
     },
     {
       "id": "skill-sql",
       "category": "SQL e bancos",
       "icon": "sql",
       "technologies": ["PostgreSQL", "MySQL", "Oracle", "SQL", "Modelagem", "Índices"],
-      "description": "Consulta, ajuste e diagnóstico em PostgreSQL, MySQL e Oracle, no ERP e nos sistemas internos."
+      "description": "Consultas, modelagem, ajustes de performance e diagnóstico em PostgreSQL, MySQL e Oracle nos sistemas internos e ERPs."
+    },
+    {
+      "id": "skill-suporte",
+      "category": "Diagnóstico RMA, Suporte & Infra",
+      "icon": "rma",
+      "technologies": ["RMA", "Diagnóstico de hardware", "Suporte técnico", "Redes (TCP/IP)", "Windows Server", "Active Directory", "ERP"],
+      "description": "Atuação prática em diagnóstico de hardware e fluxos de RMA, redes, Windows Server, Active Directory e sustentação de ERP e sistemas internos."
     },
     {
       "id": "skill-ai",
       "category": "Inteligência artificial no ofício",
       "icon": "ai",
       "technologies": ["IA assistiva", "Revisão de código", "Documentação", "Automação", "Prompts técnicos"],
-      "description": "Uso de inteligência artificial como ferramenta de trabalho — revisão, rascunho e aceleração — com o código final ainda escrito e conferido na linguagem do projeto."
-    },
-    {
-      "id": "skill-python",
-      "category": "Python — conhecimento complementar",
-      "icon": "python",
-      "technologies": ["Python", "FastAPI", "Django", "Pandas", "Automação", "VBA", "SQL"],
-      "description": "Apoio em automação de rotina, análise de dados e scripts que tiram trabalho manual de planilha e de processo interno."
-    },
-    {
-      "id": "skill-suporte",
-      "category": "Suporte técnico e infraestrutura — complementar",
-      "icon": "cloud",
-      "technologies": ["Suporte técnico", "Manutenção de hardware", "Redes (TCP/IP)", "Windows Server", "Active Directory", "RMA", "ERP"],
-      "description": "Conhecimento complementar em atendimento e sustentação: diagnóstico e manutenção de hardware, RMA, redes, Windows e Active Directory, além de suporte a ERP e sistemas internos."
-    },
-    {
-      "id": "skill-cpp",
-      "category": "C e C++ — fundamentos",
-      "icon": "cpp",
-      "technologies": ["C", "C++", "Ponteiros", "Memória", "STL", "Compilação", "Depuração"],
-      "description": "Fundamentos de linguagem de sistemas: memória, compilação e leitura de código próximo da máquina, útil quando a stack de cima não explica o problema."
+      "description": "Uso de inteligência artificial como ferramenta de apoio — revisão, rascunho e aceleração — mantendo domínio total sobre a arquitetura e o código final."
     },
     {
       "id": "skill-legacy",
       "category": "Raiz e legado",
       "icon": "legacy",
       "technologies": ["HTML", "CSS", "JavaScript", "jQuery", "JSP", "SQL", "ERP"],
-      "description": "O que sustenta sistema antigo: página simples, consulta SQL, ERP, permissão de acesso e correção sem reescrever tudo."
+      "description": "Sustentação do que mantém a operação rodando: páginas clássicas, consultas SQL, regras de ERP, permissões e correções seguras sem reescrever tudo."
+    },
+    {
+      "id": "skill-cpp",
+      "category": "C e C++ — fundamentos",
+      "icon": "cpp",
+      "technologies": ["C", "C++", "Ponteiros", "Memória", "STL", "Compilação", "Depuração"],
+      "description": "Fundamentos de baixo nível: memória, compilação e leitura de código próximo do hardware para apoiar diagnósticos técnicos mais profundos."
     },
     {
       "id": "skill-mobile",
       "category": "Mobile, quando o projeto pede",
       "icon": "mobile",
       "technologies": ["Flutter", "Dart", "Android", "iOS", "SQLite", "APIs REST"],
-      "description": "Entrega mobile pontual, inclusive Flutter, como uma frente do trabalho — não como o centro do perfil."
+      "description": "Entregas mobile pontuais integradas às APIs do ecossistema, como uma frente complementar quando o projeto exige aplicativo."
     }
   ],
   "experienceIntro": {
     "title": "Experiência profissional",
-    "subtitle": "Sustentação, desenvolvimento interno e sistemas que misturam TypeScript e JavaScript no dia a dia com base Java. A ordem é a ordem de leitura: o primeiro card é o que aparece primeiro."
+    "subtitle": "Trajetória combinando Node.js e Java / Spring Boot em toda empresa por onde passei, junto com React, Vue.js, Next.js, JavaScript puro e projetos reais de diagnóstico RMA."
   },
   "experiences": [
     {
@@ -125,51 +118,51 @@
       "company": "Grupo Prexx · alocado na Vendemmia (Navegantes/SC)",
       "period": "Atual",
       "role": "Analista em suporte, RMA e desenvolvimento interno",
-      "description": "Diagnóstico de hardware e RMA, sustentação de sistemas e ferramentas internas. Aplicação web e servidores locais em Node.js para padronizar o diagnóstico, scripts em Python e macros em Excel/VBA para relatório e rotina operacional.",
-      "technologies": ["Node.js", "Python", "Excel/VBA", "SQL", "Hardware", "RMA"]
+      "description": "Desenvolvimento de projetos internos de diagnóstico de RMA para o Grupo Prexx dentro da Vendemmia (Navegantes/SC). Aplicação web e servidores locais em Node.js com JavaScript puro, HTML, CSS e Tailwind CSS para padronizar testes de bancada, triagem e laudos técnicos, além de SQL e macros em Excel/VBA para relatórios operacionais.",
+      "technologies": ["Node.js", "JavaScript", "HTML/CSS", "Tailwind CSS", "RMA", "SQL", "Excel/VBA", "Hardware"]
     },
     {
       "id": "exp-prodeb",
       "company": "PRODEB — Companhia de Processamento de Dados da Bahia",
       "period": "Mar/2024 – Set/2024",
       "role": "Desenvolvedor full stack",
-      "description": "Sistemas web para órgãos estaduais com Vue.js e Spring Boot. APIs REST com OAuth2/JWT, Git e rotinas de CI/CD.",
-      "technologies": ["Java", "Spring Boot", "Vue.js", "APIs REST", "OAuth2/JWT", "PostgreSQL"]
+      "description": "Desenvolvimento de sistemas web para órgãos estaduais com Vue.js no front end e Java com Spring Boot no back end. Construção de APIs REST com OAuth2/JWT, integração PostgreSQL, Git e rotinas de CI/CD.",
+      "technologies": ["Vue.js", "Java", "Spring Boot", "APIs REST", "OAuth2/JWT", "PostgreSQL"]
     },
     {
       "id": "exp-lampp",
       "company": "LAMPP-IT Solutions",
       "period": "Mar/2022 – Mai/2022",
       "role": "Analista de sistemas (suporte e sustentação)",
-      "description": "Atendimento, triagem e incidentes em sistemas internos. Apoio em Java e SQL para achar causa de falha, além de projetos com Node.js, Java/Spring Boot e Angular. Houve módulo mobile em Flutter consumindo as APIs já existentes.",
-      "technologies": ["Java", "SQL", "Node.js", "Spring Boot", "Angular", "Flutter"]
+      "description": "Atendimento, triagem e sustentação de sistemas internos com Node.js e Java / Spring Boot, apoio em SQL para identificação de causa raiz de falhas e interfaces com Angular. Incluiu módulo mobile em Flutter consumindo as APIs existentes.",
+      "technologies": ["Node.js", "Java", "Spring Boot", "Angular", "SQL", "Flutter"]
     },
     {
       "id": "exp-edza",
       "company": "EDZA Planejamento Consultoria e Informática",
       "period": "Nov/2019 – Mar/2022",
       "role": "Programador — suporte técnico e sistemas",
-      "description": "Sistemas administrativos de prefeituras (RH, tributário e contábil) em Java EE/Spring Boot, JSP, JavaScript e jQuery, com Angular e Vue nos módulos mais novos. Suporte a ERP, SQL (PostgreSQL, MySQL e Oracle), permissões e rotinas de legado. Também houve protótipo mobile em Flutter ligado a essas APIs.",
-      "technologies": ["Java", "JSP", "JavaScript", "jQuery", "SQL", "Oracle", "PostgreSQL", "Angular", "Vue.js"]
+      "description": "Sistemas administrativos para prefeituras (RH, tributário e contábil) utilizando Java (Spring Boot, Java EE e JSP), JavaScript, HTML, CSS e jQuery, além de Vue.js e Angular nos módulos mais recentes. Suporte a ERP, bancos SQL (PostgreSQL, MySQL e Oracle) e módulo mobile integrado às APIs.",
+      "technologies": ["Java", "Spring Boot", "JavaScript", "Vue.js", "Angular", "JSP", "jQuery", "SQL", "Oracle", "PostgreSQL"]
     },
     {
       "id": "exp-freelance",
       "company": "Projetos próprios e freelance",
       "period": "Entregas pontuais",
-      "role": "Desenvolvimento sob demanda",
-      "description": "Peças avulsas em mais de uma linguagem: APIs, automações, páginas web e alguns aplicativos, entre eles FinTrack360, contagem de assistência e o marketplace PopFaxina. O mobile entra como entrega do projeto, não como rótulo do perfil.",
-      "technologies": ["TypeScript", "Node.js", "JavaScript", "Python", "Java", "Flutter"]
+      "role": "Desenvolvimento full stack sob demanda",
+      "description": "Projetos completos sob demanda com Node.js / NestJS, TypeScript, React, Vue.js, Next.js, JavaScript puro (HTML, CSS e Tailwind CSS) e Java / Spring Boot, além de entregas mobile pontuais como FinTrack360, Contagem de assistência e o marketplace PopFaxina.",
+      "technologies": ["Node.js", "NestJS", "TypeScript", "JavaScript", "React", "Vue.js", "Next.js", "Tailwind CSS", "Java", "Spring Boot", "Flutter"]
     }
   ],
   "projectsIntro": {
     "title": "Projetos",
-    "subtitle": "A leitura começa por TypeScript, JavaScript e Node.js — depois as APIs em Python e a web. Aplicativos Flutter continuam na lista, mais abaixo."
+    "subtitle": "Projetos em Node.js / NestJS, diagnóstico de RMA (Grupo Prexx · Vendemmia), React, Vue.js + Spring Boot, Next.js e JavaScript puro (JS, HTML, CSS e Tailwind CSS) — além dos apps mobile mais abaixo."
   },
   "projects": [
     {
       "id": "proj-nest",
       "title": "APIs Node.js / NestJS",
-      "description": "CRUD REST com JWT, Swagger e Redoc. Demo pública no GitHub Pages.",
+      "description": "CRUD REST completo com NestJS, TypeScript, JWT, Swagger e Redoc. Demo interativa pública com persistência local.",
       "technologies": ["Node.js", "NestJS", "TypeScript", "JWT", "Swagger", "REST"],
       "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=480&fit=crop",
       "link": "demos/apis-nestjs/",
@@ -178,43 +171,76 @@
       "isPrivate": false
     },
     {
-      "id": "proj-fastapi",
-      "title": "FastAPI — CRUD REST + OpenAPI",
-      "description": "Endpoints CRUD em Python, com Swagger, Redoc e modelagem simples de API.",
-      "technologies": ["Python", "FastAPI", "Pydantic", "OpenAPI", "REST"],
-      "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&h=480&fit=crop",
-      "link": "demos/apis-fastapi/",
+      "id": "proj-rma",
+      "title": "Diagnóstico de RMA — Grupo Prexx / Vendemmia",
+      "description": "Sistema criado para o Grupo Prexx na alocação da Vendemmia (Navegantes/SC): servidor local Node.js e interface web em JavaScript puro, HTML e Tailwind CSS para triagem, testes de bancada e laudos de RMA.",
+      "technologies": ["Node.js", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "RMA"],
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=480&fit=crop",
+      "link": "https://aistudio.google.com/apps/7cd8361d-6f1a-4877-ac4f-123cfb08cf93?showPreview=true&showAssistant=true",
       "githubLink": "",
       "featured": true,
       "isPrivate": false
     },
     {
-      "id": "proj-django",
-      "title": "Django + DRF — CRUD REST",
-      "description": "Serializer, viewset e rotas no Django REST Framework, com documentação OpenAPI.",
-      "technologies": ["Python", "Django", "DRF", "OpenAPI", "REST"],
+      "id": "proj-ts-demo",
+      "title": "React + TypeScript · Mock API Node.js",
+      "description": "Aplicação interativa com busca tipada em tempo real, contrato TypeScript explícito e simulação de endpoint REST no padrão Node.js.",
+      "technologies": ["React", "TypeScript", "Node.js", "Tailwind CSS", "Vite"],
       "image": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&h=480&fit=crop",
-      "link": "demos/apis-django/",
-      "githubLink": "",
+      "link": "demo/",
+      "githubLink": "https://github.com/ethanliamjensen/portfolio-ethanliamjensen",
       "featured": true,
       "isPrivate": false
     },
     {
-      "id": "proj-data",
-      "title": "Python — análise e KPIs",
-      "description": "Leitura de CSV, limpeza e indicadores com estatística descritiva.",
-      "technologies": ["Python", "Pandas", "NumPy", "KPIs"],
-      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=480&fit=crop",
-      "link": "demos/data-analysis-python/",
+      "id": "proj-vue-spring",
+      "title": "Painel Corporativo — Vue.js + Spring Boot",
+      "description": "Fluxo administrativo inspirado em sistemas públicos e corporativos: interface reativa em Vue.js consumindo API REST Java / Spring Boot com OAuth2/JWT.",
+      "technologies": ["Vue.js", "Java", "Spring Boot", "OAuth2/JWT", "REST"],
+      "image": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&h=480&fit=crop",
+      "link": "demos/vue-spring-ops/",
       "githubLink": "",
+      "featured": false,
+      "isPrivate": false
+    },
+    {
+      "id": "proj-nextjs-ssr",
+      "title": "Next.js SSR + Tailwind CSS",
+      "description": "Vitrine e painel de métricas com arquitetura Next.js (SSR/SSG), TypeScript e estilização responsiva em Tailwind CSS.",
+      "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS", "SSR"],
+      "image": "https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&h=480&fit=crop",
+      "link": "demos/nextjs-tailwind/",
+      "githubLink": "",
+      "featured": false,
+      "isPrivate": false
+    },
+    {
+      "id": "proj-js-pure",
+      "title": "JavaScript Puro — Efeitos & Painel JS",
+      "description": "Projeto 100% puro em JavaScript (ESNext), HTML5, CSS3 e Tailwind CSS com animações no DOM, efeitos interativos e estado local.",
+      "technologies": ["JavaScript", "HTML5", "CSS3", "Tailwind CSS", "DOM"],
+      "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&h=480&fit=crop",
+      "link": "demos/js-puro-dashboard/",
+      "githubLink": "",
+      "featured": false,
+      "isPrivate": false
+    },
+    {
+      "id": "proj-saber",
+      "title": "Show do Saber",
+      "description": "Aplicação interativa em JavaScript puro, HTML e CSS, pensada primeiro para o celular.",
+      "technologies": ["JavaScript", "HTML", "CSS"],
+      "image": "asset:quiz",
+      "link": "https://ais-pre-4h6kbb4exa66hc6vpngoaf-502257953705.us-east1.run.app/",
+      "githubLink": "https://github.com/ethanliamjensen/quiz-biblico",
       "featured": false,
       "isPrivate": false
     },
     {
       "id": "proj-pdf",
       "title": "PDFTurbo",
-      "description": "Ferramenta de otimização de PDF: interface em React e processamento em Python.",
-      "technologies": ["React", "TypeScript", "Vite", "Python", "PDF"],
+      "description": "Ferramenta de otimização de PDF: interface em React, TypeScript e Tailwind CSS com processamento assíncrono em Node.js.",
+      "technologies": ["React", "TypeScript", "Tailwind CSS", "Vite", "Node.js"],
       "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=480&fit=crop",
       "link": "demos/pdfturbo/",
       "githubLink": "https://github.com/ethanliamjensen/pdfturbo",
@@ -224,22 +250,11 @@
     {
       "id": "proj-site",
       "title": "Este portfólio",
-      "description": "Site em React, TypeScript e Tailwind, com conteúdo editável e publicação pelo próprio GitHub Pages.",
+      "description": "Site em React, TypeScript e Tailwind CSS, com animações Framer Motion, conteúdo editável no painel e publicação no GitHub Pages.",
       "technologies": ["React", "TypeScript", "Vite", "Tailwind CSS"],
       "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=480&fit=crop",
       "link": "https://github.com/ethanliamjensen/portfolio-ethanliamjensen",
       "githubLink": "https://github.com/ethanliamjensen/portfolio-ethanliamjensen",
-      "featured": false,
-      "isPrivate": false
-    },
-    {
-      "id": "proj-saber",
-      "title": "Show do Saber",
-      "description": "Aplicação interativa em JavaScript, pensada primeiro para o celular.",
-      "technologies": ["JavaScript", "HTML", "CSS"],
-      "image": "asset:quiz",
-      "link": "https://ais-pre-4h6kbb4exa66hc6vpngoaf-502257953705.us-east1.run.app/",
-      "githubLink": "https://github.com/ethanliamjensen/quiz-biblico",
       "featured": false,
       "isPrivate": false
     },
@@ -268,8 +283,8 @@
     {
       "id": "proj-pop",
       "title": "PopFaxina",
-      "description": "Marketplace de serviços em andamento: aplicativo e API para agenda, prestadores e notificações.",
-      "technologies": ["Flutter", "Python", "FastAPI", "PostgreSQL"],
+      "description": "Marketplace de serviços em andamento: aplicativo e API Node.js / NestJS para agenda, prestadores e notificações.",
+      "technologies": ["Flutter", "Node.js", "NestJS", "PostgreSQL"],
       "image": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&h=480&fit=crop",
       "link": "https://github.com/ethanliamjensen/popfaxina",
       "githubLink": "https://github.com/ethanliamjensen/popfaxina",
@@ -303,67 +318,68 @@
   "contact": {
     "eyebrow": "Contato",
     "title": "Vamos trabalhar juntos",
-    "subtitle": "TypeScript e JavaScript, Node.js no back end, Java como segunda linguagem — com Python, suporte e infraestrutura como apoio."
+    "subtitle": "Node.js / NestJS, TypeScript, JavaScript puro (HTML, CSS e Tailwind CSS), React, Vue.js, Next.js e Java com Spring Boot."
   },
   "en": {
     "profile": {
-      "role": "Systems Analyst • Software Developer",
-      "summary": "Specialist in TypeScript and JavaScript, with Node.js on the back end and Java as a second language. I build fully typed APIs and applications — from contract to deploy — and bring experience in technical support, infrastructure and Python as complementary knowledge, which gives me an end-to-end view: from code to server, from network to user.",
-      "objective": "To work as a developer specialized in TypeScript and JavaScript, with Node.js on the back end and Java as a second language — delivering APIs, typed web applications and system maintenance — with technical support, infrastructure and Python as complementary knowledge.",
+      "role": "Systems Analyst • Full Stack Software Developer",
+      "summary": "Developer focused on Node.js / NestJS, TypeScript and JavaScript — building REST APIs and web applications with React, Vue.js, Next.js and pure JavaScript, HTML, CSS and Tailwind CSS projects — with Java and Spring Boot as my second corporate stack. Combined with hands-on experience in RMA diagnostics, technical support and infrastructure for end-to-end delivery.",
+      "objective": "To work as a Full Stack Developer focused on Node.js / NestJS, TypeScript, JavaScript (HTML, CSS, Tailwind CSS), React, Vue.js and Next.js — plus Java with Spring Boot — delivering typed APIs, enterprise systems and internal diagnostic tools.",
       "location": "Navegantes, Santa Catarina, Brazil",
       "cvLabel": "Full résumé"
     },
     "highlights": [
-      { "id": "hl-ts", "label": "TypeScript", "detail": "Specialty" },
-      { "id": "hl-js", "label": "JavaScript", "detail": "Ecosystem foundation" },
-      { "id": "hl-node", "label": "Node.js", "detail": "Back end and APIs" },
-      { "id": "hl-java", "label": "Java", "detail": "Second language" }
+      { "id": "hl-node", "label": "Node.js · NestJS", "detail": "Back end & APIs" },
+      { "id": "hl-js", "label": "JS · TS · Tailwind", "detail": "Vanilla, HTML & CSS" },
+      { "id": "hl-front", "label": "React · Vue · Next.js", "detail": "Front end & SSR" },
+      { "id": "hl-java", "label": "Java · Spring Boot", "detail": "Enterprise stack" }
     ],
     "skillsIntro": {
-      "title": "Languages and craft",
-      "subtitle": "The focus is TypeScript and JavaScript, with Node.js on the back end and Java as a second language. Python, technical support and infrastructure show up as complementary knowledge. You can add, remove and reorder the cards.",
-      "badges": ["TypeScript and JavaScript", "Node.js on the back end", "Java as a second language"]
+      "title": "Languages and stacks",
+      "subtitle": "My core stacks in working order: Node.js / NestJS, TypeScript and pure JavaScript (JS, HTML, CSS and Tailwind CSS), React, Vue.js and Next.js, plus Java with Spring Boot — present alongside Node.js throughout my company experience.",
+      "badges": ["Node.js / NestJS", "React · Vue.js · Next.js", "JS · HTML · CSS · Tailwind", "Java / Spring Boot"]
     },
     "skills": [
-      { "id": "skill-ts", "category": "TypeScript", "description": "The main language of my work: fully typed code, explicit API contracts and safe refactoring with the compiler in charge.", "technologies": ["TypeScript", "Static typing", "ESNext", "Decorators", "tsconfig", "Generics", "Node.js", "React"] },
-      { "id": "skill-js", "category": "JavaScript", "description": "The foundation of everything, front and back: modern JavaScript (ESM, async/await) powering interfaces, APIs and tools.", "technologies": ["JavaScript", "ES2023", "ESM", "Async/await", "DOM", "NPM", "Vite"] },
-      { "id": "skill-node", "category": "Node.js", "description": "Back end with Node.js: REST APIs and services, NestJS or Express, JWT authentication and Swagger documentation.", "technologies": ["Node.js", "NestJS", "Express", "Fastify", "REST", "JWT", "Swagger", "Prisma"] },
-      { "id": "skill-java", "category": "Java", "description": "Second language: enterprise systems and support with Spring Boot, Java EE and JSP, tracing failures straight in the code.", "technologies": ["Java", "Spring Boot", "Java EE", "JSP", "JPA", "Maven", "REST"] },
-      { "id": "skill-web", "category": "Front-end and SSR", "description": "Web interfaces from plain HTML to React and Next.js, with server-side rendering (SSR) when the page needs to arrive ready.", "technologies": ["React", "Next.js", "TypeScript", "Vite", "Tailwind", "SSR", "HTML", "CSS"] },
-      { "id": "skill-sql", "category": "SQL and databases", "description": "Queries, tuning and diagnostics in PostgreSQL, MySQL and Oracle, across the ERP and internal systems.", "technologies": ["PostgreSQL", "MySQL", "Oracle", "SQL", "Data modeling", "Indexes"] },
-      { "id": "skill-ai", "category": "Artificial intelligence in the craft", "description": "Using artificial intelligence as a working tool — review, drafting and acceleration — with the final code still written and checked in the project's language.", "technologies": ["AI assistance", "Code review", "Documentation", "Automation", "Technical prompts"] },
-      { "id": "skill-python", "category": "Python — complementary knowledge", "description": "Support in routine automation, data analysis and scripts that remove manual spreadsheet and internal-process effort.", "technologies": ["Python", "FastAPI", "Django", "Pandas", "Automation", "VBA", "SQL"] },
-      { "id": "skill-suporte", "category": "Technical support and infrastructure — complementary", "description": "Complementary knowledge in end-to-end service and support: hardware diagnostics and maintenance, RMA, networking, Windows and Active Directory, plus support for the ERP and internal systems.", "technologies": ["Technical support", "Hardware maintenance", "Networking (TCP/IP)", "Windows Server", "Active Directory", "RMA", "ERP"] },
-      { "id": "skill-cpp", "category": "C and C++ — foundations", "description": "Systems-language foundations: memory, compilation and reading code close to the machine, useful when the upper layers do not explain the problem.", "technologies": ["C", "C++", "Pointers", "Memory", "STL", "Compilation", "Debugging"] },
-      { "id": "skill-legacy", "category": "Foundations and legacy", "description": "What keeps older systems running: simple pages, SQL queries, ERP, access permissions and fixes without rewriting everything.", "technologies": ["HTML", "CSS", "JavaScript", "jQuery", "JSP", "SQL", "ERP"] },
-      { "id": "skill-mobile", "category": "Mobile, when the project calls for it", "description": "Occasional mobile delivery, including Flutter, as one front of the work — not as the center of the profile.", "technologies": ["Flutter", "Dart", "Android", "iOS", "SQLite", "REST APIs"] }
+      { "id": "skill-node", "category": "Node.js & NestJS", "description": "Primary back end: scalable REST APIs with Node.js and NestJS, local diagnostic servers, JWT authentication and Swagger/OpenAPI documentation.", "technologies": ["Node.js", "NestJS", "Express", "Fastify", "REST", "JWT", "Swagger", "Prisma"] },
+      { "id": "skill-ts", "category": "TypeScript", "description": "End-to-end typed foundation across back end and front end: explicit contracts, safe code and reliable refactoring.", "technologies": ["TypeScript", "Static typing", "ESNext", "Generics", "Decorators", "tsconfig", "Node.js", "React"] },
+      { "id": "skill-js", "category": "Pure JavaScript & Web", "description": "Pure JavaScript, HTML5, CSS3 and Tailwind CSS projects: direct DOM manipulation, animations, visual effects and lightweight interfaces.", "technologies": ["JavaScript", "HTML5", "CSS3", "Tailwind CSS", "ES2023", "DOM", "Async/await", "Vite"] },
+      { "id": "skill-web", "category": "React, Vue.js & Next.js", "description": "Modern web applications with React, Vue.js and Next.js (including SSR), building dashboards, showcases and responsive operational flows.", "technologies": ["React", "Vue.js", "Next.js", "SSR", "Tailwind CSS", "TypeScript", "Vite", "HTML/CSS"] },
+      { "id": "skill-java", "category": "Java & Spring Boot", "description": "Second corporate stack: APIs and enterprise systems with Spring Boot, Java EE and JSP, production support and root-cause debugging straight in the code.", "technologies": ["Java", "Spring Boot", "Java EE", "JSP", "JPA", "Maven", "OAuth2/JWT", "REST"] },
+      { "id": "skill-sql", "category": "SQL and databases", "description": "Queries, modeling, tuning and diagnostics in PostgreSQL, MySQL and Oracle across ERPs and internal systems.", "technologies": ["PostgreSQL", "MySQL", "Oracle", "SQL", "Data modeling", "Indexes"] },
+      { "id": "skill-suporte", "category": "RMA Diagnostics, Support & Infra", "description": "Hands-on experience in hardware diagnostics and RMA workflows, networking, Windows Server, Active Directory and ERP/internal system support.", "technologies": ["RMA", "Hardware diagnostics", "Technical support", "Networking (TCP/IP)", "Windows Server", "Active Directory", "ERP"] },
+      { "id": "skill-ai", "category": "Artificial intelligence in the craft", "description": "Using artificial intelligence as a working tool — review, drafting and acceleration — while keeping full ownership of architecture and final code.", "technologies": ["AI assistance", "Code review", "Documentation", "Automation", "Technical prompts"] },
+      { "id": "skill-legacy", "category": "Foundations and legacy", "description": "Keeping critical operations running: classic web pages, SQL queries, ERP rules, permissions and safe fixes without full rewrites.", "technologies": ["HTML", "CSS", "JavaScript", "jQuery", "JSP", "SQL", "ERP"] },
+      { "id": "skill-cpp", "category": "C and C++ — foundations", "description": "Low-level systems foundations: memory, compilation and hardware-adjacent debugging to support deeper technical diagnostics.", "technologies": ["C", "C++", "Pointers", "Memory", "STL", "Compilation", "Debugging"] },
+      { "id": "skill-mobile", "category": "Mobile, when the project calls for it", "description": "Occasional mobile deliveries integrated with ecosystem APIs when a project requires a dedicated app.", "technologies": ["Flutter", "Dart", "Android", "iOS", "SQLite", "REST APIs"] }
     ],
     "experienceIntro": {
       "title": "Professional experience",
-      "subtitle": "Support, internal development and systems that mix TypeScript and JavaScript day to day with a Java foundation. The order is the reading order: the first card is the one shown first."
+      "subtitle": "Career combining Node.js and Java / Spring Boot across every company, alongside React, Vue.js, Next.js, pure JavaScript and real-world RMA diagnostic projects."
     },
     "experiences": [
-      { "id": "exp-prexx", "company": "Grupo Prexx · assigned to Vendemmia (Navegantes/SC)", "period": "Current", "role": "Support, RMA and internal development analyst", "description": "Hardware and RMA diagnostics, support for systems and internal tools. Web application and local servers in Node.js to standardize diagnostics, Python scripts and Excel/VBA macros for reporting and daily operations." },
-      { "id": "exp-prodeb", "company": "PRODEB — Bahia State Data Processing Company", "period": "Mar/2024 – Sep/2024", "role": "Full stack developer", "description": "Web systems for state agencies with Vue.js and Spring Boot. REST APIs with OAuth2/JWT, Git and CI/CD routines." },
-      { "id": "exp-lampp", "company": "LAMPP-IT Solutions", "period": "Mar/2022 – May/2022", "role": "Systems analyst (support and maintenance)", "description": "Service desk, triage and incidents on internal systems. Support in Java and SQL to find the root cause of failures, plus projects with Node.js, Java/Spring Boot and Angular. Included a mobile module in Flutter consuming the existing APIs." },
-      { "id": "exp-edza", "company": "EDZA Planejamento Consultoria e Informática", "period": "Nov/2019 – Mar/2022", "role": "Programmer — technical support and systems", "description": "Administrative systems for city councils (HR, tax and accounting) in Java EE/Spring Boot, JSP, JavaScript and jQuery, with Angular and Vue in the newer modules. ERP support, SQL (PostgreSQL, MySQL and Oracle), permissions and legacy routines. Also a mobile prototype in Flutter connected to those APIs." },
-      { "id": "exp-freelance", "company": "Own projects and freelance work", "period": "Occasional deliveries", "role": "On-demand development", "description": "One-off pieces in more than one language: APIs, automations, web pages and a few applications, among them FinTrack360, an attendance count and the PopFaxina marketplace. Mobile appears as a project delivery, not as a label for the profile." }
+      { "id": "exp-prexx", "company": "Grupo Prexx · assigned to Vendemmia (Navegantes/SC)", "period": "Current", "role": "Support, RMA and internal development analyst", "description": "Built internal RMA diagnostic projects for Grupo Prexx inside Vendemmia (Navegantes/SC). Web applications and local Node.js servers with pure JavaScript, HTML, CSS and Tailwind CSS to standardize bench tests, triage and technical reports, plus SQL and Excel/VBA macros for operations." },
+      { "id": "exp-prodeb", "company": "PRODEB — Bahia State Data Processing Company", "period": "Mar/2024 – Sep/2024", "role": "Full stack developer", "description": "Web systems for state agencies with Vue.js on the front end and Java with Spring Boot on the back end. REST APIs with OAuth2/JWT, PostgreSQL, Git and CI/CD pipelines." },
+      { "id": "exp-lampp", "company": "LAMPP-IT Solutions", "period": "Mar/2022 – May/2022", "role": "Systems analyst (support and maintenance)", "description": "Service desk, triage and internal system support using Node.js and Java / Spring Boot, SQL root-cause analysis and Angular interfaces. Also included a Flutter mobile module consuming existing APIs." },
+      { "id": "exp-edza", "company": "EDZA Planejamento Consultoria e Informática", "period": "Nov/2019 – Mar/2022", "role": "Programmer — technical support and systems", "description": "Administrative systems for city councils (HR, tax and accounting) using Java (Spring Boot, Java EE and JSP), JavaScript, HTML, CSS and jQuery, plus Vue.js and Angular in newer modules. ERP support, SQL (PostgreSQL, MySQL and Oracle) and an integrated mobile module." },
+      { "id": "exp-freelance", "company": "Own projects and freelance work", "period": "Occasional deliveries", "role": "On-demand full stack development", "description": "End-to-end deliveries built with Node.js / NestJS, TypeScript, React, Vue.js, Next.js, pure JavaScript (HTML, CSS, Tailwind CSS) and Java / Spring Boot, alongside occasional mobile apps like FinTrack360, Attendance count and PopFaxina." }
     ],
     "projectsIntro": {
       "title": "Projects",
-      "subtitle": "The read starts with TypeScript, JavaScript and Node.js — then the Python APIs and the web. Flutter apps stay on the list, further down."
+      "subtitle": "Projects in Node.js / NestJS, RMA diagnostics (Grupo Prexx · Vendemmia), React, Vue.js + Spring Boot, Next.js and pure JavaScript (JS, HTML, CSS and Tailwind CSS) — with mobile apps further down."
     },
     "projects": [
-      { "id": "proj-nest", "title": "Node.js / NestJS APIs", "description": "REST CRUD with JWT, Swagger and Redoc. Public demo on GitHub Pages." },
-      { "id": "proj-fastapi", "title": "FastAPI — CRUD REST + OpenAPI", "description": "CRUD endpoints in Python, with Swagger, Redoc and simple API modeling." },
-      { "id": "proj-django", "title": "Django + DRF — CRUD REST", "description": "Serializer, viewset and routes in Django REST Framework, with OpenAPI documentation." },
-      { "id": "proj-data", "title": "Python — analysis and KPIs", "description": "Reading CSV files, cleaning data and computing indicators with descriptive statistics." },
-      { "id": "proj-pdf", "title": "PDFTurbo", "description": "PDF optimization tool: React interface and Python processing." },
-      { "id": "proj-site", "title": "This portfolio", "description": "Site built with React, TypeScript and Tailwind, with editable content published through GitHub Pages itself." },
-      { "id": "proj-saber", "title": "Show do Saber", "description": "Interactive JavaScript application, designed mobile-first." },
+      { "id": "proj-nest", "title": "Node.js / NestJS APIs", "description": "Full REST CRUD with NestJS, TypeScript, JWT, Swagger and Redoc. Public interactive demo with local persistence." },
+      { "id": "proj-rma", "title": "RMA Diagnostics — Grupo Prexx / Vendemmia", "description": "Internal system built for Grupo Prexx inside Vendemmia (Navegantes/SC): local Node.js server and web UI in pure JavaScript, HTML and Tailwind CSS for bench triage, hardware tests and RMA reports." },
+      { "id": "proj-ts-demo", "title": "React + TypeScript · Mock Node.js API", "description": "Interactive app featuring real-time typed search, explicit TypeScript contracts and a simulated Node.js REST endpoint." },
+      { "id": "proj-vue-spring", "title": "Enterprise Dashboard — Vue.js + Spring Boot", "description": "Administrative workflow inspired by public and enterprise systems: reactive Vue.js front end consuming a Java / Spring Boot REST API with OAuth2/JWT." },
+      { "id": "proj-nextjs-ssr", "title": "Next.js SSR + Tailwind CSS", "description": "Showcase and metrics dashboard built on Next.js (SSR/SSG) architecture, TypeScript and responsive Tailwind CSS styling." },
+      { "id": "proj-js-pure", "title": "Pure JavaScript — JS Effects & Dashboard", "description": "100% pure JavaScript (ESNext), HTML5, CSS3 and Tailwind CSS project with DOM animations, interactive effects and local state." },
+      { "id": "proj-saber", "title": "Show do Saber", "description": "Interactive pure JavaScript, HTML and CSS application designed mobile-first." },
+      { "id": "proj-pdf", "title": "PDFTurbo", "description": "PDF optimization tool: React, TypeScript and Tailwind CSS front end with asynchronous Node.js job processing." },
+      { "id": "proj-site", "title": "This portfolio", "description": "Built with React, TypeScript and Tailwind CSS, featuring Framer Motion animations, an editable admin panel and GitHub Pages deployment." },
       { "id": "proj-fin", "title": "FinTrack360", "description": "Personal finance app. One mobile delivery among others, with a dashboard, categories and local data." },
       { "id": "proj-contagem", "title": "Attendance count", "description": "Registration and counting with offline use and quick reporting on the phone." },
-      { "id": "proj-pop", "title": "PopFaxina", "description": "Services marketplace in progress: app and API for scheduling, providers and notifications." }
+      { "id": "proj-pop", "title": "PopFaxina", "description": "Services marketplace in progress: mobile app and Node.js / NestJS API for scheduling, providers and notifications." }
     ],
     "education": [
       { "id": "edu-ads", "title": "Systems Analysis and Development", "place": "Centro Universitário Jorge Amado (UNIJORGE) · 2021–2023" },
@@ -383,7 +399,7 @@
     "contact": {
       "eyebrow": "Contact",
       "title": "Let's work together",
-      "subtitle": "TypeScript and JavaScript, Node.js on the back end, Java as a second language — with Python, support and infrastructure as backup."
+      "subtitle": "Node.js / NestJS, TypeScript, pure JavaScript (HTML, CSS and Tailwind CSS), React, Vue.js, Next.js and Java with Spring Boot."
     }
   }
 }

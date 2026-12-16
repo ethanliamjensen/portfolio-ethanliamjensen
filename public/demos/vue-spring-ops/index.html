@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vue.js + Java Spring Boot Demo · CoreLabs</title>
+  <meta name="description" content="Demo de arquitetura corporativa com Vue.js no front end e API REST em Java com Spring Boot e OAuth2/JWT." />
+  <link rel="icon" href="../../favicon.png" type="image/png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <style>
+    body {
+      background: radial-gradient(900px 420px at 10% -10%, rgba(79,192,141,.18), transparent 60%),
+                  radial-gradient(900px 420px at 90% 0%, rgba(109,179,63,.16), transparent 60%),
+                  #0b1220;
+      color: #e8eefc;
+      font-family: Inter, system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div id="app" class="max-w-5xl mx-auto px-4 py-8">
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-6 bg-slate-900/80 border border-white/10 rounded-2xl p-5">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-lime-500 flex items-center justify-center font-black text-slate-950">
+          V·SB
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold">Painel Corporativo — Vue.js + Java Spring Boot</h1>
+          <p class="text-sm text-slate-400">Reatividade Vue 3 + Contrato REST Spring Boot · OAuth2/JWT · PostgreSQL</p>
+        </div>
+      </div>
+      <a href="../../" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-white/10">
+        Voltar ao portfólio
+      </a>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <section class="md:col-span-7 bg-slate-900/80 border border-white/10 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400">Módulos / Protocolos</h2>
+          <input v-model="search" type="text" placeholder="Filtrar registro..."
+            class="rounded-xl bg-slate-950/70 border border-white/10 px-3 py-1.5 text-xs outline-none focus:border-emerald-400" />
+        </div>
+
+        <form @submit.prevent="addRecord" class="flex gap-2">
+          <input v-model="newTitle" type="text" placeholder="Novo registro (ex.: Guia Tributária)"
+            class="flex-1 rounded-xl bg-slate-950/70 border border-white/10 px-3 py-2 text-sm outline-none focus:border-emerald-400" />
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-400 text-slate-950 hover:brightness-95">
+            POST /api/records
+          </button>
+        </form>
+
+        <div class="space-y-2">
+          <div v-for="item in filtered" :key="item.id"
+            class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/60 border border-white/10">
+            <div>
+              <div class="text-sm font-semibold">{{ item.title }}</div>
+              <div class="text-[11px] text-slate-400">{{ item.module }} · HTTP {{ item.status }}</div>
+            </div>
+            <button @click="selectRecord(item)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700">
+              Inspecionar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="md:col-span-5 bg-slate-900/80 border border-white/10 rounded-2xl p-5 flex flex-col gap-3">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400">Resposta Spring Boot REST</h2>
+        <pre class="flex-1 rounded-xl bg-slate-950 border border-white/10 p-4 text-xs text-emerald-200 overflow-auto">{{ formattedSelected }}</pre>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const { createApp, ref, computed } = Vue;
+    createApp({
+      setup() {
+        const search = ref('');
+        const newTitle = ref('');
+        const records = ref([
+          { id: 101, title: 'Folha & RH Estadual', module: 'Spring Boot · JPA', status: 200 },
+          { id: 102, title: 'Emissão de Protocolo', module: 'OAuth2 · JWT', status: 200 },
+          { id: 103, title: 'Auditoria Tributária', module: 'PostgreSQL · REST', status: 200 },
+        ]);
+        const selected = ref(records.value[0]);
+
+        const filtered = computed(() =>
+          records.value.filter((r) => r.title.toLowerCase().includes(search.value.toLowerCase()))
+        );
+
+        const formattedSelected = computed(() =>
+          JSON.stringify({
+            controller: 'RecordController.java (@RestController)',
+            auth: 'Bearer eyJhbGciOiJSUzI1NiIs...',
+            payload: selected.value,
+          }, null, 2)
+        );
+
+        function addRecord() {
+          if (!newTitle.value.trim()) return;
+          const item = {
+            id: 100 + records.value.length + 1,
+            title: newTitle.value.trim(),
+            module: 'Spring Boot · Vue 3',
+            status: 201,
+          };
+          records.value.unshift(item);
+          selected.value = item;
+          newTitle.value = '';
+        }
+
+        function selectRecord(item) {
+          selected.value = item;
+        }
+
+        return { search, newTitle, filtered, formattedSelected, addRecord, selectRecord };
+      },
+    }).mount('#app');
+  </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Puro — Animações, Efeitos & Painel Tailwind · CoreLabs</title>
+  <meta name="description" content="Projeto puro em JavaScript (ESNext), HTML5, CSS3 e Tailwind CSS com animações cinéticas no Canvas, efeitos no DOM e painel interativo." />
+  <link rel="icon" href="../../favicon.png" type="image/png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: #0b0f17;
+      color: #f8fafc;
+      font-family: Inter, system-ui, sans-serif;
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .float-slow { animation: floatCard 3.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+  <canvas id="jsWaveCanvas" class="fixed inset-0 w-full h-full pointer-events-none opacity-45"></canvas>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-4 py-8 space-y-6">
+    <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/85 backdrop-blur border border-yellow-400/25 rounded-2xl p-5">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-[#F7DF1E] text-slate-950 flex items-center justify-center font-black text-xl shadow-lg">
+          JS
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold text-[#F7DF1E]">JavaScript Puro · HTML5 · CSS3 · Tailwind CSS</h1>
+          <p class="text-sm text-slate-300">Animações com Canvas + requestAnimationFrame, efeitos DOM e gerenciamento de tarefas sem framework</p>
+        </div>
+      </div>
+      <a href="../../" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-white/10">
+        Voltar ao portfólio
+      </a>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="float-slow rounded-2xl bg-slate-900/85 backdrop-blur border border-white/10 p-5">
+        <div class="text-xs uppercase tracking-widest text-[#F7DF1E] font-bold">Efeito Canvas JS</div>
+        <div id="fpsCounter" class="text-2xl font-black mt-1">60 FPS</div>
+        <p class="text-xs text-slate-400 mt-1">Partículas conectadas respondendo ao movimento do mouse.</p>
+      </div>
+      <div class="rounded-2xl bg-slate-900/85 backdrop-blur border border-white/10 p-5">
+        <div class="text-xs uppercase tracking-widest text-sky-400 font-bold">Zero Dependências</div>
+        <div class="text-2xl font-black mt-1">Vanilla ESNext</div>
+        <p class="text-xs text-slate-400 mt-1">Manipulação direta do DOM, eventos e Web Storage API.</p>
+      </div>
+      <div class="rounded-2xl bg-slate-900/85 backdrop-blur border border-white/10 p-5 flex items-center justify-between">
+        <div>
+          <div class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Velocidade</div>
+          <div id="speedLabel" class="text-lg font-bold mt-1">Normal (1x)</div>
+        </div>
+        <button id="toggleSpeed" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#F7DF1E] text-slate-950">
+          Alternar 2x
+        </button>
+      </div>
+    </div>
+
+    <section class="bg-slate-900/85 backdrop-blur border border-white/10 rounded-2xl p-5 space-y-4">
+      <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400">Mini Painel em JavaScript Puro (DOM + localStorage)</h2>
+      <form id="taskForm" class="flex gap-2">
+        <input id="taskInput" type="text" placeholder="Adicionar item (ex.: Animação parallax com CSS + JS)"
+          class="flex-1 rounded-xl bg-slate-950 border border-white/10 px-4 py-2.5 text-sm outline-none focus:border-[#F7DF1E]" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-[#F7DF1E] text-slate-950 hover:brightness-95">
+          Adicionar
+        </button>
+      </form>
+      <ul id="taskList" class="space-y-2"></ul>
+    </section>
+  </div>
+
+  <script>
+    // 1. Efeito Canvas JS (partículas + linhas conectadas)
+    const canvas = document.getElementById('jsWaveCanvas');
+    const ctx = canvas.getContext('2d');
+    let speedMultiplier = 1;
+    const pointer = { x: -999, y: -999 };
+    const particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    window.addEventListener('mousemove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    });
+
+    for (let i = 0; i < 42; i++) {
+      particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 1.1,
+        vy: (Math.random() - 0.5) * 1.1,
+        r: Math.random() * 2.2 + 1.2,
+      });
+    }
+
+    let frames = 0;
+    let lastTime = performance.now();
+    function tick(now) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx * speedMultiplier;
+        p.y += p.vy * speedMultiplier;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = '#F7DF1E';
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dist = Math.hypot(p.x - q.x, p.y - q.y);
+          if (dist < 130) {
+            ctx.strokeStyle = `rgba(49, 120, 198, ${1 - dist / 130})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+        const md = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+        if (md < 160) {
+          ctx.strokeStyle = `rgba(247, 223, 30, ${1 - md / 160})`;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.stroke();
+        }
+      }
+
+      frames++;
+      if (now - lastTime >= 1000) {
+        document.getElementById('fpsCounter').textContent = `${frames} FPS`;
+        frames = 0;
+        lastTime = now;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    document.getElementById('toggleSpeed').addEventListener('click', (e) => {
+      speedMultiplier = speedMultiplier === 1 ? 2.2 : 1;
+      document.getElementById('speedLabel').textContent = speedMultiplier === 1 ? 'Normal (1x)' : 'Turbinado (2.2x)';
+      e.target.textContent = speedMultiplier === 1 ? 'Alternar 2x' : 'Voltar 1x';
+    });
+
+    // 2. Painel DOM puro
+    const KEY = 'corelabs.vanilla.tasks';
+    const initial = [
+      { id: 1, text: 'Animação Canvas 60fps em JavaScript puro', done: true },
+      { id: 2, text: 'Layout responsivo com HTML5 + CSS3 + Tailwind CSS', done: true },
+      { id: 3, text: 'Integração com API REST Node.js / NestJS', done: false },
+    ];
+    let tasks = JSON.parse(localStorage.getItem(KEY) || 'null') || initial;
+
+    function render() {
+      localStorage.setItem(KEY, JSON.stringify(tasks));
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+      tasks.forEach((task) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-slate-950/70 border border-white/10 transition hover:border-yellow-400/40';
+        li.innerHTML = `
+          <label class="flex items-center gap-3 cursor-pointer flex-1">
+            <input type="checkbox" ${task.done ? 'checked' : ''} class="accent-[#F7DF1E]" />
+            <span class="text-sm ${task.done ? 'line-through text-slate-500' : 'text-slate-100'}"></span>
+          </label>
+          <button type="button" class="text-xs text-rose-400 hover:text-rose-300 font-semibold">Remover</button>
+        `;
+        li.querySelector('span').textContent = task.text;
+        li.querySelector('input').addEventListener('change', () => {
+          task.done = !task.done;
+          render();
+        });
+        li.querySelector('button').addEventListener('click', () => {
+          tasks = tasks.filter((t) => t.id !== task.id);
+          render();
+        });
+        list.appendChild(li);
+      });
+    }
+
+    document.getElementById('taskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('taskInput');
+      if (!input.value.trim()) return;
+      tasks.unshift({ id: Date.now(), text: input.value.trim(), done: false });
+      input.value = '';
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>

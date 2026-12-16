@@ -14,4 +14,14 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    rollupOptions: {
+      input: {
+        // Portfólio
+        main: path.resolve(__dirname, "index.html"),
+        // Demo interativa (React + TypeScript) publicada em /demo/
+        demo: path.resolve(__dirname, "demo/index.html"),
+      },
+    },
+  },
 });

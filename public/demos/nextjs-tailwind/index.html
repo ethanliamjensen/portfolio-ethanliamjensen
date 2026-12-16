@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next.js SSR + Tailwind CSS Demo · CoreLabs</title>
+  <meta name="description" content="Preview arquitetural Next.js SSR + TypeScript + Tailwind CSS." />
+  <link rel="icon" href="../../favicon.png" type="image/png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(900px 420px at 15% -10%, rgba(49,120,198,.22), transparent 60%),
+                  radial-gradient(900px 420px at 85% 0%, rgba(247,223,30,.12), transparent 60%),
+                  #090d16;
+      color: #eef2ff;
+      font-family: Inter, system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+    <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/80 border border-white/10 rounded-2xl p-5">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-white text-slate-950 flex items-center justify-center font-black text-lg">
+          N
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold">Next.js App Router (SSR) + Tailwind CSS</h1>
+          <p class="text-sm text-slate-400">Simulação de renderização Server Components, cache e hidratação tipada em TypeScript</p>
+        </div>
+      </div>
+      <a href="../../" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-white/10">
+        Voltar ao portfólio
+      </a>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <button onclick="switchMode('SSR')" class="mode-btn text-left p-4 rounded-2xl bg-slate-900/80 border border-blue-500/40 hover:border-yellow-400 transition">
+        <div class="text-xs font-bold text-blue-400 uppercase">SSR · Dynamic</div>
+        <div class="text-base font-bold mt-1">getServerSideProps / Dynamic</div>
+        <div class="text-xs text-slate-400 mt-1">HTML pronto no servidor a cada requisição.</div>
+      </button>
+      <button onclick="switchMode('SSG')" class="mode-btn text-left p-4 rounded-2xl bg-slate-900/80 border border-white/10 hover:border-yellow-400 transition">
+        <div class="text-xs font-bold text-yellow-400 uppercase">SSG · Static</div>
+        <div class="text-base font-bold mt-1">Build-time Static Output</div>
+        <div class="text-xs text-slate-400 mt-1">Entrega instantânea em CDN com Tailwind CSS.</div>
+      </button>
+      <button onclick="switchMode('ISR')" class="mode-btn text-left p-4 rounded-2xl bg-slate-900/80 border border-white/10 hover:border-yellow-400 transition">
+        <div class="text-xs font-bold text-emerald-400 uppercase">ISR · Revalidate</div>
+        <div class="text-base font-bold mt-1">Incremental Regeneration</div>
+        <div class="text-xs text-slate-400 mt-1">Atualização em segundo plano sem derrubar cache.</div>
+      </button>
+    </div>
+
+    <section class="bg-slate-900/80 border border-white/10 rounded-2xl p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400">Inspeção de Rota & Payload SSR</h2>
+        <span id="modeBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-500/15 text-blue-300">Modo: SSR</span>
+      </div>
+      <pre id="ssrOut" class="rounded-xl bg-slate-950 border border-white/10 p-4 text-xs leading-relaxed text-sky-200 overflow-auto"></pre>
+    </section>
+  </div>
+
+  <script>
+    const MODES = {
+      SSR: {
+        strategy: 'Server-Side Rendering (force-dynamic)',
+        ttfbMs: 42,
+        cacheControl: 'no-store',
+        hydratesWith: ['React 18', 'TypeScript', 'Tailwind CSS'],
+        exampleCode: 'export const dynamic = "force-dynamic";',
+      },
+      SSG: {
+        strategy: 'Static Site Generation (force-static)',
+        ttfbMs: 8,
+        cacheControl: 'public, max-age=31536000, immutable',
+        hydratesWith: ['React 18', 'TypeScript', 'Tailwind CSS'],
+        exampleCode: 'export const dynamic = "force-static";',
+      },
+      ISR: {
+        strategy: 'Incremental Static Regeneration (revalidate: 60)',
+        ttfbMs: 12,
+        cacheControl: 's-maxage=60, stale-while-revalidate',
+        hydratesWith: ['React 18', 'TypeScript', 'Tailwind CSS'],
+        exampleCode: 'export const revalidate = 60;',
+      },
+    };
+
+    function switchMode(mode) {
+      document.getElementById('modeBadge').textContent = `Modo: ${mode}`;
+      document.getElementById('ssrOut').textContent = JSON.stringify({
+        route: '/dashboard/metrics',
+        ...MODES[mode],
+        renderedAt: new Date().toISOString(),
+      }, null, 2);
+    }
+    switchMode('SSR');
+  </script>
+</body>
+</html>
