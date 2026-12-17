@@ -101,7 +101,8 @@ interface DeveloperProfile {
   role: string;
   backendPillars: readonly ["Node.js / NestJS", "Java / Spring Boot"];
   coreLanguages: readonly ["TypeScript", "JavaScript", "Java", "SQL"];
-  frontendStack: readonly ["React", "Vue.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"];
+  frontendStack: readonly ["React", "Vue.js", "Next.js", "Angular", "HTML5", "CSS3", "Tailwind CSS"];
+  mobileStack: readonly ["Kotlin", "Android", "React Native", "Flutter"];
   databases: readonly ["PostgreSQL", "MySQL", "Oracle", "SQLite"];
   rmaProject: RmaProject;
   animatePulse: (layer: StackLayer) => Promise<string>;
@@ -111,7 +112,8 @@ export const developer: DeveloperProfile = {
   role: "Analista de Sistemas • Desenvolvedor Full Stack Generalista",
   backendPillars: ["Node.js / NestJS", "Java / Spring Boot"],
   coreLanguages: ["TypeScript", "JavaScript", "Java", "SQL"],
-  frontendStack: ["React", "Vue.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"],
+  frontendStack: ["React", "Vue.js", "Next.js", "Angular", "HTML5", "CSS3", "Tailwind CSS"],
+  mobileStack: ["Kotlin", "Android", "React Native", "Flutter"],
   databases: ["PostgreSQL", "MySQL", "Oracle", "SQLite"],
   rmaProject: {
     company: "Grupo Prexx",
@@ -130,7 +132,7 @@ export const developer: DeveloperProfile = {
 ## Stacks principais (visão generalista de mercado)
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=js,ts,nodejs,nestjs,java,spring,react,vue,nextjs,html,css,tailwind,postgres,mysql&perline=14" alt="JavaScript, TypeScript, Node.js, NestJS, Java, Spring Boot, React, Vue.js, Next.js and Tailwind CSS stack" />
+  <img src="https://skillicons.dev/icons?i=js,ts,nodejs,nestjs,java,spring,react,vue,nextjs,angular,html,css,tailwind,kotlin,androidstudio,flutter,postgres,mysql&perline=9" alt="JavaScript, TypeScript, Node.js, NestJS, Java, Spring Boot, React, Vue.js, Next.js, Angular, Kotlin, Android and Flutter stack" />
 </p>
 
 <table>
@@ -159,6 +161,15 @@ export const developer: DeveloperProfile = {
       <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
       <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
       <img src="https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Mobile (quando pede)</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" />
+      <img src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=111111" alt="Android" />
+      <img src="https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React Native" />
+      <img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter" />
     </td>
   </tr>
   <tr>
@@ -223,7 +234,7 @@ export const developer: DeveloperProfile = {
 
 - **Grupo Prexx · alocado na Vendemmia (Navegantes/SC)** · *Atual* — Analista em suporte, RMA e desenvolvimento interno: projetos de diagnóstico de RMA com **Node.js**, **JavaScript puro**, **HTML**, **CSS**, **Tailwind CSS**, **SQL** e **Excel/VBA**.
 - **PRODEB** · *Mar/2024 – Set/2024* — Full Stack com **Java / Spring Boot** e **Vue.js**, APIs RESTful (OAuth2/JWT), **PostgreSQL**, Git e CI/CD.
-- **LAMPP-IT Solutions** · *Mar/2022 – Mai/2022* — Sustentação e desenvolvimento com **Node.js**, **Java / Spring Boot**, **Angular** e **SQL** (com módulo Flutter).
+- **LAMPP-IT Solutions · Segurança Pública / Polícia Militar da Bahia (PM-BA)** · *Mar/2022 – Mai/2022* — Atuação na Segurança Pública do Estado da Bahia, lotado na Polícia Militar (PM-BA), com **Angular** e **Java / Spring Boot**, **Node.js**, **SQL** e módulo mobile em **Flutter**.
 - **EDZA Planejamento Consultoria e Informática** · *Nov/2019 – Mar/2022* — Sistemas públicos com **Java / Spring Boot / Java EE / JSP**, **JavaScript**, **Vue.js**, **Angular**, **jQuery** e bancos **PostgreSQL / MySQL / Oracle**.
 
 ## GitHub analytics (Paleta JavaScript &amp; TypeScript)

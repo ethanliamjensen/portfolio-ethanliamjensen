@@ -62,7 +62,7 @@
       "id": "skill-web",
       "category": "React, Vue.js & Next.js",
       "icon": "web",
-      "technologies": ["React", "Vue.js", "Next.js", "SSR", "Tailwind CSS", "TypeScript", "Vite", "HTML/CSS"],
+      "technologies": ["React", "Vue.js", "Next.js", "Angular", "SSR", "Tailwind CSS", "TypeScript", "Vite", "HTML/CSS"],
       "description": "Aplicações modernas com React, Vue.js e Next.js (incluindo SSR), compondo painéis administrativos, vitrines e fluxos operacionais responsivos."
     },
     {
@@ -104,8 +104,8 @@
       "id": "skill-mobile",
       "category": "Mobile, quando o projeto pede",
       "icon": "mobile",
-      "technologies": ["Flutter", "Dart", "Android", "iOS", "SQLite", "APIs REST"],
-      "description": "Entregas mobile pontuais integradas às APIs do ecossistema, como uma frente complementar quando o projeto exige aplicativo."
+      "technologies": ["Kotlin", "Android", "React Native", "Flutter", "Dart", "iOS", "SQLite", "APIs REST"],
+      "description": "Entregas mobile integradas às APIs do ecossistema com Kotlin / Android nativo, React Native e Flutter, quando o projeto exige aplicativo."
     }
   ],
   "experienceIntro": {
@@ -131,11 +131,11 @@
     },
     {
       "id": "exp-lampp",
-      "company": "LAMPP-IT Solutions",
+      "company": "LAMPP-IT Solutions · alocado na Segurança Pública / Polícia Militar da Bahia (PM-BA)",
       "period": "Mar/2022 – Mai/2022",
-      "role": "Analista de sistemas (suporte e sustentação)",
-      "description": "Atendimento, triagem e sustentação de sistemas internos com Node.js e Java / Spring Boot, apoio em SQL para identificação de causa raiz de falhas e interfaces com Angular. Incluiu módulo mobile em Flutter consumindo as APIs existentes.",
-      "technologies": ["Node.js", "Java", "Spring Boot", "Angular", "SQL", "Flutter"]
+      "role": "Analista de sistemas (desenvolvimento e sustentação)",
+      "description": "Atuação na Segurança Pública do Estado da Bahia, lotado na Polícia Militar (PM-BA): desenvolvimento e sustentação de sistemas com Angular no front end e Java com Spring Boot no back end, além de Node.js, análise de causa raiz em SQL e módulo mobile em Flutter consumindo as APIs existentes.",
+      "technologies": ["Angular", "Java", "Spring Boot", "Node.js", "SQL", "Flutter"]
     },
     {
       "id": "exp-edza",
@@ -344,13 +344,13 @@
       { "id": "skill-java", "category": "Java & Spring Boot", "description": "Corporate back-end pillar alongside Node.js: secure REST APIs with Spring Boot, public and enterprise systems with Java EE and JSP, and production debugging.", "technologies": ["Java", "Spring Boot", "OAuth2/JWT", "JPA/Hibernate", "Java EE", "JSP", "Maven", "REST"] },
       { "id": "skill-ts", "category": "TypeScript", "description": "End-to-end typed foundation across back end and front end: explicit contracts, safe code and reliable refactoring.", "technologies": ["TypeScript", "Static typing", "ESNext", "Generics", "Decorators", "tsconfig", "Node.js", "React"] },
       { "id": "skill-js", "category": "Pure JavaScript & Web", "description": "Pure JavaScript, HTML5, CSS3 and Tailwind CSS projects: direct DOM manipulation, animations, visual effects and lightweight interfaces.", "technologies": ["JavaScript", "HTML5", "CSS3", "Tailwind CSS", "ES2023", "DOM", "Async/await", "Vite"] },
-      { "id": "skill-web", "category": "React, Vue.js & Next.js", "description": "Modern web applications with React, Vue.js and Next.js (including SSR), building dashboards, showcases and responsive operational flows.", "technologies": ["React", "Vue.js", "Next.js", "SSR", "Tailwind CSS", "TypeScript", "Vite", "HTML/CSS"] },
+      { "id": "skill-web", "category": "React, Vue.js & Next.js", "description": "Modern web applications with React, Vue.js and Next.js (including SSR), building dashboards, showcases and responsive operational flows.", "technologies": ["React", "Vue.js", "Next.js", "Angular", "SSR", "Tailwind CSS", "TypeScript", "Vite", "HTML/CSS"] },
       { "id": "skill-sql", "category": "SQL and databases", "description": "Queries, modeling, tuning and diagnostics in PostgreSQL, MySQL and Oracle across ERPs and internal systems.", "technologies": ["PostgreSQL", "MySQL", "Oracle", "SQL", "Data modeling", "Indexes"] },
       { "id": "skill-suporte", "category": "RMA Diagnostics, Support & Infra", "description": "Hands-on experience in hardware diagnostics and RMA workflows, networking, Windows Server, Active Directory and ERP/internal system support.", "technologies": ["RMA", "Hardware diagnostics", "Technical support", "Networking (TCP/IP)", "Windows Server", "Active Directory", "ERP"] },
       { "id": "skill-ai", "category": "Artificial intelligence in the craft", "description": "Using artificial intelligence as a working tool — review, drafting and acceleration — while keeping full ownership of architecture and final code.", "technologies": ["AI assistance", "Code review", "Documentation", "Automation", "Technical prompts"] },
       { "id": "skill-legacy", "category": "Foundations and legacy", "description": "Keeping critical operations running: classic web pages, SQL queries, ERP rules, permissions and safe fixes without full rewrites.", "technologies": ["HTML", "CSS", "JavaScript", "jQuery", "JSP", "SQL", "ERP"] },
       { "id": "skill-cpp", "category": "C and C++ — foundations", "description": "Low-level systems foundations: memory, compilation and hardware-adjacent debugging to support deeper technical diagnostics.", "technologies": ["C", "C++", "Pointers", "Memory", "STL", "Compilation", "Debugging"] },
-      { "id": "skill-mobile", "category": "Mobile, when the project calls for it", "description": "Occasional mobile deliveries integrated with ecosystem APIs when a project requires a dedicated app.", "technologies": ["Flutter", "Dart", "Android", "iOS", "SQLite", "REST APIs"] }
+      { "id": "skill-mobile", "category": "Mobile, when the project calls for it", "description": "Mobile deliveries integrated with ecosystem APIs using Kotlin / native Android, React Native and Flutter when a project calls for an app.", "technologies": ["Kotlin", "Android", "React Native", "Flutter", "Dart", "iOS", "SQLite", "REST APIs"] }
     ],
     "experienceIntro": {
       "title": "Professional experience",
@@ -359,7 +359,7 @@
     "experiences": [
       { "id": "exp-prexx", "company": "Grupo Prexx · assigned to Vendemmia (Navegantes/SC)", "period": "Current", "role": "Support, RMA and internal development analyst", "description": "Built internal RMA diagnostic projects for Grupo Prexx inside Vendemmia (Navegantes/SC). Web applications and local Node.js servers with pure JavaScript, HTML, CSS and Tailwind CSS to standardize bench tests, triage and technical reports, plus SQL and Excel/VBA macros for operations." },
       { "id": "exp-prodeb", "company": "PRODEB — Bahia State Data Processing Company", "period": "Mar/2024 – Sep/2024", "role": "Full stack developer", "description": "Web systems for state agencies with Vue.js on the front end and Java with Spring Boot on the back end. REST APIs with OAuth2/JWT, PostgreSQL, Git and CI/CD pipelines." },
-      { "id": "exp-lampp", "company": "LAMPP-IT Solutions", "period": "Mar/2022 – May/2022", "role": "Systems analyst (support and maintenance)", "description": "Service desk, triage and internal system support using Node.js and Java / Spring Boot, SQL root-cause analysis and Angular interfaces. Also included a Flutter mobile module consuming existing APIs." },
+      { "id": "exp-lampp", "company": "LAMPP-IT Solutions · assigned to Bahia Public Security / Military Police (PM-BA)", "period": "Mar/2022 – May/2022", "role": "Systems analyst (development and maintenance)", "description": "Worked for the Bahia State Public Security sector, assigned to the Military Police (PM-BA): development and maintenance of systems with Angular on the front end and Java with Spring Boot on the back end, alongside Node.js, SQL root-cause analysis and a Flutter mobile module consuming existing APIs." },
       { "id": "exp-edza", "company": "EDZA Planejamento Consultoria e Informática", "period": "Nov/2019 – Mar/2022", "role": "Programmer — technical support and systems", "description": "Administrative systems for city councils (HR, tax and accounting) using Java (Spring Boot, Java EE and JSP), JavaScript, HTML, CSS and jQuery, plus Vue.js and Angular in newer modules. ERP support, SQL (PostgreSQL, MySQL and Oracle) and an integrated mobile module." },
       { "id": "exp-freelance", "company": "Own projects and freelance work", "period": "Occasional deliveries", "role": "On-demand full stack development", "description": "End-to-end deliveries built with Node.js / NestJS and Java / Spring Boot on the back end, plus TypeScript, React, Vue.js, Next.js and pure JavaScript (HTML, CSS, Tailwind CSS) on the front end, alongside occasional mobile apps like FinTrack360, Attendance count and PopFaxina." }
     ],
