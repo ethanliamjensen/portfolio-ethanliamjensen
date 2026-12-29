@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDFTurbo · Otimizador Brutal</title>
+  <meta
+    name="description"
+    content="Preview do PDFTurbo: frontend React + Tailwind CSS + Vite com processamento e filas em Node.js + TypeScript para automação de PDFs."
+  />
+  <link rel="icon" href="../../favicon.png" type="image/png" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111827;
+      --panel-2: #182235;
+      --border: rgba(255,255,255,.08);
+      --text: #e8eefc;
+      --muted: #9aa8c7;
+      --blue: #3776ab;
+      --yellow: #ffd343;
+      --green: #7cc16b;
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, system-ui, sans-serif;
+      background:
+        radial-gradient(900px 420px at 0% -10%, rgba(55,118,171,.26), transparent 60%),
+        radial-gradient(900px 420px at 100% 0%, rgba(255,211,67,.14), transparent 60%),
+        var(--bg);
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 24px 16px 56px; }
+    .hero, .card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.25);
+    }
+    .hero { padding: 22px; }
+    .top {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #0b1220;
+      background: linear-gradient(135deg, var(--yellow), #f7b500);
+    }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .lead { margin: 8px 0 0; color: var(--muted); max-width: 760px; line-height: 1.6; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: .86rem;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(255,255,255,.04);
+    }
+    .btn.primary {
+      color: #0b1220;
+      background: linear-gradient(135deg, var(--yellow), var(--blue));
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      font-size: .74rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: rgba(255,255,255,.03);
+    }
+    .grid { display: grid; gap: 14px; margin-top: 16px; }
+    @media (min-width: 980px) { .grid { grid-template-columns: 1.15fr .85fr; } }
+    .card { padding: 18px; }
+    h2 {
+      margin: 0 0 12px;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .metrics {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-bottom: 14px;
+    }
+    .metric {
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .metric .value { font-size: 1.14rem; font-weight: 900; }
+    .metric .label { margin-top: 3px; font-size: .76rem; color: var(--muted); }
+    .pipeline {
+      display: grid;
+      gap: 10px;
+    }
+    .step {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    .step strong { display: block; margin-bottom: 4px; }
+    .tag {
+      white-space: nowrap;
+      font-size: .7rem;
+      font-weight: 900;
+      padding: 5px 8px;
+      border-radius: 999px;
+      color: #0b1220;
+      background: linear-gradient(135deg, var(--yellow), #f59e0b);
+    }
+    .tag.node { background: linear-gradient(135deg, #339933, #22c55e); color: #eaf4ff; }
+    .tag.front { background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: #06243a; }
+    .simulator {
+      display: grid;
+      gap: 10px;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .row input, .row select {
+      flex: 1 1 220px;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.25);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 12px;
+      outline: none;
+    }
+    button {
+      border: 0;
+      cursor: pointer;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 900;
+      color: #0b1220;
+      background: linear-gradient(135deg, var(--yellow), #f59e0b);
+    }
+    button.secondary {
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+    }
+    .result, pre {
+      margin: 0;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #060b14;
+      color: #dbeafe;
+      font-size: .82rem;
+      overflow: auto;
+    }
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+    .footer a { color: #93c5fd; text-decoration: none; }
+    .glass-loader {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 10, 20, .42);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 999;
+    }
+    .glass-loader.visible {
+      display: flex;
+    }
+    .glass-card {
+      width: min(100%, 420px);
+      padding: 22px 20px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(20, 28, 44, .86), rgba(17, 24, 39, .76));
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      text-align: center;
+    }
+    .spinner {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,.10);
+      border-top-color: var(--yellow);
+      border-right-color: var(--blue);
+      animation: spin 1s linear infinite;
+    }
+    .glass-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .glass-subtitle {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+    .glass-file {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.05);
+      font-size: .86rem;
+      color: #dbeafe;
+      word-break: break-word;
+    }
+    .glass-progress {
+      width: 100%;
+      height: 10px;
+      margin-top: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,.08);
+    }
+    .glass-progress > span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(135deg, var(--yellow), var(--blue));
+      transition: width .2s ease;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-loader" id="glassLoader" aria-live="polite" aria-busy="true">
+    <div class="glass-card">
+      <div class="spinner"></div>
+      <div class="glass-title" id="loaderTitle">Processando arquivo</div>
+      <div class="glass-subtitle" id="loaderSubtitle">Executando pipeline do PDFTurbo...</div>
+      <div class="glass-file" id="loaderFile">arquivo.pdf</div>
+      <div class="glass-progress"><span id="loaderBar"></span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="top">
+        <div class="brand">
+          <div class="badge">PDF</div>
+          <div>
+            <h1>PDFTurbo · Otimizador Brutal</h1>
+            <p class="lead">
+              Preview conceitual do produto com <strong>frontend em React + Tailwind CSS + Vite</strong> e
+              <strong>workers em Node.js + TypeScript</strong> para processamento, automação, filas e geração de artefatos.
+            </p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/ethanliamjensen/pdfturbo" target="_blank" rel="noopener noreferrer">Ver GitHub</a>
+          <a class="btn" href="../../">Voltar ao portfólio</a>
+        </div>
+      </div>
+
+      <div class="chips">
+        <span class="chip">Node.js + TypeScript</span>
+        <span class="chip">React UI</span>
+        <span class="chip">Tailwind CSS</span>
+        <span class="chip">Vite</span>
+        <span class="chip">PDF automation</span>
+        <span class="chip">GitHub Pages preview</span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Visão do Produto</h2>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="value" id="savedPercent">68%</div>
+            <div class="label">redução média simulada</div>
+          </div>
+          <div class="metric">
+            <div class="value" id="jobsProcessed">128</div>
+            <div class="label">jobs processados hoje</div>
+          </div>
+          <div class="metric">
+            <div class="value">React + Vite</div>
+            <div class="label">camada visual / dashboard</div>
+          </div>
+          <div class="metric">
+            <div class="value">Node.js + TS</div>
+            <div class="label">workers, filas e automação</div>
+          </div>
+        </div>
+
+        <div class="pipeline">
+          <div class="step">
+            <div>
+              <strong>Interface e fluxo operacional</strong>
+              React + Tailwind + Vite para upload, status de jobs, histórico e relatórios de otimização.
+            </div>
+            <span class="tag front">Frontend</span>
+          </div>
+          <div class="step">
+            <div>
+              <strong>Fila de processamento e regras pesadas</strong>
+              Node.js e TypeScript para compressão, limpeza, extração, pipeline de filas, merge, split e automações batch.
+            </div>
+            <span class="tag node">Node.js</span>
+          </div>
+          <div class="step">
+            <div>
+              <strong>Entrega pública do preview</strong>
+              Página estática no GitHub Pages para apresentar arquitetura, fluxo do produto e UX sem depender do backend online.
+            </div>
+            <span class="tag">Pages</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Simulador de Otimização</h2>
+        <div class="simulator">
+          <div class="row">
+            <input id="fileName" type="text" value="contrato-cliente-2026.pdf" aria-label="Nome do arquivo" />
+            <select id="preset" aria-label="Preset">
+              <option value="web">Web leve</option>
+              <option value="office">Escritório</option>
+              <option value="archive">Arquivo de longo prazo</option>
+            </select>
+          </div>
+          <div class="row">
+            <input id="fileSize" type="number" min="1" value="18" aria-label="Tamanho em MB" />
+            <button type="button" onclick="runSimulation()">Otimizar</button>
+          </div>
+          <div class="row">
+            <input id="realFile" type="file" accept=".pdf" aria-label="Selecionar PDF" onchange="syncSelectedFile(event)" />
+            <button class="secondary" type="button" onclick="simulateUpload()">Simular upload</button>
+            <button class="secondary" type="button" onclick="simulateDownload()">Simular download</button>
+          </div>
+          <p class="result" id="summary">Escolha o arquivo e rode uma otimização simulada.</p>
+          <pre id="output">{
+  "status": "idle",
+  "frontend": "React + Tailwind + Vite",
+  "backend_helper": "Node.js + TypeScript worker",
+  "job": null
+}</pre>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Por que esse stack</h2>
+        <ul class="list">
+          <li>React + Tailwind CSS + Vite aceleram entrega do painel e deixam a UX responsiva.</li>
+          <li>Node.js + TypeScript entram no back end com streams, filas assíncronas e processamento de documentos.</li>
+          <li>GitHub Pages hospeda o preview estático com zero fricção para demonstração comercial.</li>
+          <li>O backend real pode ficar separado depois, com API/worker em NestJS, BullMQ, Redis ou jobs assíncronos.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Casos de uso</h2>
+        <ul class="list">
+          <li>Redução de peso para envio por e-mail e upload em sistemas corporativos.</li>
+          <li>Merge, split e reorganização de lotes de PDFs administrativos.</li>
+          <li>Automação de escritórios com pipelines de conversão, extração e padronização.</li>
+          <li>Pré-processamento para OCR, auditoria documental e geração de relatórios.</li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="footer">
+      CoreLabs Dev Nexus · <a href="../../">Portfólio</a> ·
+      <a href="https://github.com/ethanliamjensen/pdfturbo" target="_blank" rel="noopener noreferrer">PDFTurbo no GitHub</a>
+    </p>
+  </div>
+
+  <script>
+    const reductionMap = { web: 0.68, office: 0.54, archive: 0.33 };
+    const labelMap = {
+      web: "Web leve",
+      office: "Escritório",
+      archive: "Arquivo de longo prazo"
+    };
+    const loader = document.getElementById("glassLoader");
+    const loaderTitle = document.getElementById("loaderTitle");
+    const loaderSubtitle = document.getElementById("loaderSubtitle");
+    const loaderFile = document.getElementById("loaderFile");
+    const loaderBar = document.getElementById("loaderBar");
+
+    function formatMb(value) {
+      return `${value.toFixed(2)} MB`;
+    }
+
+    function getCurrentFileName() {
+      const picked = document.getElementById("realFile").files[0];
+      const typed = document.getElementById("fileName").value.trim();
+      return (picked && picked.name) || typed || "arquivo.pdf";
+    }
+
+    function syncSelectedFile(event) {
+      const file = event.target.files[0];
+      if (file) {
+        document.getElementById("fileName").value = file.name;
+        const mb = file.size / (1024 * 1024);
+        if (mb > 0) {
+          document.getElementById("fileSize").value = Math.max(1, Math.round(mb));
+        }
+      }
+    }
+
+    function setLoaderProgress(percent) {
+      loaderBar.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+    }
+
+    function openLoader(title, subtitle, fileName) {
+      loaderTitle.textContent = title;
+      loaderSubtitle.textContent = subtitle;
+      loaderFile.textContent = fileName;
+      setLoaderProgress(8);
+      loader.classList.add("visible");
+    }
+
+    function closeLoader() {
+      loader.classList.remove("visible");
+      setLoaderProgress(0);
+    }
+
+    async function simulateLoading(title, subtitle, fileName, checkpoints) {
+      openLoader(title, subtitle, fileName);
+      for (const [percent, delay] of checkpoints) {
+        await new Promise((resolve) => setTimeout(resolve, delay));
+        setLoaderProgress(percent);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 180));
+      closeLoader();
+    }
+
+    async function simulateUpload() {
+      const fileName = getCurrentFileName();
+      await simulateLoading(
+        "Enviando arquivo para a fila",
+        "Upload com feedback visual em vidro translúcido para UX premium durante a operação.",
+        fileName,
+        [[24, 180], [49, 230], [74, 260], [100, 240]]
+      );
+
+      document.getElementById("summary").textContent =
+        `${fileName} enviado para a fila do PDFTurbo. O frontend exibiu progresso enquanto o worker Node.js recebia o job.`;
+
+      document.getElementById("output").textContent = JSON.stringify({
+        status: "uploaded",
+        file_name: fileName,
+        queue: "pdf.jobs.optimize",
+        frontend: "React + Tailwind CSS + Vite",
+        backend_helper: "Node.js upload handler",
+        next_step: "waiting-for-optimization"
+      }, null, 2);
+    }
+
+    async function simulateDownload() {
+      const fileName = getCurrentFileName().replace(/\.pdf$/i, "") + "-optimized.pdf";
+      await simulateLoading(
+        "Preparando download otimizado",
+        "Gerando artefatos e pacote final antes do download do arquivo tratado.",
+        fileName,
+        [[28, 220], [58, 260], [86, 280], [100, 220]]
+      );
+
+      document.getElementById("summary").textContent =
+        `${fileName} ficou pronto para download. A interface simulou geração do arquivo final e entrega do artefato otimizado.`;
+
+      document.getElementById("output").textContent = JSON.stringify({
+        status: "download-ready",
+        file_name: fileName,
+        artifact_url: "/downloads/" + fileName,
+        frontend: "React + Tailwind CSS + Vite",
+        backend_helper: "Node.js artifact generator",
+        retention: "24h"
+      }, null, 2);
+    }
+
+    async function runSimulation() {
+      const name = getCurrentFileName();
+      const preset = document.getElementById("preset").value;
+      const original = Number(document.getElementById("fileSize").value || 1);
+      const ratio = reductionMap[preset] ?? 0.5;
+      const optimized = Math.max(0.35, original * (1 - ratio));
+      const saved = Math.max(0, original - optimized);
+      const pages = Math.max(3, Math.round(original * 7));
+      const processingMs = Math.round((original * 120) + (pages * 4));
+
+      await simulateLoading(
+        "Otimizando PDF",
+        "Executando compressão, limpeza estrutural e geração do preview final.",
+        name,
+        [[18, 180], [42, 260], [67, 300], [88, 240], [100, 220]]
+      );
+
+      document.getElementById("savedPercent").textContent = `${Math.round(ratio * 100)}%`;
+      document.getElementById("jobsProcessed").textContent = String(128 + Math.round(saved * 3));
+      document.getElementById("summary").textContent =
+        `${name} otimizado com preset "${labelMap[preset]}": ${formatMb(original)} -> ${formatMb(optimized)}. Economia simulada de ${formatMb(saved)}.`;
+
+      document.getElementById("output").textContent = JSON.stringify({
+        status: "processed",
+        frontend: "React + Tailwind CSS + Vite",
+        backend_helper: "Node.js worker / queue",
+        job: {
+          file_name: name,
+          preset,
+          original_size_mb: Number(original.toFixed(2)),
+          optimized_size_mb: Number(optimized.toFixed(2)),
+          saved_mb: Number(saved.toFixed(2)),
+          estimated_pages: pages,
+          processing_time_ms: processingMs,
+          artifacts: [
+            "optimized.pdf",
+            "audit-report.json",
+            "preview-thumbnail.webp"
+          ]
+        }
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

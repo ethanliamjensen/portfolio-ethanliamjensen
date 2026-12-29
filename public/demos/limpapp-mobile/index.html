@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LimpAPP Mobile · React Native + Expo — CoreLabs</title>
+  <meta name="description" content="LimpAPP Mobile em React Native com Expo para Android (Google Play Store) e iOS (Apple App Store)." />
+  <link rel="icon" href="../../favicon.png" type="image/png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(900px 420px at 10% -10%, rgba(97,218,251,.18), transparent 60%),
+                  radial-gradient(900px 420px at 90% 0%, rgba(247,223,30,.12), transparent 60%),
+                  #090d16;
+      color: #f1f5f9;
+      font-family: Inter, system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+    <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/85 border border-white/10 rounded-2xl p-5">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 text-slate-950 flex items-center justify-center font-black text-lg">
+          RN
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold">LimpAPP Mobile — React Native + Expo</h1>
+          <p class="text-sm text-slate-400">Aplicativo nativo Android &amp; iOS migrado da plataforma React PWA · Expo SDK + EAS Build</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="../limpapp-web/" class="px-4 py-2 rounded-xl text-xs font-bold bg-yellow-400/15 text-yellow-300 border border-yellow-400/30 hover:bg-yellow-400/25">
+          Ver versão Web (React PWA)
+        </a>
+        <a href="../../" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-white/10">
+          Voltar ao portfólio
+        </a>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-2xl bg-slate-900/80 border border-white/10 p-5 flex items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Android</div>
+          <div class="text-lg font-bold mt-1">Google Play Store</div>
+          <p class="text-xs text-slate-400 mt-1">Build nativo com Expo EAS (.aab) preparado para publicação na Play Store.</p>
+        </div>
+        <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+          Em preparação · EAS
+        </span>
+      </div>
+      <div class="rounded-2xl bg-slate-900/80 border border-white/10 p-5 flex items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-sky-400">iOS</div>
+          <div class="text-lg font-bold mt-1">Apple App Store</div>
+          <p class="text-xs text-slate-400 mt-1">Empacotamento iOS (.ipa) com Expo Application Services e notificações push.</p>
+        </div>
+        <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 whitespace-nowrap">
+          Em preparação · iOS
+        </span>
+      </div>
+    </div>
+
+    <section class="bg-slate-900/80 border border-white/10 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-widest text-slate-300">Telas do Aplicativo (React Native + Expo)</h2>
+          <p class="text-xs text-slate-400 mt-1">Pré-visualize aqui os prints das telas mobile Android e iOS do LimpAPP.</p>
+        </div>
+        <label class="cursor-pointer px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950 hover:brightness-95">
+          Carregar telas do app
+          <input id="appScreenPicker" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+      </div>
+      <div id="appGallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl border border-dashed border-white/15 bg-slate-950/60 h-64 flex items-center justify-center p-4 text-center text-xs text-slate-400">
+          Tela Mobile 1<br />Onboarding &amp; Login
+        </div>
+        <div class="rounded-2xl border border-dashed border-white/15 bg-slate-950/60 h-64 flex items-center justify-center p-4 text-center text-xs text-slate-400">
+          Tela Mobile 2<br />Serviços &amp; Agenda
+        </div>
+        <div class="rounded-2xl border border-dashed border-white/15 bg-slate-950/60 h-64 flex items-center justify-center p-4 text-center text-xs text-slate-400">
+          Tela Mobile 3<br />Prestadores &amp; Mapa
+        </div>
+        <div class="rounded-2xl border border-dashed border-white/15 bg-slate-950/60 h-64 flex items-center justify-center p-4 text-center text-xs text-slate-400">
+          Tela Mobile 4<br />Push &amp; Histórico
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const picker = document.getElementById('appScreenPicker');
+    const gallery = document.getElementById('appGallery');
+    picker.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      gallery.innerHTML = '';
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const card = document.createElement('figure');
+          card.className = 'rounded-2xl overflow-hidden border border-white/10 bg-slate-950';
+          const img = document.createElement('img');
+          img.src = String(reader.result || '');
+          img.alt = file.name;
+          img.className = 'w-full h-64 object-cover';
+          const cap = document.createElement('figcaption');
+          cap.className = 'px-3 py-2 text-xs text-slate-300 truncate';
+          cap.textContent = file.name;
+          card.appendChild(img);
+          card.appendChild(cap);
+          gallery.appendChild(card);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LimpAPP Web · React PWA Responsivo — CoreLabs</title>
+  <meta name="description" content="LimpAPP Web em React, TypeScript e Tailwind CSS com arquitetura Progressive Web App (PWA) responsiva para desktop e celular." />
+  <link rel="icon" href="../../favicon.png" type="image/png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(900px 420px at 10% -10%, rgba(49,120,198,.22), transparent 60%),
+                  radial-gradient(900px 420px at 90% 0%, rgba(247,223,30,.12), transparent 60%),
+                  #090d16;
+      color: #f1f5f9;
+      font-family: Inter, system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+    <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/85 border border-white/10 rounded-2xl p-5">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500 to-yellow-400 text-slate-950 flex items-center justify-center font-black text-lg">
+          LP
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold">LimpAPP (Web · React PWA Responsivo)</h1>
+          <p class="text-sm text-slate-400">React + TypeScript + Tailwind CSS · Progressive Web App instalável integrada a Node.js / NestJS</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="../limpapp-mobile/" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30 hover:bg-sky-500/30">
+          Ver versão React Native + Expo
+        </a>
+        <a href="../../" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-white/10">
+          Voltar ao portfólio
+        </a>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="rounded-2xl bg-slate-900/80 border border-white/10 p-5">
+        <div class="text-xs font-bold uppercase tracking-widest text-yellow-400">Progressive Web App</div>
+        <div class="text-lg font-bold mt-1">PWA Instalável</div>
+        <p class="text-xs text-slate-400 mt-1">Manifesto Web App, Service Worker, ícones adaptativos e experiência fluida direto do navegador.</p>
+      </div>
+      <div class="rounded-2xl bg-slate-900/80 border border-white/10 p-5">
+        <div class="text-xs font-bold uppercase tracking-widest text-sky-400">Responsividade</div>
+        <div class="text-lg font-bold mt-1">Mobile-First + Desktop</div>
+        <p class="text-xs text-slate-400 mt-1">Layout adaptativo em Tailwind CSS para uso em smartphones, tablets e navegadores desktop.</p>
+      </div>
+      <div class="rounded-2xl bg-slate-900/80 border border-white/10 p-5">
+        <div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Back End</div>
+        <div class="text-lg font-bold mt-1">Node.js / NestJS</div>
+        <p class="text-xs text-slate-400 mt-1">Agendamento de serviços, prestadores, status em tempo real e autenticação JWT.</p>
+      </div>
+    </div>
+
+    <section class="bg-slate-900/80 border border-white/10 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-widest text-slate-300">Galeria de Telas (LimpAPP Web PWA)</h2>
+          <p class="text-xs text-slate-400 mt-1">Selecione imagens locais para visualizar as telas do projeto Web PWA em prévia.</p>
+        </div>
+        <label class="cursor-pointer px-4 py-2 rounded-xl text-xs font-bold bg-[#F7DF1E] text-slate-950 hover:brightness-95">
+          Carregar telas (imagens)
+          <input id="screenPicker" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+      </div>
+      <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="rounded-xl border border-dashed border-white/15 bg-slate-950/60 p-6 text-center text-xs text-slate-400">
+          Tela 1 · Home / Catálogo de Limpeza (PWA Responsivo)
+        </div>
+        <div class="rounded-xl border border-dashed border-white/15 bg-slate-950/60 p-6 text-center text-xs text-slate-400">
+          Tela 2 · Fluxo de Agendamento &amp; Endereço
+        </div>
+        <div class="rounded-xl border border-dashed border-white/15 bg-slate-950/60 p-6 text-center text-xs text-slate-400">
+          Tela 3 · Painel do Prestador &amp; Notificações
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const picker = document.getElementById('screenPicker');
+    const gallery = document.getElementById('gallery');
+    picker.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      gallery.innerHTML = '';
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const card = document.createElement('figure');
+          card.className = 'rounded-xl overflow-hidden border border-white/10 bg-slate-950';
+          const img = document.createElement('img');
+          img.src = String(reader.result || '');
+          img.alt = file.name;
+          img.className = 'w-full h-56 object-cover';
+          const cap = document.createElement('figcaption');
+          cap.className = 'px-3 py-2 text-xs text-slate-300 truncate';
+          cap.textContent = file.name;
+          card.appendChild(img);
+          card.appendChild(cap);
+          gallery.appendChild(card);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+  </script>
+</body>
+</html>
