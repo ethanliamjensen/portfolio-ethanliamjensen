@@ -257,11 +257,12 @@ export const ethan: ITProfile = {
 ## GitHub analytics (Paleta JavaScript &amp; TypeScript)
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/ethanliamjensen/ethanliamjensen/output/metrics.svg" width="100%" alt="GitHub metrics" />
+  <img src="https://github-readme-stats.vercel.app/api?username=ethanliamjensen&show_icons=true&hide_border=true&bg_color=0D1117&title_color=F7DF1E&icon_color=F7DF1E&text_color=E6EDF3&ring_color=3178C6" height="175" alt="GitHub Stats" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ethanliamjensen&layout=compact&hide=php,dart&hide_border=true&bg_color=0D1117&title_color=F7DF1E&text_color=E6EDF3" height="175" alt="Top Languages" />
 </div>
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com?user=ethanliamjensen&theme=transparent&background=0D1117&ring=F7DF1E&fire=3178C6&currStreakLabel=F7DF1E&sideLabels=E6EDF3&currStreakNum=F7DF1E&dates=8BA3C1&sideNums=E6EDF3&stroke=3178C6&border=3178C6" height="180" alt="GitHub streak" />
+  <img src="https://streak-stats.demolab.com?user=ethanliamjensen&theme=transparent&background=0D1117&ring=F7DF1E&fire=3178C6&currStreakLabel=F7DF1E&sideLabels=E6EDF3&currStreakNum=F7DF1E&dates=8BA3C1&sideNums=E6EDF3&stroke=3178C6&border=3178C6" height="175" alt="GitHub streak" />
 </div>
 
 <div align="center">
