@@ -97,6 +97,7 @@ export const ICON_OPTIONS = [
   { id: "js", label: "JavaScript" },
   { id: "node", label: "Node / servidor" },
   { id: "java", label: "Java / Spring Boot" },
+  { id: "python", label: "Python (3ª linguagem)" },
   { id: "cpp", label: "C / C++" },
   { id: "rma", label: "Suporte / RMA" },
   { id: "ai", label: "Inteligência artificial" },

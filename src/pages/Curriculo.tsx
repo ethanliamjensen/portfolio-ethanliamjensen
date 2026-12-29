@@ -83,7 +83,7 @@ const Curriculo = () => {
         </header>
 
         <section className="cv-section">
-          <h2 className="cv-section-title">{lang === "en" ? "Professional Summary" : "Resumo Profissional"}</h2>
+          <h2 className="cv-section-title">Professional Profile</h2>
           <p>{p.summary}</p>
           <div className="cv-chips" style={{ marginTop: 8 }}>
             {vp.skillsIntro.badges.map((b, i) => (
@@ -102,7 +102,7 @@ const Curriculo = () => {
         )}
 
         <section className="cv-section">
-          <h2 className="cv-section-title">{lang === "en" ? "Technical Skills" : "Habilidades Técnicas"}</h2>
+          <h2 className="cv-section-title">Technical Skills</h2>
           <div className="cv-grid2">
             {vp.skills.map((s) => (
               <div key={s.id} className="cv-skill-row">
@@ -127,7 +127,7 @@ const Curriculo = () => {
       {/* PÁGINA 2 */}
       <article className="cv-sheet cv-page-break">
         <section className="cv-section" style={{ marginTop: 0 }}>
-          <h2 className="cv-section-title">{lang === "en" ? "Professional Experience" : "Experiência Profissional"}</h2>
+          <h2 className="cv-section-title">Professional Experience</h2>
           {vp.experiences.map((x) => (
             <div key={x.id} className="cv-job">
               <div className="cv-job-top">
@@ -148,7 +148,7 @@ const Curriculo = () => {
         </section>
 
         <section className="cv-section">
-          <h2 className="cv-section-title">{lang === "en" ? "Featured Projects" : "Projetos em Destaque"}</h2>
+          <h2 className="cv-section-title">Featured Projects</h2>
           <div className="cv-grid2">
             {vp.projects
               .filter((pr) => pr.featured && !pr.isPrivate)
@@ -169,7 +169,7 @@ const Curriculo = () => {
         </section>
 
         <section className="cv-section">
-          <h2 className="cv-section-title">{lang === "en" ? "Education" : "Formação Acadêmica"}</h2>
+          <h2 className="cv-section-title">Education</h2>
           {vp.education.map((e) => (
             <p key={e.id}>
               <strong>{e.title}</strong> — {e.place}
@@ -189,7 +189,7 @@ const Curriculo = () => {
         )}
 
         <section className="cv-section">
-          <h2 className="cv-section-title">{lang === "en" ? "Languages" : "Idiomas"}</h2>
+          <h2 className="cv-section-title">Languages</h2>
           {vp.languages.map((l) => (
             <p key={l.id}>
               <strong>{l.label}</strong> — {l.level}

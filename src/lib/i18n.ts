@@ -20,9 +20,9 @@ export const UI: Record<Lang, UiStrings> = {
     nav: { home: "Início", skills: "Habilidades", experience: "Experiência", projects: "Projetos", contact: "Contato" },
     hero: { viewProjects: "Ver projetos", adminPanel: "Painel administrativo" },
     sections: {
-      education: "Formação",
-      languages: "Idiomas",
-      learning: "Aprendizado contínuo em novas linguagens e frameworks",
+      education: "Education",
+      languages: "Languages",
+      learning: "Continuous learning in IT Infrastructure, Software Development and AI Tools",
     },
     project: {
       privateProject: "Projeto Privado",
@@ -34,7 +34,7 @@ export const UI: Record<Lang, UiStrings> = {
     skill: { hover: "Passe o mouse" },
     contact: { connect: "Conecte-se comigo", seeProjects: "Veja meus projetos", rights: "Todos os direitos reservados." },
     langButton: "Mudar para inglês",
-    docTitle: "Ethan Liam Jensen Barreto — Analista de Sistemas e Desenvolvedor Full Stack (Node.js · Java · TypeScript · JavaScript)",
+    docTitle: "Ethan Liam Jensen Barreto — IT Support | Infrastructure | Software Development | AI Tools",
   },
   en: {
     nav: { home: "Home", skills: "Skills", experience: "Experience", projects: "Projects", contact: "Contact" },
@@ -42,7 +42,7 @@ export const UI: Record<Lang, UiStrings> = {
     sections: {
       education: "Education",
       languages: "Languages",
-      learning: "Continuous learning in new languages and frameworks",
+      learning: "Continuous learning in IT Infrastructure, Software Development and AI Tools",
     },
     project: {
       privateProject: "Private Project",
@@ -54,7 +54,7 @@ export const UI: Record<Lang, UiStrings> = {
     skill: { hover: "Hover" },
     contact: { connect: "Connect with me", seeProjects: "See my projects", rights: "All rights reserved." },
     langButton: "Switch to Portuguese",
-    docTitle: "Ethan Liam Jensen Barreto — Systems Analyst and Full Stack Developer (Node.js · Java · TypeScript · JavaScript)",
+    docTitle: "Ethan Liam Jensen Barreto — IT Support | Infrastructure | Software Development | AI Tools",
   },
 };
 

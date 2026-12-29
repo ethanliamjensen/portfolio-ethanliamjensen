@@ -3,7 +3,7 @@
 
 🌐 **Acesse o portfólio**: [https://ethanliamjensen.github.io/portfolio-ethanliamjensen/](https://ethanliamjensen.github.io/portfolio-ethanliamjensen/)
 
-Portfólio moderno com React, TypeScript, Vite e Framer Motion. Perfil Full Stack generalista com foco em **Node.js / NestJS** e **Java / Spring Boot** no back end, unidos a **TypeScript**, **JavaScript puro** (JS, HTML5, CSS3 e Tailwind CSS), **React**, **Vue.js** e **Next.js**, além de experiência prática em **diagnóstico de RMA (Grupo Prexx · Vendemmia)**, suporte técnico e infraestrutura.
+Portfólio moderno com React, TypeScript, Vite e Framer Motion. Perfil de **IT Support | Infrastructure | Software Development | AI Tools**: **Node.js / NestJS** (#1), **Java / Spring Boot** (#2) e **Python** (#3 — Process Automation e APIs) no back end, unidos a **TypeScript**, **JavaScript puro** (JS, HTML, CSS e Tailwind CSS), **React (PWA)**, **Vue.js**, **Next.js** e **React Native (Expo)**, além de **IT Support & Hardware**, **Hardware Diagnostics (RMA)**, **Systems Administration (Active Directory, Windows Server, Linux)** e **IT Infrastructure**.
 
 ## 🚀 Passo a Passo para Criar o Projeto
 

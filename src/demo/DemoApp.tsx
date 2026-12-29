@@ -68,10 +68,12 @@ const SKILLS: Skill[] = [
   { id: "vue", name: "Vue.js", group: "core", level: 85 },
   { id: "next", name: "Next.js", group: "core", level: 84 },
   { id: "tailwind", name: "Tailwind CSS", group: "core", level: 88 },
-  { id: "java", name: "Java & Spring Boot", group: "api", level: 82 },
-  { id: "rest", name: "REST + JWT + Swagger", group: "api", level: 88 },
-  { id: "sql", name: "SQL (PostgreSQL · MySQL · Oracle)", group: "api", level: 82 },
-  { id: "support", name: "Diagnóstico RMA e Infraestrutura", group: "support", level: 88 },
+  { id: "java", name: "Java & Spring Boot", group: "api", level: 85 },
+  { id: "python", name: "Python (3ª linguagem · Automation & APIs)", group: "api", level: 78 },
+  { id: "rest", name: "REST API + JWT + Swagger", group: "api", level: 88 },
+  { id: "sql", name: "Database Management (PostgreSQL · MySQL · Oracle)", group: "api", level: 84 },
+  { id: "support", name: "IT Support, Hardware Diagnostics (RMA) & IT Infrastructure", group: "support", level: 92 },
+  { id: "ai", name: "Artificial Intelligence (AI) & Machine Learning (ML)", group: "support", level: 82 },
 ];
 
 const COPY: Record<"pt" | "en", Strings> = {
